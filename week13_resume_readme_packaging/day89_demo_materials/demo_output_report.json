@@ -1,0 +1,448 @@
+{
+  "analysis_id": "anl-2680efe7ba7a43fb90878e0162fcff56",
+  "report_id": "RCA-anl-2680efe7ba7a43fb90878e0162fcff56",
+  "alert": {
+    "alert_id": "ALERT-071-002",
+    "alert_name": "ServiceAHighLatency",
+    "service": "service_a",
+    "severity": "critical",
+    "starts_at": "2026-08-15T10:10:00",
+    "metric": "p95_latency_seconds",
+    "current_value": 4.8,
+    "threshold": 1.0,
+    "description": "Order API p95 latency spiked while downstream inventory calls became slow."
+  },
+  "generated_at": "2026-08-26T10:34:14.401066Z",
+  "severity": "critical",
+  "root_cause_hypothesis": {
+    "service": "service_b",
+    "confidence": 0.99,
+    "summary": "service_b is most suspicious because metrics threshold breached; high-signal error logs found; recent deployment is temporally correlated; service_b is downstream of service_a."
+  },
+  "suspected_root_causes": [
+    {
+      "service": "service_b",
+      "confidence": 0.99,
+      "reasons": [
+        "metrics threshold breached",
+        "high-signal error logs found",
+        "recent deployment is temporally correlated",
+        "service_b is downstream of service_a"
+      ],
+      "evidence": [
+        {
+          "status": "ok",
+          "service": "service_b",
+          "summary": {
+            "qps_avg": 88.7,
+            "qps_drop_percent": 26.0,
+            "error_rate": 0.42,
+            "p95_latency_seconds": 4.4,
+            "cpu_usage_percent": 76.0,
+            "memory_usage_percent": 71.0
+          },
+          "signals": [
+            "error_rate_breached",
+            "latency_breached"
+          ]
+        },
+        {
+          "error_signature": "SQLLockTimeout: inventory table locked",
+          "count": 3,
+          "sample_log": {
+            "timestamp": "2026-08-15T10:04:20",
+            "service": "service_b",
+            "level": "ERROR",
+            "trace_id": "trace-db-lock-001",
+            "event": "inventory_db_timeout",
+            "error_signature": "SQLLockTimeout: inventory table locked",
+            "message": "Inventory database timeout while executing SELECT stock FROM inventory."
+          }
+        },
+        {
+          "service": "service_b",
+          "version": "v2.3.0",
+          "git_commit": "9f3a21c",
+          "deploy_start_time": "2026-08-15T09:56:00",
+          "deploy_end_time": "2026-08-15T09:59:30",
+          "status": "success",
+          "change_summary": "Changed inventory SQL query and transaction isolation.",
+          "rollback_version": "v2.2.7",
+          "minutes_before_alert": 10.5,
+          "causality_hint": "high"
+        },
+        {
+          "downstream_of": "service_a"
+        }
+      ]
+    },
+    {
+      "service": "service_a",
+      "confidence": 0.55,
+      "reasons": [
+        "metrics threshold breached",
+        "high-signal error logs found"
+      ],
+      "evidence": [
+        {
+          "status": "ok",
+          "service": "service_a",
+          "summary": {
+            "qps_avg": 92.4,
+            "qps_drop_percent": 31.0,
+            "error_rate": 0.28,
+            "p95_latency_seconds": 4.8,
+            "cpu_usage_percent": 51.0,
+            "memory_usage_percent": 62.0
+          },
+          "signals": [
+            "error_rate_breached",
+            "latency_breached"
+          ]
+        },
+        {
+          "error_signature": "service_b timeout",
+          "count": 1,
+          "sample_log": {
+            "timestamp": "2026-08-15T10:10:12",
+            "service": "service_a",
+            "level": "ERROR",
+            "trace_id": "trace-order-500-001",
+            "event": "downstream_call_failed",
+            "error_signature": "service_b timeout",
+            "message": "Downstream service_b timeout while checking inventory."
+          }
+        }
+      ]
+    },
+    {
+      "service": "mysql_inventory",
+      "confidence": 0.4,
+      "reasons": [
+        "metrics threshold breached",
+        "mysql_inventory is downstream of service_a"
+      ],
+      "evidence": [
+        {
+          "status": "ok",
+          "service": "mysql_inventory",
+          "summary": {
+            "qps_avg": 240.0,
+            "qps_drop_percent": 0.0,
+            "error_rate": 0.08,
+            "p95_latency_seconds": 5.2,
+            "cpu_usage_percent": 96.0,
+            "memory_usage_percent": 83.0
+          },
+          "signals": [
+            "latency_breached",
+            "cpu_saturation"
+          ]
+        },
+        {
+          "downstream_of": "service_a"
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "topology": {
+      "service": "service_a",
+      "downstream_dependencies": [
+        "service_b"
+      ],
+      "upstream_callers": [
+        "api_gateway",
+        "frontend_app"
+      ],
+      "business_role": "Order API",
+      "downstream_chain": [
+        "service_b",
+        "mysql_inventory"
+      ]
+    },
+    "metrics": {
+      "service_a": {
+        "status": "ok",
+        "service": "service_a",
+        "summary": {
+          "qps_avg": 92.4,
+          "qps_drop_percent": 31.0,
+          "error_rate": 0.28,
+          "p95_latency_seconds": 4.8,
+          "cpu_usage_percent": 51.0,
+          "memory_usage_percent": 62.0
+        },
+        "signals": [
+          "error_rate_breached",
+          "latency_breached"
+        ]
+      },
+      "service_b": {
+        "status": "ok",
+        "service": "service_b",
+        "summary": {
+          "qps_avg": 88.7,
+          "qps_drop_percent": 26.0,
+          "error_rate": 0.42,
+          "p95_latency_seconds": 4.4,
+          "cpu_usage_percent": 76.0,
+          "memory_usage_percent": 71.0
+        },
+        "signals": [
+          "error_rate_breached",
+          "latency_breached"
+        ]
+      },
+      "mysql_inventory": {
+        "status": "ok",
+        "service": "mysql_inventory",
+        "summary": {
+          "qps_avg": 240.0,
+          "qps_drop_percent": 0.0,
+          "error_rate": 0.08,
+          "p95_latency_seconds": 5.2,
+          "cpu_usage_percent": 96.0,
+          "memory_usage_percent": 83.0
+        },
+        "signals": [
+          "latency_breached",
+          "cpu_saturation"
+        ]
+      }
+    },
+    "logs": {
+      "service_a": {
+        "status": "ok",
+        "service": "service_a",
+        "matched_count": 1,
+        "top_errors": [
+          {
+            "error_signature": "service_b timeout",
+            "count": 1,
+            "sample_log": {
+              "timestamp": "2026-08-15T10:10:12",
+              "service": "service_a",
+              "level": "ERROR",
+              "trace_id": "trace-order-500-001",
+              "event": "downstream_call_failed",
+              "error_signature": "service_b timeout",
+              "message": "Downstream service_b timeout while checking inventory."
+            }
+          }
+        ]
+      },
+      "service_b": {
+        "status": "ok",
+        "service": "service_b",
+        "matched_count": 3,
+        "top_errors": [
+          {
+            "error_signature": "SQLLockTimeout: inventory table locked",
+            "count": 3,
+            "sample_log": {
+              "timestamp": "2026-08-15T10:04:20",
+              "service": "service_b",
+              "level": "ERROR",
+              "trace_id": "trace-db-lock-001",
+              "event": "inventory_db_timeout",
+              "error_signature": "SQLLockTimeout: inventory table locked",
+              "message": "Inventory database timeout while executing SELECT stock FROM inventory."
+            }
+          }
+        ]
+      },
+      "mysql_inventory": {
+        "status": "ok",
+        "service": "mysql_inventory",
+        "matched_count": 0,
+        "top_errors": []
+      }
+    },
+    "deployments": {
+      "service_a": {
+        "status": "ok",
+        "service": "service_a",
+        "deployments": []
+      },
+      "service_b": {
+        "status": "ok",
+        "service": "service_b",
+        "deployments": [
+          {
+            "service": "service_b",
+            "version": "v2.3.0",
+            "git_commit": "9f3a21c",
+            "deploy_start_time": "2026-08-15T09:56:00",
+            "deploy_end_time": "2026-08-15T09:59:30",
+            "status": "success",
+            "change_summary": "Changed inventory SQL query and transaction isolation.",
+            "rollback_version": "v2.2.7",
+            "minutes_before_alert": 10.5,
+            "causality_hint": "high"
+          }
+        ]
+      },
+      "mysql_inventory": {
+        "status": "ok",
+        "service": "mysql_inventory",
+        "deployments": []
+      }
+    },
+    "similar_cases": [
+      {
+        "case_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "timeout",
+          "cascading_failure"
+        ],
+        "root_cause": "Inventory SQL transaction held row locks, causing Service B timeout and Service A cascading errors.",
+        "mitigation": "Rollback Service B to v2.2.7, kill long transactions, add SQL timeout and index review."
+      }
+    ],
+    "windows": {
+      "metrics": {
+        "start": "2026-08-15T10:00:00",
+        "end": "2026-08-15T10:15:00"
+      },
+      "logs": {
+        "start": "2026-08-15T10:00:00",
+        "end": "2026-08-15T10:15:00"
+      },
+      "deployments": {
+        "start": "2026-08-14T10:10:00",
+        "end": "2026-08-15T10:15:00"
+      }
+    },
+    "source_status": {
+      "topology:service_a": {
+        "source": "topology:service_a",
+        "status": "ok",
+        "duration_ms": 0.375,
+        "attempts": 1,
+        "record_count": 5,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "metrics:service_a": {
+        "source": "metrics:service_a",
+        "status": "ok",
+        "duration_ms": 0.16,
+        "attempts": 1,
+        "record_count": 4,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "logs:service_a": {
+        "source": "logs:service_a",
+        "status": "ok",
+        "duration_ms": 0.395,
+        "attempts": 1,
+        "record_count": 1,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "deployments:service_a": {
+        "source": "deployments:service_a",
+        "status": "ok",
+        "duration_ms": 0.246,
+        "attempts": 1,
+        "record_count": 0,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "metrics:service_b": {
+        "source": "metrics:service_b",
+        "status": "ok",
+        "duration_ms": 0.186,
+        "attempts": 1,
+        "record_count": 4,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "logs:service_b": {
+        "source": "logs:service_b",
+        "status": "ok",
+        "duration_ms": 0.252,
+        "attempts": 1,
+        "record_count": 3,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "deployments:service_b": {
+        "source": "deployments:service_b",
+        "status": "ok",
+        "duration_ms": 0.184,
+        "attempts": 1,
+        "record_count": 1,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "metrics:mysql_inventory": {
+        "source": "metrics:mysql_inventory",
+        "status": "ok",
+        "duration_ms": 0.135,
+        "attempts": 1,
+        "record_count": 4,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "logs:mysql_inventory": {
+        "source": "logs:mysql_inventory",
+        "status": "ok",
+        "duration_ms": 0.16,
+        "attempts": 1,
+        "record_count": 0,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "deployments:mysql_inventory": {
+        "source": "deployments:mysql_inventory",
+        "status": "ok",
+        "duration_ms": 0.131,
+        "attempts": 1,
+        "record_count": 0,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      },
+      "history": {
+        "source": "history",
+        "status": "ok",
+        "duration_ms": 0.148,
+        "attempts": 1,
+        "record_count": 1,
+        "truncated": false,
+        "error_type": null,
+        "error": null
+      }
+    }
+  },
+  "actions": [
+    "Check logs and traces for service_b around 2026-08-15T10:10:00.",
+    "Compare service_a with downstream metrics before treating the alerting service as the root cause.",
+    "Have the service owner review a rollback or mitigation plan; no automated remediation is executed."
+  ],
+  "limitations": [
+    "Local JSON demo evidence is used instead of live Prometheus, log, trace, and CI/CD systems.",
+    "Rule weights are transparent heuristics and do not prove causality.",
+    "No automatic remediation is executed; this project keeps humans in the loop."
+  ]
+}

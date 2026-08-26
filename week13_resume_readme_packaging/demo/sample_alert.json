@@ -1,0 +1,11 @@
+{
+  "alert_id": "ALERT-071-002",
+  "alert_name": "ServiceAHighLatency",
+  "service": "service_a",
+  "severity": "critical",
+  "starts_at": "2026-08-15T10:10:00",
+  "metric": "p95_latency_seconds",
+  "current_value": 4.8,
+  "threshold": 1.0,
+  "description": "Order API p95 latency spiked while downstream inventory calls became slow."
+}

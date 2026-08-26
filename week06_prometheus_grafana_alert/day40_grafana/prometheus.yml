@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: "prometheus_self"
+    static_configs:
+      - targets:
+          - "localhost:9090"
+
+  - job_name: "fastapi_service_a"
+    metrics_path: "/metrics"
+    static_configs:
+      - targets:
+          - "host.docker.internal:8000"
+        labels:
+          service: "service_a"
+          env: "local"

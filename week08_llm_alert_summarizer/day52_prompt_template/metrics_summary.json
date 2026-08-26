@@ -1,0 +1,35 @@
+{
+    "time_window": "last_5m",
+    "service": "service_a",
+    "endpoint": "/api/order",
+    "metric_findings": [
+        {
+            "metric": "p95_latency_seconds",
+            "current_value": 2.31,
+            "baseline": 0.35,
+            "threshold": 1.0,
+            "status": "breached",
+            "interpretation": "P95 latency is significantly higher than normal baseline."
+        },
+        {
+            "metric": "error_rate",
+            "current_value": 0.12,
+            "baseline": 0.01,
+            "threshold": 0.05,
+            "status": "breached",
+            "interpretation": "5xx error rate is above alert threshold."
+        },
+        {
+            "metric": "qps",
+            "current_value": 4.8,
+            "baseline": 5.2,
+            "threshold": null,
+            "status": "stable",
+            "interpretation": "Traffic volume is close to baseline, so latency is unlikely caused by traffic spike."
+        }
+    ],
+    "promql_refs": {
+        "p95_latency": "histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\"service_a\", endpoint=\"/api/order\"}[1m])))",
+        "error_rate": "sum(rate(aiops_http_requests_total{service=\"service_a\", http_status=~\"5..\"}[1m])) / sum(rate(aiops_http_requests_total{service=\"service_a\"}[1m]))"
+    }
+}

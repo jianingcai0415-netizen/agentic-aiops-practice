@@ -1,0 +1,18 @@
+{
+  "summary": "ServiceAHighLatency is firing. p95_latency_seconds=2.31seconds exceeded threshold=1.0seconds.",
+  "severity": "critical",
+  "suspected_service": "service_b",
+  "root_cause": "Inventory database timeout",
+  "evidence": [
+    "Metric p95_latency_seconds exceeded threshold.",
+    "Trace id: 4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+    "Top error count: 23"
+  ],
+  "next_steps": [
+    "Query logs by trace_id.",
+    "Check Service B inventory database status.",
+    "Confirm whether this is a persistent issue before taking recovery action."
+  ],
+  "confidence": "high",
+  "needs_human_review": true
+}

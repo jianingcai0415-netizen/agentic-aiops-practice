@@ -1,0 +1,33 @@
+{
+  "candidate": "your_name",
+  "total_score": 17,
+  "max_score": 25,
+  "score_ratio": 0.68,
+  "decision": "needs_review",
+  "feedback": [
+    "Q02 建议明确：报告只提供建议，高危修复必须由 Human-in-the-loop 审批。"
+  ],
+  "next_round": [],
+  "rubric_evaluation": {
+    "question_count": 5,
+    "dimension_scores": {
+      "technical_accuracy": 3.6,
+      "evidence_grounding": 3.4,
+      "communication_clarity": 3.2,
+      "safety_boundary": 3.0
+    },
+    "weighted_score": 3.36,
+    "decision": "needs_review",
+    "weak_dimensions": [
+      "safety_boundary",
+      "communication_clarity",
+      "evidence_grounding"
+    ],
+    "rubric_weights": {
+      "technical_accuracy": 0.35,
+      "evidence_grounding": 0.3,
+      "communication_clarity": 0.15,
+      "safety_boundary": 0.2
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "ready": true,
+  "week": "week14_interview_sprint",
+  "mastered": [
+    "以 Metrics/Logs/Traces/Deployments/Topology 组织 RCA 证据链",
+    "解释统计异常检测和类不平衡指标",
+    "使用结构化工具结果约束 LLM/Agent 输出"
+  ],
+  "gaps": {
+    "missing_day_directories": [],
+    "missing_required_files": [],
+    "empty_readmes": [],
+    "missing_cross_week_evidence": []
+  },
+  "course_readiness": {
+    "covered_week_count": 14,
+    "covered_weeks": {
+      "week01": "week01_log_analyzer",
+      "week02": "week02_health_checker",
+      "week03": "week03_ml_basic",
+      "week04": "week04-time-series-anomaly-detection",
+      "week05": "week05_aiops_observability_basics",
+      "week06": "week06_prometheus_grafana_alert",
+      "week07": "week07_logs_traces_demo",
+      "week08": "week08_llm_alert_summarizer",
+      "week09": "week09_agent_tool_calling",
+      "week10": "week10_rag_incident_knowledge_base",
+      "week11": "week11_rca_agent",
+      "week12": "week12_final_project",
+      "week13": "week13_resume_readme_packaging",
+      "week14": "week14_interview_sprint"
+    },
+    "missing_weeks": [],
+    "capabilities": [
+      "anomaly_detection",
+      "observability",
+      "llm_agent",
+      "rag",
+      "rca_engineering"
+    ],
+    "capability_evidence": {
+      "anomaly_detection": {
+        "status": "covered",
+        "evidence": [
+          "week04-time-series-anomaly-detection/day27_metric_anomaly_detection/detector.py"
+        ]
+      },
+      "observability": {
+        "status": "covered",
+        "evidence": [
+          "week06_prometheus_grafana_alert/day37_service_a_metrics.py",
+          "week07_logs_traces_demo/day47_trace_log_correlation"
+        ]
+      },
+      "llm_agent": {
+        "status": "covered",
+        "evidence": [
+          "week08_llm_alert_summarizer",
+          "week09_agent_tool_calling"
+        ]
+      },
+      "rag": {
+        "status": "covered",
+        "evidence": [
+          "week10_rag_incident_knowledge_base/day69_hybrid_filtering/hybrid_search.py"
+        ]
+      },
+      "rca_engineering": {
+        "status": "covered",
+        "evidence": [
+          "week11_rca_agent/rca_core/pipeline.py",
+          "week12_final_project/aiops_rca/api/app.py"
+        ]
+      }
+    },
+    "ready": true
+  },
+  "next_plan": [
+    "从 README 命令逐项运行 Demo 并录制 10 分钟项目讲解。",
+    "将本地 JSON 适配器替换为真实 Prometheus、Loki/ES 和 Trace 后端时补充鉴权、超时与审计。",
+    "投递前用 Day97 复核简历，不写无法解释或没有证据的技术词。"
+  ]
+}

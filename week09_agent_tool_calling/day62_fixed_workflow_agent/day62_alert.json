@@ -1,0 +1,10 @@
+{
+    "alert_name": "HighLatencyAndErrorRate",
+    "service": "service_a",
+    "severity": "critical",
+    "starts_at": "2026-08-22T10:00:00+08:00",
+    "metric": "p95_latency_seconds",
+    "value": 3.4,
+    "threshold": 1.0,
+    "description": "service_a p95 latency exceeded threshold and error rate increased."
+}

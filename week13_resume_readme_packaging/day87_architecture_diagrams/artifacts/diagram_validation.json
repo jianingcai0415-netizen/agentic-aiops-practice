@@ -1,0 +1,12 @@
+{
+  "system_architecture": {
+    "valid": true,
+    "missing_labels": [],
+    "line_count": 16
+  },
+  "agent_flow": {
+    "valid": true,
+    "missing_labels": [],
+    "line_count": 9
+  }
+}

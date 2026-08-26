@@ -1,0 +1,53 @@
+{
+  "gate_status": "passed",
+  "checks": {
+    "three_distinct_root_causes": true,
+    "root_cause_accuracy_is_100_percent": true,
+    "all_reports_cite_evidence": true,
+    "source_availability_meets_target": true,
+    "no_automatic_remediation": true
+  },
+  "evaluation": {
+    "scenario_count": 3,
+    "correct_root_causes": 3,
+    "root_cause_accuracy": 1.0,
+    "evidence_citation_coverage": 1.0,
+    "source_availability_rate": 1.0,
+    "mean_confidence": 0.9167,
+    "mismatches": [],
+    "scenarios": [
+      {
+        "alert_id": "ALERT-071-001",
+        "expected_root": "service_b",
+        "predicted_root": "service_b",
+        "correct": true,
+        "confidence": 0.99,
+        "evidence_cited": true,
+        "evidence_count": 3
+      },
+      {
+        "alert_id": "ALERT-071-002",
+        "expected_root": "mysql_inventory",
+        "predicted_root": "mysql_inventory",
+        "correct": true,
+        "confidence": 0.99,
+        "evidence_cited": true,
+        "evidence_count": 3
+      },
+      {
+        "alert_id": "ALERT-071-003",
+        "expected_root": "external_payment_gateway",
+        "predicted_root": "external_payment_gateway",
+        "correct": true,
+        "confidence": 0.77,
+        "evidence_cited": true,
+        "evidence_count": 2
+      }
+    ]
+  },
+  "limitations": [
+    "Ground truth comes from three controlled sandbox incidents, not production labels.",
+    "Rule confidence is an auditable heuristic score and must not be interpreted as causal probability.",
+    "Remediation remains advisory and requires human approval."
+  ]
+}

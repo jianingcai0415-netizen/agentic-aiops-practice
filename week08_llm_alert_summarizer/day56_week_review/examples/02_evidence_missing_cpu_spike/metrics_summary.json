@@ -1,0 +1,6 @@
+{
+  "cpu_usage_percent": 92.4,
+  "qps": 38.2,
+  "error_rate": 0.0,
+  "p95_latency_seconds": 0.18
+}

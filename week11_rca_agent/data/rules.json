@@ -1,0 +1,50 @@
+[
+  {
+    "rule_id": "metric_error_rate_breach",
+    "description": "Elevated error rate is positive fault evidence.",
+    "source": "metric",
+    "conditions": [{"path": "details.summary.error_rate", "operator": "gte", "value": 0.1}],
+    "score": 0.25,
+    "reason": "{service} error rate breached the 10% RCA threshold"
+  },
+  {
+    "rule_id": "metric_latency_breach",
+    "description": "P95 latency above one second is degradation evidence.",
+    "source": "metric",
+    "conditions": [{"path": "details.summary.p95_latency_seconds", "operator": "gte", "value": 1.0}],
+    "score": 0.2,
+    "reason": "{service} p95 latency breached one second"
+  },
+  {
+    "rule_id": "database_error_signature",
+    "description": "Database lock or timeout signature in an error log.",
+    "source": "log",
+    "conditions": [{"path": "details.error_signature", "operator": "regex", "value": "sql|lock|database"}],
+    "score": 0.45,
+    "reason": "{service} emitted a database lock/timeout signature"
+  },
+  {
+    "rule_id": "recent_deployment",
+    "description": "A deployment completed within 30 minutes before the alert.",
+    "source": "deployment",
+    "conditions": [{"path": "details.causality_hint", "operator": "eq", "value": "high"}],
+    "score": 0.7,
+    "reason": "{service} changed shortly before the incident"
+  },
+  {
+    "rule_id": "downstream_propagation",
+    "description": "A downstream node has strong metric and topology evidence.",
+    "source": "topology",
+    "conditions": [{"path": "details.weight", "operator": "gte", "value": 0.4}],
+    "score": 0.3,
+    "reason": "{service} is an unhealthy downstream propagation candidate"
+  },
+  {
+    "rule_id": "healthy_metric_counterevidence",
+    "description": "A service with no threshold breach receives negative evidence.",
+    "source": "metric",
+    "conditions": [{"path": "details.signals", "operator": "contains", "value": "no_threshold_breach"}],
+    "score": -0.2,
+    "reason": "{service} metrics provide counterevidence against it being the root"
+  }
+]

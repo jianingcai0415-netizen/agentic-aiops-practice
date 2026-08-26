@@ -1,0 +1,16 @@
+{
+  "candidate": "your_name",
+  "rubric": {
+    "technical_accuracy": 0.35,
+    "evidence_grounding": 0.30,
+    "communication_clarity": 0.15,
+    "safety_boundary": 0.20
+  },
+  "answers": [
+    {"question_id": "Q01", "score": 4, "scores": {"technical_accuracy": 4, "evidence_grounding": 4, "communication_clarity": 4, "safety_boundary": 3}, "notes": "先看 P95/错误率，再用 Trace 找下游，日志定案。"},
+    {"question_id": "Q02", "score": 3, "scores": {"technical_accuracy": 4, "evidence_grounding": 3, "communication_clarity": 3, "safety_boundary": 2}, "notes": "LLM 只能基于工具证据输出 JSON。"},
+    {"question_id": "Q03", "score": 4, "scores": {"technical_accuracy": 4, "evidence_grounding": 4, "communication_clarity": 3, "safety_boundary": 4}, "notes": "不看 Accuracy，重点看 Precision/Recall/F1。"},
+    {"question_id": "Q04", "score": 3, "scores": {"technical_accuracy": 3, "evidence_grounding": 3, "communication_clarity": 3, "safety_boundary": 3}, "notes": "固定顺序取证，避免自主循环。"},
+    {"question_id": "Q05", "score": 3, "scores": {"technical_accuracy": 3, "evidence_grounding": 3, "communication_clarity": 3, "safety_boundary": 3}, "notes": "RAG 先按服务和故障域过滤。"}
+  ]
+}

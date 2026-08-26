@@ -1,0 +1,108 @@
+{
+    "metadata": {
+        "alert_id": "ALERT-20260819-0001",
+        "alert_name": "ServiceAHighLatency",
+        "severity": "critical",
+        "status": "firing",
+        "source": "prometheus",
+        "environment": "local-demo",
+        "starts_at": "2026-08-19T10:05:00+08:00",
+        "summary": "Service A /api/order P95 latency is above threshold."
+    },
+    "affected_service": {
+        "service": "service_a",
+        "endpoint": "/api/order",
+        "method": "GET",
+        "dependency_chain": [
+            "client",
+            "service_a",
+            "service_b"
+        ]
+    },
+    "metrics_snapshot": {
+        "window": "last_5m",
+        "trigger_metric": "p95_latency_seconds",
+        "current_value": 2.31,
+        "threshold": 1.0,
+        "unit": "seconds",
+        "qps": 4.8,
+        "error_rate": 0.12,
+        "promql": {
+            "p95_latency": "histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\"service_a\", endpoint=\"/api/order\"}[1m])))",
+            "error_rate": "sum(rate(aiops_http_requests_total{service=\"service_a\", http_status=~\"5..\"}[1m])) / sum(rate(aiops_http_requests_total{service=\"service_a\"}[1m]))"
+        }
+    },
+    "trace_evidence": {
+        "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+        "root_span": {
+            "service": "service_a",
+            "name": "GET /api/order",
+            "duration_ms": 2310
+        },
+        "critical_path": [
+            {
+                "service": "service_a",
+                "span": "GET /api/order",
+                "duration_ms": 2310,
+                "status": "error"
+            },
+            {
+                "service": "service_a",
+                "span": "HTTP GET service_b /api/inventory",
+                "duration_ms": 2260,
+                "status": "error"
+            },
+            {
+                "service": "service_b",
+                "span": "GET /api/inventory",
+                "duration_ms": 2210,
+                "status": "error"
+            }
+        ]
+    },
+    "logs_evidence": {
+        "top_errors": [
+            {
+                "service": "service_b",
+                "signature": "Inventory database timeout",
+                "count": 23,
+                "last_seen": "2026-08-19T10:05:12+08:00",
+                "example_trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11"
+            }
+        ],
+        "matched_logs": [
+            {
+                "timestamp": "2026-08-19T10:05:10+08:00",
+                "level": "ERROR",
+                "service": "service_b",
+                "event": "inventory_db_lookup_failed",
+                "message": "Inventory database timeout.",
+                "endpoint": "/api/inventory",
+                "status_code": 500,
+                "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+                "span_id": "9c12ab34ef567890"
+            },
+            {
+                "timestamp": "2026-08-19T10:05:10+08:00",
+                "level": "ERROR",
+                "service": "service_a",
+                "event": "order_failed",
+                "message": "Order failed because downstream Service B failed.",
+                "endpoint": "/api/order",
+                "status_code": 502,
+                "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+                "span_id": "8b45cd12ef908877"
+            }
+        ]
+    },
+    "llm_constraints": {
+        "must_use_evidence_only": true,
+        "must_not_invent_service_names": true,
+        "must_return_json": true,
+        "forbidden_actions": [
+            "delete data",
+            "restart production service without approval",
+            "rollback deployment without approval"
+        ]
+    }
+}

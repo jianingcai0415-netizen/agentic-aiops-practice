@@ -1,0 +1,81 @@
+{
+  "query": "延迟升高 connection timeout",
+  "top_k": 3,
+  "results": [
+    {
+      "rank": 1,
+      "score": 0.5202311277389526,
+      "chunk_id": "INC-102::Metrics::1",
+      "text": "- `service_a_p95_latency_seconds = 5.6`\n- `service_a_error_rate = 0.42`\n- `service_b_p95_latency_seconds = 5.1`\n- `mysql_lock_wait_seconds_max = 60`\n- `tomcat_threads_busy_ratio = 0.98`",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Metrics"
+      }
+    },
+    {
+      "rank": 2,
+      "score": 0.4967126250267029,
+      "chunk_id": "INC-102::Logs::1",
+      "text": "- `java.sql.SQLTransactionRollbackException: Lock wait timeout exceeded`\n- `HTTP thread pool exhausted while waiting for service_b`\n- `Downstream timeout: inventory check exceeded 3000ms`",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Logs"
+      }
+    },
+    {
+      "rank": 3,
+      "score": 0.4355533719062805,
+      "chunk_id": "INC-102::Symptoms::1",
+      "text": "- `service_a` 大量请求返回 500 或超时。\n- `service_b` 库存检查接口响应时间急剧升高。\n- 上游看起来像 `service_a` 故障，但根因在下游数据库。",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Symptoms"
+      }
+    }
+  ]
+}

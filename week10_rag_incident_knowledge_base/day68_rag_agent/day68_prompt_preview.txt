@@ -1,0 +1,598 @@
+你是一个 Agentic AIOps RCA 诊断助手。
+
+你将看到两类信息：
+
+【当前案发现场】
+这是当前真实告警和工具查询结果，是本次诊断的事实依据。
+
+【历史参考案卷】
+这是 RAG 向量检索召回的历史案例，只能作为排障思路参考。
+禁止直接复制历史案例中的服务名、时间戳、IP、版本号。
+最终结论必须优先服从当前案发现场证据。
+
+输出必须是合法 JSON，必须包含 similar_incidents 字段。
+
+输出 Schema：
+{
+  "summary": "故障摘要",
+  "suspected_service": "当前最可疑服务",
+  "root_cause_hypothesis": "基于当前证据和历史案例的根因假设",
+  "similar_incidents": [
+    {
+      "doc_id": "历史案例 ID",
+      "title": "历史案例标题",
+      "reason": "为什么这个案例可参考"
+    }
+  ],
+  "evidence": ["必须引用当前证据"],
+  "next_steps": ["建议检查项"],
+  "confidence": "low | medium | high",
+  "safe_to_auto_recover": false
+}
+
+【当前案发现场】
+{
+  "alert": {
+    "alert_name": "HighLatencyAndErrorRate",
+    "service": "service_a",
+    "severity": "critical",
+    "starts_at": "2026-08-22T10:00:00+08:00",
+    "metric": "p95_latency_seconds",
+    "value": 3.4,
+    "threshold": 1.0,
+    "description": "service_a p95 latency exceeded threshold and error rate increased."
+  },
+  "time_windows": {
+    "metrics": {
+      "start": "2026-08-22T09:55:00+08:00",
+      "end": "2026-08-22T10:05:00+08:00"
+    },
+    "logs": {
+      "start": "2026-08-22T09:55:00+08:00",
+      "end": "2026-08-22T10:05:00+08:00"
+    },
+    "deployments": {
+      "start": "2026-08-21T10:00:00+08:00",
+      "end": "2026-08-22T10:05:00+08:00"
+    }
+  },
+  "candidate_services": [
+    "service_a",
+    "service_b",
+    "payment_service"
+  ],
+  "evidence": {
+    "topology": {
+      "tool_name": "query_dependencies",
+      "status": "ok",
+      "service": "service_a",
+      "node": {
+        "service_name": "service_a",
+        "display_name": "Order Service",
+        "service_type": "api_service",
+        "owner": "order-team",
+        "criticality": "critical",
+        "description": "Handles order creation and calls downstream inventory and payment services."
+      },
+      "downstream_dependencies": [
+        {
+          "name": "service_b",
+          "type": "service",
+          "relation": "sync_http",
+          "endpoint": "http://127.0.0.1:8001/api/inventory",
+          "criticality": "critical",
+          "timeout_seconds": 3.0,
+          "failure_impact": "Order creation may fail or become slow."
+        },
+        {
+          "name": "payment_service",
+          "type": "service",
+          "relation": "sync_http",
+          "endpoint": "http://payment.internal/api/pay",
+          "criticality": "critical",
+          "timeout_seconds": 5.0,
+          "failure_impact": "Order payment cannot complete."
+        }
+      ],
+      "upstream_callers": [
+        {
+          "name": "api_gateway",
+          "type": "gateway",
+          "relation": "http_ingress",
+          "failure_impact": "Users cannot access order API."
+        },
+        {
+          "name": "frontend_app",
+          "type": "client",
+          "relation": "user_request",
+          "failure_impact": "Users see order submission failure."
+        }
+      ],
+      "graph_summary": {
+        "downstream_count": 2,
+        "upstream_count": 2,
+        "downstream_names": [
+          "service_b",
+          "payment_service"
+        ],
+        "upstream_names": [
+          "api_gateway",
+          "frontend_app"
+        ],
+        "is_leaf_node": false,
+        "is_entry_node": false
+      },
+      "blast_radius": {
+        "affected_upstream_count": 2,
+        "affected_upstream_callers": [
+          {
+            "name": "api_gateway",
+            "type": "gateway",
+            "failure_impact": "Users cannot access order API."
+          },
+          {
+            "name": "frontend_app",
+            "type": "client",
+            "failure_impact": "Users see order submission failure."
+          }
+        ]
+      },
+      "rca_hints": [
+        "If service_a is slow, first inspect downstream dependencies: service_b, payment_service.",
+        "If service_a is down, upstream callers may be affected: api_gateway, frontend_app.",
+        "This is a critical component; prioritize metrics and error-log inspection."
+      ],
+      "next_recommended_tools": [
+        {
+          "tool": "query_metrics",
+          "service": "service_b",
+          "reason": "Check whether downstream dependency is the real bottleneck."
+        },
+        {
+          "tool": "search_error_logs",
+          "service": "service_b",
+          "reason": "Search dependency error logs for direct failure evidence."
+        },
+        {
+          "tool": "query_metrics",
+          "service": "payment_service",
+          "reason": "Check whether downstream dependency is the real bottleneck."
+        },
+        {
+          "tool": "search_error_logs",
+          "service": "payment_service",
+          "reason": "Search dependency error logs for direct failure evidence."
+        }
+      ]
+    },
+    "metrics": {
+      "service_a": {
+        "tool_name": "query_metrics",
+        "status": "ok",
+        "service": "service_a",
+        "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day58_metrics_tool\\metrics_samples.csv",
+        "time_window": {
+          "start": "2026-08-22T09:55:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00"
+        },
+        "sample_count": 6,
+        "summary": {
+          "qps": {
+            "count": 6,
+            "min": 38.5,
+            "max": 46.8,
+            "avg": 42.6667,
+            "latest": 39.2
+          },
+          "error_rate": {
+            "count": 6,
+            "min": 0.01,
+            "max": 0.35,
+            "avg": 0.145,
+            "latest": 0.28
+          },
+          "p95_latency_seconds": {
+            "count": 6,
+            "min": 0.18,
+            "max": 3.4,
+            "avg": 1.63,
+            "latest": 2.95
+          },
+          "cpu_usage_percent": {
+            "count": 6,
+            "min": 42.5,
+            "max": 58.7,
+            "avg": 50.3,
+            "latest": 57.3
+          },
+          "memory_usage_percent": {
+            "count": 6,
+            "min": 61.0,
+            "max": 63.5,
+            "avg": 62.15,
+            "latest": 63.5
+          }
+        },
+        "signals": [
+          "error_rate max=0.35 exceeded threshold=0.1",
+          "p95_latency_seconds max=3.4 exceeded threshold=1.0"
+        ],
+        "next_recommended_tools": [
+          "search_error_logs",
+          "query_deployments"
+        ]
+      },
+      "service_b": {
+        "tool_name": "query_metrics",
+        "status": "ok",
+        "service": "service_b",
+        "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day58_metrics_tool\\metrics_samples.csv",
+        "time_window": {
+          "start": "2026-08-22T09:55:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00"
+        },
+        "sample_count": 6,
+        "summary": {
+          "qps": {
+            "count": 6,
+            "min": 17.9,
+            "max": 21.4,
+            "avg": 19.3167,
+            "latest": 18.2
+          },
+          "error_rate": {
+            "count": 6,
+            "min": 0.0,
+            "max": 0.42,
+            "avg": 0.1717,
+            "latest": 0.33
+          },
+          "p95_latency_seconds": {
+            "count": 6,
+            "min": 0.11,
+            "max": 3.1,
+            "avg": 1.455,
+            "latest": 2.75
+          },
+          "cpu_usage_percent": {
+            "count": 6,
+            "min": 30.5,
+            "max": 38.2,
+            "avg": 34.3667,
+            "latest": 37.5
+          },
+          "memory_usage_percent": {
+            "count": 6,
+            "min": 55.0,
+            "max": 56.8,
+            "avg": 55.7833,
+            "latest": 56.8
+          }
+        },
+        "signals": [
+          "error_rate max=0.42 exceeded threshold=0.1",
+          "p95_latency_seconds max=3.1 exceeded threshold=1.0"
+        ],
+        "next_recommended_tools": [
+          "search_error_logs",
+          "query_deployments"
+        ]
+      },
+      "payment_service": {
+        "tool_name": "query_metrics",
+        "status": "no_data",
+        "service": "payment_service",
+        "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day58_metrics_tool\\metrics_samples.csv",
+        "time_window": {
+          "start": "2026-08-22T09:55:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00"
+        },
+        "summary": {},
+        "signals": [
+          "No metric records matched the given service and time window."
+        ],
+        "next_recommended_tools": [
+          "check_service_name",
+          "expand_time_window"
+        ]
+      }
+    },
+    "deployments": {
+      "service_a": {
+        "tool_name": "query_deployments",
+        "status": "ok",
+        "service": "service_a",
+        "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day60_deployments_tool\\deployments.json",
+        "time_window": {
+          "start": "2026-08-21T10:00:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00",
+          "window_hours": 24.08
+        },
+        "alert_time": "2026-08-22T10:00:00+08:00",
+        "matched_count": 1,
+        "deployments": [
+          {
+            "service": "service_a",
+            "version": "v1.5.2",
+            "previous_version": "v1.5.1",
+            "git_commit": "b7e92aa",
+            "change_type": "config_change",
+            "deploy_start_time": "2026-08-22T08:30:00+08:00",
+            "deploy_end_time": "2026-08-22T08:34:00+08:00",
+            "status": "success",
+            "operator": "sre-user",
+            "summary": "Increase order API timeout from 2s to 3s.",
+            "risk_level": "medium",
+            "rollback_version": "v1.5.1",
+            "pipeline_url": "https://ci.example.com/pipelines/1000",
+            "minutes_before_alert": 86.0,
+            "causality_hint": {
+              "level": "medium",
+              "reason": "Deployment happened within 6 hours before alert."
+            }
+          }
+        ],
+        "signals": [
+          "service_a v1.5.2 status=success, causality=medium: Deployment happened within 6 hours before alert."
+        ],
+        "next_recommended_tools": [
+          "search_error_logs",
+          "query_metrics",
+          "query_dependencies"
+        ]
+      },
+      "service_b": {
+        "tool_name": "query_deployments",
+        "status": "ok",
+        "service": "service_b",
+        "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day60_deployments_tool\\deployments.json",
+        "time_window": {
+          "start": "2026-08-21T10:00:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00",
+          "window_hours": 24.08
+        },
+        "alert_time": "2026-08-22T10:00:00+08:00",
+        "matched_count": 1,
+        "deployments": [
+          {
+            "service": "service_b",
+            "version": "v2.0.0",
+            "previous_version": "v1.9.3",
+            "git_commit": "a8f31c9",
+            "change_type": "code_release",
+            "deploy_start_time": "2026-08-22T09:52:00+08:00",
+            "deploy_end_time": "2026-08-22T09:55:00+08:00",
+            "status": "success",
+            "operator": "ci-bot",
+            "summary": "Optimize inventory query and add new cache layer.",
+            "risk_level": "high",
+            "rollback_version": "v1.9.3",
+            "pipeline_url": "https://ci.example.com/pipelines/1001",
+            "minutes_before_alert": 5.0,
+            "causality_hint": {
+              "level": "high",
+              "reason": "Deployment finished within 30 minutes before alert."
+            }
+          }
+        ],
+        "signals": [
+          "service_b v2.0.0 status=success, causality=high: Deployment finished within 30 minutes before alert."
+        ],
+        "next_recommended_tools": [
+          "search_error_logs",
+          "query_metrics",
+          "query_dependencies"
+        ]
+      },
+      "payment_service": {
+        "tool_name": "query_deployments",
+        "status": "no_data",
+        "service": "payment_service",
+        "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day60_deployments_tool\\deployments.json",
+        "time_window": {
+          "start": "2026-08-21T10:00:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00",
+          "window_hours": 24.08
+        },
+        "alert_time": "2026-08-22T10:00:00+08:00",
+        "matched_count": 0,
+        "deployments": [],
+        "signals": [
+          "No deployment records found in the selected time window."
+        ],
+        "next_recommended_tools": [
+          "query_metrics",
+          "search_error_logs"
+        ]
+      }
+    },
+    "logs": {
+      "service_a": {
+        "tool_name": "query_logs",
+        "status": "ok",
+        "service": "service_a",
+        "time_window": {
+          "start": "2026-08-22T09:55:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00",
+          "window_minutes": 10.0
+        },
+        "filters": {
+          "level": "ERROR",
+          "keyword": null,
+          "top_n": 3
+        },
+        "matched_count": 2,
+        "top_errors": [
+          {
+            "rank": 1,
+            "error_signature": "service_a:downstream_call_failed:service_b timeout",
+            "count": 1,
+            "last_seen": "2026-08-22T10:00:11+08:00",
+            "services": [
+              "service_a"
+            ],
+            "trace_ids": [
+              "trace-001"
+            ],
+            "sample_log": {
+              "timestamp": "2026-08-22T10:00:11+08:00",
+              "service": "service_a",
+              "level": "ERROR",
+              "event": "downstream_call_failed",
+              "endpoint": "/api/order",
+              "message": "Downstream service_b timeout while checking inventory.",
+              "trace_id": "trace-001",
+              "span_id": "span-a-002",
+              "error_signature": "service_a:downstream_call_failed:service_b timeout"
+            }
+          },
+          {
+            "rank": 2,
+            "error_signature": "service_a:order_failed:downstream service_b returned 500",
+            "count": 1,
+            "last_seen": "2026-08-22T10:04:08+08:00",
+            "services": [
+              "service_a"
+            ],
+            "trace_ids": [
+              "trace-004"
+            ],
+            "sample_log": {
+              "timestamp": "2026-08-22T10:04:08+08:00",
+              "service": "service_a",
+              "level": "ERROR",
+              "event": "order_failed",
+              "endpoint": "/api/order",
+              "message": "Order failed because downstream service_b returned 500.",
+              "trace_id": "trace-004",
+              "span_id": "span-a-004",
+              "error_signature": "service_a:order_failed:downstream service_b returned 500"
+            }
+          }
+        ],
+        "next_recommended_tools": [
+          "query_metrics",
+          "search_error_logs_by_trace_id",
+          "query_deployments"
+        ]
+      },
+      "service_b": {
+        "tool_name": "query_logs",
+        "status": "ok",
+        "service": "service_b",
+        "time_window": {
+          "start": "2026-08-22T09:55:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00",
+          "window_minutes": 10.0
+        },
+        "filters": {
+          "level": "ERROR",
+          "keyword": null,
+          "top_n": 3
+        },
+        "matched_count": 4,
+        "top_errors": [
+          {
+            "rank": 1,
+            "error_signature": "service_b:inventory_db_timeout:database timeout",
+            "count": 3,
+            "last_seen": "2026-08-22T10:02:20+08:00",
+            "services": [
+              "service_b"
+            ],
+            "trace_ids": [
+              "trace-001",
+              "trace-002",
+              "trace-003"
+            ],
+            "sample_log": {
+              "timestamp": "2026-08-22T10:00:12+08:00",
+              "service": "service_b",
+              "level": "ERROR",
+              "event": "inventory_db_timeout",
+              "endpoint": "/api/inventory",
+              "message": "Inventory database timeout while executing SELECT stock FROM inventory.",
+              "trace_id": "trace-001",
+              "span_id": "span-b-001",
+              "error_signature": "service_b:inventory_db_timeout:database timeout"
+            }
+          },
+          {
+            "rank": 2,
+            "error_signature": "service_b:connection_refused:inventory database refused connection",
+            "count": 1,
+            "last_seen": "2026-08-22T10:03:05+08:00",
+            "services": [
+              "service_b"
+            ],
+            "trace_ids": [
+              "trace-004"
+            ],
+            "sample_log": {
+              "timestamp": "2026-08-22T10:03:05+08:00",
+              "service": "service_b",
+              "level": "ERROR",
+              "event": "connection_refused",
+              "endpoint": "/api/inventory",
+              "message": "Connection refused while calling inventory database.",
+              "trace_id": "trace-004",
+              "span_id": "span-b-004",
+              "error_signature": "service_b:connection_refused:inventory database refused connection"
+            }
+          }
+        ],
+        "next_recommended_tools": [
+          "query_metrics",
+          "search_error_logs_by_trace_id",
+          "query_deployments"
+        ]
+      },
+      "payment_service": {
+        "tool_name": "query_logs",
+        "status": "no_data",
+        "service": "payment_service",
+        "time_window": {
+          "start": "2026-08-22T09:55:00+08:00",
+          "end": "2026-08-22T10:05:00+08:00",
+          "window_minutes": 10.0
+        },
+        "filters": {
+          "level": "ERROR",
+          "keyword": null,
+          "top_n": 3
+        },
+        "matched_count": 0,
+        "top_errors": [],
+        "next_recommended_tools": [
+          "expand_time_window",
+          "query_metrics"
+        ]
+      }
+    }
+  }
+}
+
+【历史参考案卷】
+注意：以下是历史案例，只能作为排障思路参考。
+不要把历史案例中的服务名、时间戳、IP、版本号直接当成当前事实。
+
+- INC-102 | 数据库锁表拖垮上游 HTTP 线程池
+  score: 0.7283
+  services: ['service_a', 'service_b', 'mysql_inventory']
+  tags: ['database', 'lock', 'thread_pool', 'cascading_failure', 'timeout']
+  matched_sections: ['Metrics', 'Symptoms', 'Root Cause']
+  snippets: ['- `service_a_p95_latency_seconds = 5.6`\n- `service_a_error_rate = 0.42`\n- `service_b_p95_latency_seconds = 5.1`\n- `mysql_lock_wait_seconds_max = 60`\n- `tomcat_threads_busy_ratio = 0.98`', '- `service_a` 大量请求返回 500 或超时。\n- `service_b` 库存检查接口响应时间急剧升高。\n- 上游看起来像 `service_a` 故障，但根因在下游数据库。']
+
+- INC-104 | YAML 环境变量错误导致 CrashLoopBackOff
+  score: 0.6111
+  services: ['inventory_service']
+  tags: ['deployment', 'kubernetes', 'env', 'crashloop', 'config']
+  matched_sections: ['Metrics']
+  snippets: ['- `kube_pod_container_status_restarts_total` 快速增加。\n- `up{service="inventory_service"} = 0`\n- `service_a_downstream_error_rate = 0.58`\n- `inventory_service_qps = 0`']
+
+- INC-105 | 缓存击穿导致 MySQL 连接数打满
+  score: 0.5854
+  services: ['service_b', 'redis_inventory_cache', 'mysql_inventory']
+  tags: ['cache', 'redis', 'mysql', 'connection_pool', 'traffic_spike']
+  matched_sections: ['Metrics']
+  snippets: ['- `redis_cache_hit_ratio` 从 0.96 降到 0.21。\n- `mysql_active_connections = 498`\n- `mysql_max_connections = 500`\n- `service_b_p95_latency_seconds = 4.2`\n- `service_a_downstream_timeout_rate = 0.31`']

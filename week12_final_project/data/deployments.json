@@ -1,0 +1,22 @@
+[
+  {
+    "service": "service_b",
+    "version": "v2.3.0",
+    "git_commit": "9f3a21c",
+    "deploy_start_time": "2026-08-15T09:56:00",
+    "deploy_end_time": "2026-08-15T09:59:30",
+    "status": "success",
+    "change_summary": "Changed inventory SQL query and transaction isolation.",
+    "rollback_version": "v2.2.7"
+  },
+  {
+    "service": "payment_service",
+    "version": "v1.8.4",
+    "git_commit": "ab22f9e",
+    "deploy_start_time": "2026-08-15T10:20:00",
+    "deploy_end_time": "2026-08-15T10:24:10",
+    "status": "success",
+    "change_summary": "Rotated outbound gateway certificate bundle.",
+    "rollback_version": "v1.8.3"
+  }
+]

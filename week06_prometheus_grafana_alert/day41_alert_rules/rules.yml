@@ -1,0 +1,93 @@
+groups:
+  - name: service_a_recording_rules
+    interval: 15s
+    rules:
+      - record: service_a:http_requests:rate1m #定义新指标的名字。命名规范：<服务名>:<含义>:<时间窗口>
+        expr: |
+          sum by (service, endpoint) (
+            rate(aiops_http_requests_total{service="service_a"}[1m])
+          )
+
+      - record: service_a:http_5xx_errors:rate1m
+        expr: |
+          sum by (service, endpoint) (
+            rate(aiops_http_requests_total{service="service_a", http_status=~"5.."}[1m])
+          )
+
+      - record: service_a:http_error_ratio:rate1m
+        expr: |
+          sum by (service, endpoint) (
+            rate(aiops_http_requests_total{service="service_a", http_status=~"5.."}[1m])
+          )
+          /
+          sum by (service, endpoint) (
+            rate(aiops_http_requests_total{service="service_a"}[1m])
+          )
+
+      - record: service_a:http_request_duration_seconds:p95_rate1m
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (service, endpoint, le) (
+              rate(aiops_http_request_duration_seconds_bucket{service="service_a"}[1m])
+            )
+          )
+
+  - name: service_a_alert_rules
+    interval: 15s
+    rules:
+      - alert: ServiceADown
+        expr: up{job="fastapi_service_a"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          service: service_a
+        annotations:
+          summary: "Service A metrics target is down"
+          description: "Prometheus cannot scrape Service A /metrics for more than 1 minute."
+
+      - alert: ServiceAHighHTTPErrorRate
+        expr: service_a:http_error_ratio:rate1m{endpoint="/api/order"} > 0.1
+        for: 1m
+        labels:
+          severity: critical
+          service: service_a
+        annotations:
+          summary: "Service A HTTP 5xx error rate is high"
+          description: "/api/order HTTP 5xx error ratio is above 10% for more than 1 minute."
+
+      - alert: ServiceAHighP95Latency
+        expr: service_a:http_request_duration_seconds:p95_rate1m{endpoint="/api/order"} > 1
+        for: 1m
+        labels:
+          severity: warning
+          service: service_a
+        annotations:
+          summary: "Service A P95 latency is high"
+          description: "/api/order P95 latency is above 1 second for more than 1 minute."
+
+      - alert: ServiceAHighBusinessFailureRate
+        expr: |
+          (
+            sum(rate(aiops_business_failures_total{service="service_a", endpoint="/api/order"}[1m]))
+            /
+            sum(rate(aiops_http_requests_total{service="service_a", endpoint="/api/order"}[1m]))
+          ) > 0.1
+        for: 1m
+        labels:
+          severity: warning
+          service: service_a
+        annotations:
+          summary: "Service A business failure rate is high"
+          description: "/api/order business failure ratio is above 10% for more than 1 minute."
+
+      - alert: ServiceATooManyInProgressRequests
+        expr: |
+          sum(aiops_http_in_progress_requests{service="service_a", endpoint="/api/order"}) > 3
+        for: 1m
+        labels:
+          severity: warning
+          service: service_a
+        annotations:
+          summary: "Service A has too many in-progress requests"
+          description: "/api/order has more than 3 in-progress requests for more than 1 minute."

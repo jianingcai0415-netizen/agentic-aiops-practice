@@ -1,0 +1,23 @@
+services:
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: day38_prometheus
+    ports:
+      - "9090:9090"
+      #主机端口:容器内部端口
+      #:ro（Read-Only 的缩写）：表示只读挂载。容器内部无法修改这个文件
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      #：分隔符，意思是将左边的映射到右边
+      - prometheus_data:/prometheus
+      #这是一个 “命名卷（Named Volume）”，它不是指向你电脑的某个文件夹，
+      #而是由 Docker 在硬盘的隐藏目录（/var/lib/docker/volumes/）里开辟的一块专用存储空间
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  prometheus_data:

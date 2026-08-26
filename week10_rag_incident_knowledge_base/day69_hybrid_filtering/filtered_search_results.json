@@ -1,0 +1,92 @@
+{
+  "query": "service_a 调用 service_b 发生 database timeout，p95 latency 升高",
+  "filters": {
+    "services": [
+      "service_a",
+      "service_b"
+    ],
+    "tags": [
+      "database",
+      "timeout"
+    ],
+    "tag_mode": "any"
+  },
+  "candidate_counts": {
+    "total_chunks": 25,
+    "after_metadata_filter": 5
+  },
+  "results": [
+    {
+      "rank": 1,
+      "score": 0.7834426760673523,
+      "chunk_id": "INC-102::Metrics::1",
+      "text": "- `service_a_p95_latency_seconds = 5.6`\n- `service_a_error_rate = 0.42`\n- `service_b_p95_latency_seconds = 5.1`\n- `mysql_lock_wait_seconds_max = 60`\n- `tomcat_threads_busy_ratio = 0.98`",
+      "metadata": {
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Metrics",
+        "severity": "P0"
+      }
+    },
+    {
+      "rank": 2,
+      "score": 0.7558550834655762,
+      "chunk_id": "INC-102::Symptoms::1",
+      "text": "- `service_a` 大量请求返回 500 或超时。\n- `service_b` 库存检查接口响应时间急剧升高。\n- 上游看起来像 `service_a` 故障，但根因在下游数据库。",
+      "metadata": {
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Symptoms",
+        "severity": "P0"
+      }
+    },
+    {
+      "rank": 3,
+      "score": 0.7222046256065369,
+      "chunk_id": "INC-102::Root Cause::1",
+      "text": "库存表发生长事务锁表，`service_b` 查询库存时持续等待数据库锁。`service_a` 同步等待 `service_b`，最终 HTTP 线程池耗尽，形成级联故障。",
+      "metadata": {
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Root Cause",
+        "severity": "P0"
+      }
+    }
+  ]
+}

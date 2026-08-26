@@ -1,0 +1,22 @@
+global:
+#global:（关键字）：这是 YAML 的顶级键，定义了 Prometheus 的全局默认行为
+  scrape_interval: 15s #Prometheus 会每隔 15 秒 向所有目标发起一次 HTTP 请求
+  evaluation_interval: 15s #你定义的告警规则会每隔 15 秒 被 Prometheus 评估一次
+
+scrape_configs:
+#这是一个列表（List）。每一个以 - 开头的项目，都代表一个独立的“监控作业（Job）”。Prometheus 会并行执行这些任务
+  - job_name: "prometheus_self"
+    static_configs: #表示采用 静态服务发现。即目标地址是写死在这个配置文件里的，不需要通过 Consul 或 K8s API 动态查找。
+      - targets:
+          - "localhost:9090"
+
+  - job_name: "fastapi_service_a"
+    metrics_path: "/metrics"  # 显式指定抓取路径
+    static_configs:
+      - targets:
+          - "host.docker.internal:8000"
+        labels:
+          service: "service_a"
+          env: "local"
+          #两个自定义标签,当 Prometheus 抓取到 aiops_http_requests_total 等数据时，
+          #它会强制给每一条时间序列额外贴上 service="service_a" 和 env="local" 的标签

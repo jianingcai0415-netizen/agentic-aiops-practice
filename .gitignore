@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local secrets
+.env
+*.env
+!.env.example
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Runtime noise
+*.log
+!week01_log_analyzer/sample.log
+tmp/
+temp/
+
+# Local planning and job-reference material
+docs/superpowers/
+岗位要求.png
+
+# Large regenerated artifacts can be rebuilt from scripts
+week10_rag_incident_knowledge_base/day67_vector_search/vector_index.json
+
+# Runtime RCA reports: keep named examples, ignore generated UUID reports
+week12_final_project/reports/RCA-anl-*.json
+week12_final_project/reports/service_reports/
+week12_final_project/reports/verification_*.json
+week12_final_project/reports/api_e2e_payment_report.json

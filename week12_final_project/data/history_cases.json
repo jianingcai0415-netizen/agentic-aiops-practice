@@ -1,0 +1,18 @@
+[
+  {
+    "case_id": "INC-102",
+    "title": "数据库锁表拖垮上游 HTTP 线程池",
+    "services": ["service_a", "service_b", "mysql_inventory"],
+    "tags": ["database", "lock", "timeout", "cascading_failure"],
+    "root_cause": "Inventory SQL transaction held row locks, causing Service B timeout and Service A cascading errors.",
+    "mitigation": "Rollback Service B to v2.2.7, kill long transactions, add SQL timeout and index review."
+  },
+  {
+    "case_id": "INC-103",
+    "title": "第三方支付证书过期导致 SSL 握手失败",
+    "services": ["payment_service", "external_payment_gateway"],
+    "tags": ["payment", "ssl", "certificate", "network"],
+    "root_cause": "Outbound certificate bundle expired after deployment.",
+    "mitigation": "Rollback certificate bundle, refresh CA chain, add certificate expiry alert."
+  }
+]

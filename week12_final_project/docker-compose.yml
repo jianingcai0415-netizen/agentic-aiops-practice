@@ -1,0 +1,28 @@
+services:
+  aiops-rca-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8012:8000"
+    environment:
+      AIOPS_DATA_DIR: /app/data
+      AIOPS_REPORT_DIR: /app/reports
+      AIOPS_METRICS_WINDOW_MINUTES: "10"
+      AIOPS_LOGS_WINDOW_MINUTES: "10"
+      AIOPS_DEPLOYMENT_LOOKBACK_HOURS: "24"
+      AIOPS_LATENCY_THRESHOLD_SECONDS: "1.0"
+      AIOPS_ERROR_RATE_THRESHOLD: "0.1"
+      AIOPS_MAX_TOP_ERRORS: "5"
+      AIOPS_MAX_RESULT_RECORDS: "500"
+    volumes:
+      - rca_reports:/app/reports
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/ready', timeout=2)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  rca_reports:

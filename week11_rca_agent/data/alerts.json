@@ -1,0 +1,35 @@
+[
+  {
+    "alert_id": "ALERT-071-001",
+    "alert_name": "HighErrorRateAfterDeployment",
+    "service": "service_b",
+    "severity": "critical",
+    "starts_at": "2026-08-15T10:05:00",
+    "metric": "error_rate",
+    "current_value": 0.42,
+    "threshold": 0.1,
+    "description": "Inventory API started returning HTTP 500 shortly after a new release."
+  },
+  {
+    "alert_id": "ALERT-071-002",
+    "alert_name": "ServiceAHighLatency",
+    "service": "service_a",
+    "severity": "critical",
+    "starts_at": "2026-08-15T10:10:00",
+    "metric": "p95_latency_seconds",
+    "current_value": 4.8,
+    "threshold": 1.0,
+    "description": "Order API p95 latency spiked while downstream inventory calls became slow."
+  },
+  {
+    "alert_id": "ALERT-071-003",
+    "alert_name": "PaymentGatewaySSLError",
+    "service": "payment_service",
+    "severity": "warning",
+    "starts_at": "2026-08-15T11:02:00",
+    "metric": "error_rate",
+    "current_value": 0.18,
+    "threshold": 0.05,
+    "description": "Payment callbacks failed with SSL handshake errors."
+  }
+]

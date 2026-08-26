@@ -1,0 +1,9 @@
+flowchart TD
+    Start[Receive Alert] --> Topology[1. 查询拓扑]
+    Topology --> Metrics[2. 查询指标]
+    Metrics --> Deployment[3. 查询发布]
+    Deployment --> Logs[4. 查询日志]
+    Logs --> History[5. 检索历史案例 RAG]
+    History --> Score[Rule-based evidence scoring]
+    Score --> Report[Generate RCA Report]
+    Report --> Human[Human-in-the-loop review]

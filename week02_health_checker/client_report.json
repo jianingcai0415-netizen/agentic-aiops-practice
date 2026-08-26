@@ -1,0 +1,21 @@
+{
+    "total_count": 2,
+    "success_count": 1,
+    "failed_count": 1,
+    "results": [
+        {
+            "url": "https://www.python.org",
+            "status": "OK",
+            "status_code": 200,
+            "response_time": 0.543133,
+            "error": null
+        },
+        {
+            "url": "https://not-exist-aiops-demo.invalid",
+            "status": "FAILED",
+            "status_code": null,
+            "response_time": null,
+            "error": "('Connection aborted.', ConnectionAbortedError(10053, '你的主机中的软件中止了一个已建立的连接。', None, 10053, None))"
+        }
+    ]
+}

@@ -1,0 +1,77 @@
+{
+  "project_name": "Agentic AIOps RCA Demo",
+  "consistent": true,
+  "checked_claims": [
+    {
+      "text": "构建基于 FastAPI 的可解释 RCA API，聚合告警、拓扑、指标、日志、发布与历史案例。",
+      "valid": true,
+      "evidence_paths": [
+        "week12_final_project/aiops_rca/api/routes/analysis.py",
+        "week12_final_project/aiops_rca/agent/service.py",
+        "week12_final_project/tests/test_api.py"
+      ],
+      "missing_paths": [],
+      "required_tokens": [
+        "/api/v1/analyses",
+        "BackgroundTasks",
+        "RCAService"
+      ],
+      "missing_tokens": [],
+      "evidence_sha256": {
+        "week12_final_project\\aiops_rca\\api\\routes\\analysis.py": "df5f62a2b8879240b5530e5ce889c272ca94cfeeb96de2120587f97c8aa142e9",
+        "week12_final_project\\aiops_rca\\agent\\service.py": "03ce039c806953c5f8bfa7c4f8e858b3ac4ed0a22bf8aebfc7bbcabd8363c7c3",
+        "week12_final_project\\tests\\test_api.py": "6f69e6a13ccbca4ae356c9812b0245cd3b8edcf0a05abf814c222cbfd69252a1"
+      }
+    },
+    {
+      "text": "实现全局 Z-score、Rolling Z-score 与 Isolation Forest 的异常检测对比，并以 Precision、Recall、F1 评估。",
+      "valid": true,
+      "evidence_paths": [
+        "week04-time-series-anomaly-detection/day27_metric_anomaly_detection/detector.py",
+        "week14_interview_sprint/day93_anomaly_detection_faq/anomaly_review.py",
+        "week14_interview_sprint/interview_tools/anomaly_evaluation.py"
+      ],
+      "missing_paths": [],
+      "required_tokens": [
+        "IsolationForest",
+        "rolling",
+        "precision",
+        "recall",
+        "f1"
+      ],
+      "missing_tokens": [],
+      "evidence_sha256": {
+        "week04-time-series-anomaly-detection\\day27_metric_anomaly_detection\\detector.py": "08aeed2a3cf3575bb975a2bebdb0474d938bc3c5531b14b3affdbbd612ddb0d1",
+        "week14_interview_sprint\\day93_anomaly_detection_faq\\anomaly_review.py": "8946c3043f79164a4245787069917f28ce51c241a5db28be58af21631b8c99f3",
+        "week14_interview_sprint\\interview_tools\\anomaly_evaluation.py": "3ce86618d4b05f0f8216b44d45f49f58b8c585afe23b5570117234045814cef3"
+      }
+    },
+    {
+      "text": "实现 RAG 历史故障检索与服务/故障域前置过滤，为 Agent RCA 提供可引用证据。",
+      "valid": true,
+      "evidence_paths": [
+        "week10_rag_incident_knowledge_base/day69_hybrid_filtering/hybrid_search.py",
+        "week10_rag_incident_knowledge_base/day68_rag_agent/rag_enhanced_agent.py"
+      ],
+      "missing_paths": [],
+      "required_tokens": [
+        "search_with_metadata_filter",
+        "service",
+        "tags",
+        "similar_incidents"
+      ],
+      "missing_tokens": [],
+      "evidence_sha256": {
+        "week10_rag_incident_knowledge_base\\day69_hybrid_filtering\\hybrid_search.py": "740e18875bda039807444d6f952b417ac24e77382bce883ae913a1b6d21c191b",
+        "week10_rag_incident_knowledge_base\\day68_rag_agent\\rag_enhanced_agent.py": "74aa31405d33b7b36fc22038e0eb046bff03b544e91a23f5a60d4dfd0bc528bf"
+      }
+    }
+  ],
+  "missing_evidence": [],
+  "unsupported_claims": [],
+  "verification_summary": {
+    "claim_count": 3,
+    "valid_claim_count": 3
+  },
+  "rule": "只保留能在仓库中找到代码、测试或文档证据的表述；不虚构线上性能数字。"
+}

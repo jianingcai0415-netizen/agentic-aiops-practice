@@ -1,0 +1,44 @@
+{
+  "alert_name": "ServiceAHighLatencyWithDownstreamFailure",
+  "service": "service_a",
+  "severity": "critical",
+  "status": "firing",
+  "starts_at": "2026-08-19T09:02:16+00:00",
+  "ends_at": null,
+  "metric": "p95_latency_seconds",
+  "value": 2.31,
+  "threshold": 1.0,
+  "unit": "seconds",
+  "time_window": {
+    "lookback_minutes": 5,
+    "for_minutes": 1
+  },
+  "labels": {
+    "environment": "local-demo",
+    "endpoint": "/api/order",
+    "method": "GET",
+    "instance": "127.0.0.1:8000"
+  },
+  "annotations": {
+    "summary": "Service A /api/order latency is above threshold.",
+    "description": "The local demo alert is aligned with Day47 trace-log samples."
+  },
+  "diagnosis_hints": {
+    "required_anchors": [
+      "service",
+      "starts_at",
+      "alert_name",
+      "metric"
+    ],
+    "suggested_tools": [
+      "query_metrics",
+      "query_traces",
+      "query_logs",
+      "aggregate_top_errors"
+    ],
+    "related_trace_id": "a1d28b577c8e60651829e7e288781403"
+  },
+  "evidence_refs": {
+    "log_query": "query_logs(trace_id='a1d28b577c8e60651829e7e288781403')"
+  }
+}

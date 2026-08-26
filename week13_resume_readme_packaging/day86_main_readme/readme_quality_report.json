@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "headings": [
+    "Week 12：Agentic AIOps RCA 工程化项目",
+    "1. 项目定位与边界",
+    "2. 目录与职责",
+    "3. 快速开始",
+    "4. 一键验证",
+    "5. Docker 与 Compose",
+    "6. 配置",
+    "7. 验收与面试复盘",
+    "8. 当前限制与生产升级"
+  ],
+  "missing_sections": [],
+  "word_count": 435,
+  "command_check": {
+    "commands_checked": [
+      "run_demo.py",
+      "scripts\\run_e2e.py",
+      "scripts\\run_demo.ps1",
+      "run_demo.py"
+    ],
+    "invalid_commands": [],
+    "passed": true
+  },
+  "link_check": {
+    "local_links": [],
+    "missing_links": [],
+    "passed": true
+  }
+}

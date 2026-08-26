@@ -1,0 +1,19 @@
+{
+  "compression_strategy": "time_window + error_filter + top_n",
+  "top_errors": [
+    {
+      "evidence_id": "log_top_1",
+      "error_signature": "service_b:inventory_db_lookup_failed:Inventory database timeout.",
+      "count": 23,
+      "last_seen": "2026-08-22T10:05:12+08:00",
+      "services": [
+        "service_b"
+      ],
+      "events": [
+        "inventory_db_lookup_failed"
+      ],
+      "example_trace_id": "trace-db-timeout-001",
+      "example_message": "Inventory database timeout."
+    }
+  ]
+}

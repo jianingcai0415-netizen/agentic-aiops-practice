@@ -1,0 +1,16 @@
+{
+  "source": "local_day55_demo",
+  "service": "service_a",
+  "endpoint": "/api/order",
+  "metric_snapshot": {
+    "p95_latency_seconds": 2.31,
+    "threshold_seconds": 1.0,
+    "http_5xx_error_rate": 0.35,
+    "qps": 12.4
+  },
+  "interpretation": {
+    "latency_status": "above_threshold",
+    "error_rate_status": "elevated",
+    "suspected_dependency": "service_b"
+  }
+}

@@ -1,0 +1,13 @@
+.env
+.venv
+__pycache__
+.pytest_cache
+reports
+tests
+day78_project_structure
+day79_config_management
+day80_unit_tests
+day81_api_wrapper
+day82_dockerization
+day83_e2e_script
+day84_engineering_review

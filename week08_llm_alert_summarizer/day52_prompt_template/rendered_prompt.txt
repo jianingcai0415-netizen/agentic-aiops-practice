@@ -1,0 +1,159 @@
+你是一个拥有 15 年经验的资深 SRE 和 AIOps 诊断专家。
+
+你的任务：
+请根据下面提供的告警数据、指标摘要和日志片段，生成一份结构化告警诊断摘要。
+
+重要约束：
+1. 你只能使用输入证据进行判断。
+2. 不要编造不存在的服务名、指标名、日志、命令或根因。
+3. 如果证据不足，必须明确写出 evidence_insufficient。
+4. 不要建议无人工确认的高危操作，例如删除数据、重启生产服务、回滚生产发布。
+5. 你必须且只能输出一个合法 JSON 对象。
+6. 不要输出 Markdown 标记，不要输出 ```json，不要输出任何解释性废话。
+
+输入证据如下：
+
+[告警数据 alert_json]
+{
+  "alert_name": "ServiceAHighLatency",
+  "service": "service_a",
+  "severity": "critical",
+  "status": "firing",
+  "starts_at": "2026-08-20T10:05:00+08:00",
+  "ends_at": null,
+  "metric": "p95_latency_seconds",
+  "value": 2.31,
+  "threshold": 1.0,
+  "unit": "seconds",
+  "time_window": {
+    "lookback_minutes": 5,
+    "for_minutes": 1
+  },
+  "labels": {
+    "environment": "local-demo",
+    "endpoint": "/api/order",
+    "method": "GET",
+    "instance": "127.0.0.1:8000"
+  },
+  "annotations": {
+    "summary": "Service A /api/order P95 latency is above threshold.",
+    "description": "The P95 latency of service_a /api/order exceeded 1.0 second for at least 1 minute."
+  },
+  "diagnosis_hints": {
+    "required_anchors": [
+      "service",
+      "starts_at",
+      "alert_name",
+      "metric"
+    ],
+    "suggested_tools": [
+      "query_metrics",
+      "query_traces",
+      "query_logs",
+      "aggregate_top_errors"
+    ],
+    "related_trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11"
+  },
+  "evidence_refs": {
+    "promql": "histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\"service_a\", endpoint=\"/api/order\"}[1m])))",
+    "log_query": "query_logs(service='service_a', level='ERROR', start_time='2026-08-20T10:00:00+08:00', end_time='2026-08-20T10:10:00+08:00')"
+  }
+}
+
+[指标摘要 metrics_summary]
+{
+  "time_window": "last_5m",
+  "service": "service_a",
+  "endpoint": "/api/order",
+  "metric_findings": [
+    {
+      "metric": "p95_latency_seconds",
+      "current_value": 2.31,
+      "baseline": 0.35,
+      "threshold": 1.0,
+      "status": "breached",
+      "interpretation": "P95 latency is significantly higher than normal baseline."
+    },
+    {
+      "metric": "error_rate",
+      "current_value": 0.12,
+      "baseline": 0.01,
+      "threshold": 0.05,
+      "status": "breached",
+      "interpretation": "5xx error rate is above alert threshold."
+    },
+    {
+      "metric": "qps",
+      "current_value": 4.8,
+      "baseline": 5.2,
+      "threshold": null,
+      "status": "stable",
+      "interpretation": "Traffic volume is close to baseline, so latency is unlikely caused by traffic spike."
+    }
+  ],
+  "promql_refs": {
+    "p95_latency": "histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\"service_a\", endpoint=\"/api/order\"}[1m])))",
+    "error_rate": "sum(rate(aiops_http_requests_total{service=\"service_a\", http_status=~\"5..\"}[1m])) / sum(rate(aiops_http_requests_total{service=\"service_a\"}[1m]))"
+  }
+}
+
+[日志片段 log_snippets]
+{
+  "source": "day45_top_errors_and_day44_trace_query",
+  "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+  "top_errors": [
+    {
+      "service": "service_b",
+      "error_signature": "Inventory database timeout",
+      "count": 23,
+      "last_seen": "2026-08-20T10:05:12+08:00",
+      "example_message": "Inventory database timeout."
+    }
+  ],
+  "matched_logs": [
+    {
+      "timestamp": "2026-08-20T10:05:10+08:00",
+      "level": "ERROR",
+      "service": "service_b",
+      "event": "inventory_db_lookup_failed",
+      "message": "Inventory database timeout.",
+      "endpoint": "/api/inventory",
+      "status_code": 500,
+      "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+      "span_id": "9c12ab34ef567890"
+    },
+    {
+      "timestamp": "2026-08-20T10:05:10+08:00",
+      "level": "ERROR",
+      "service": "service_a",
+      "event": "order_failed",
+      "message": "Order failed because downstream Service B failed.",
+      "endpoint": "/api/order",
+      "status_code": 502,
+      "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+      "span_id": "8b45cd12ef908877"
+    }
+  ]
+}
+
+你必须输出如下 JSON 结构：
+
+{
+  "summary": "50 字以内的故障摘要",
+  "severity": "critical | warning | info",
+  "suspected_service": "最可疑的服务名，如果证据不足则为 unknown",
+  "root_cause_hypothesis": "基于证据的根因假设，如果证据不足则写 evidence_insufficient",
+  "evidence": [
+    {
+      "type": "alert | metric | log",
+      "detail": "引用一条具体证据"
+    }
+  ],
+  "next_steps": [
+    "建议下一步检查动作 1",
+    "建议下一步检查动作 2"
+  ],
+  "confidence": "low | medium | high",
+  "need_more_info": true,
+  "safe_to_auto_recover": false
+}

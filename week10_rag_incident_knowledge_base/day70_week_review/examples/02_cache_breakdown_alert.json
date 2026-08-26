@@ -1,0 +1,37 @@
+{
+    "alert_name": "InventoryLatencySpike",
+    "service": "service_b",
+    "severity": "critical",
+    "description": "Inventory service latency increased while Redis cache hit ratio dropped and MySQL connections reached capacity.",
+    "candidate_services": [
+        "service_b",
+        "redis_inventory_cache",
+        "mysql_inventory"
+    ],
+    "tags": [
+        "cache",
+        "redis",
+        "mysql",
+        "connection_pool"
+    ],
+    "metrics_snapshot": {
+        "service_b_p95_latency_seconds": 4.2,
+        "redis_cache_hit_ratio": 0.21,
+        "mysql_active_connections": 498,
+        "mysql_max_connections": 500
+    },
+    "log_evidence": [
+        {
+            "service": "service_b",
+            "event": "cache_miss_burst",
+            "message": "Redis cache miss burst detected for hot key inventory:item:1001.",
+            "error_signature": "service_b:cache_miss_burst:hot key expired"
+        },
+        {
+            "service": "mysql_inventory",
+            "event": "connection_pool_exhausted",
+            "message": "SQLTransientConnectionException: Connection is not available.",
+            "error_signature": "mysql_inventory:connection_pool_exhausted"
+        }
+    ]
+}

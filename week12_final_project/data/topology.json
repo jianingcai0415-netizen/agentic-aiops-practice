@@ -1,0 +1,27 @@
+{
+  "service_a": {
+    "downstream_dependencies": ["service_b"],
+    "upstream_callers": ["api_gateway", "frontend_app"],
+    "business_role": "Order API"
+  },
+  "service_b": {
+    "downstream_dependencies": ["mysql_inventory"],
+    "upstream_callers": ["service_a"],
+    "business_role": "Inventory API"
+  },
+  "mysql_inventory": {
+    "downstream_dependencies": [],
+    "upstream_callers": ["service_b"],
+    "business_role": "Inventory database"
+  },
+  "payment_service": {
+    "downstream_dependencies": ["external_payment_gateway"],
+    "upstream_callers": ["api_gateway"],
+    "business_role": "Payment API"
+  },
+  "external_payment_gateway": {
+    "downstream_dependencies": [],
+    "upstream_callers": ["payment_service"],
+    "business_role": "Third-party dependency"
+  }
+}

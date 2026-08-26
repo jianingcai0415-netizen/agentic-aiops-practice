@@ -1,0 +1,2 @@
+2026-06-01 10:00:05 ERROR database connection failed
+2026-06-01 10:00:08 ERROR request timeout

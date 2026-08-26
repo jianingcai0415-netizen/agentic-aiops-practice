@@ -1,0 +1,141 @@
+{
+    "service_a": {
+        "service_name": "service_a",
+        "display_name": "Order Service",
+        "service_type": "api_service",
+        "owner": "order-team",
+        "criticality": "critical",
+        "description": "Handles order creation and calls downstream inventory and payment services.",
+        "downstream_dependencies": [
+            {
+                "name": "service_b",
+                "type": "service",
+                "relation": "sync_http",
+                "endpoint": "http://127.0.0.1:8001/api/inventory",
+                "criticality": "critical",
+                "timeout_seconds": 3.0,
+                "failure_impact": "Order creation may fail or become slow."
+            },
+            {
+                "name": "payment_service",
+                "type": "service",
+                "relation": "sync_http",
+                "endpoint": "http://payment.internal/api/pay",
+                "criticality": "critical",
+                "timeout_seconds": 5.0,
+                "failure_impact": "Order payment cannot complete."
+            }
+        ],
+        "upstream_callers": [
+            {
+                "name": "api_gateway",
+                "type": "gateway",
+                "relation": "http_ingress",
+                "failure_impact": "Users cannot access order API."
+            },
+            {
+                "name": "frontend_app",
+                "type": "client",
+                "relation": "user_request",
+                "failure_impact": "Users see order submission failure."
+            }
+        ]
+    },
+    "service_b": {
+        "service_name": "service_b",
+        "display_name": "Inventory Service",
+        "service_type": "api_service",
+        "owner": "inventory-team",
+        "criticality": "critical",
+        "description": "Checks inventory stock and depends on inventory database.",
+        "downstream_dependencies": [
+            {
+                "name": "mysql_inventory",
+                "type": "database",
+                "relation": "sql",
+                "endpoint": "mysql://inventory-db:3306/inventory",
+                "criticality": "critical",
+                "timeout_seconds": 2.0,
+                "failure_impact": "Inventory lookup times out or returns 500."
+            },
+            {
+                "name": "redis_inventory_cache",
+                "type": "cache",
+                "relation": "tcp",
+                "endpoint": "redis://inventory-cache:6379",
+                "criticality": "medium",
+                "timeout_seconds": 1.0,
+                "failure_impact": "Inventory queries may become slower after cache miss."
+            }
+        ],
+        "upstream_callers": [
+            {
+                "name": "service_a",
+                "type": "service",
+                "relation": "sync_http",
+                "failure_impact": "Order creation is delayed or fails."
+            }
+        ]
+    },
+    "mysql_inventory": {
+        "service_name": "mysql_inventory",
+        "display_name": "Inventory MySQL",
+        "service_type": "database",
+        "owner": "db-team",
+        "criticality": "critical",
+        "description": "Stores inventory stock records.",
+        "downstream_dependencies": [],
+        "upstream_callers": [
+            {
+                "name": "service_b",
+                "type": "service",
+                "relation": "sql",
+                "failure_impact": "Inventory service cannot read stock data."
+            }
+        ]
+    },
+    "redis_inventory_cache": {
+        "service_name": "redis_inventory_cache",
+        "display_name": "Inventory Redis Cache",
+        "service_type": "cache",
+        "owner": "infra-team",
+        "criticality": "medium",
+        "description": "Caches hot inventory records.",
+        "downstream_dependencies": [],
+        "upstream_callers": [
+            {
+                "name": "service_b",
+                "type": "service",
+                "relation": "tcp",
+                "failure_impact": "Inventory lookup latency may increase."
+            }
+        ]
+    },
+    "payment_service": {
+        "service_name": "payment_service",
+        "display_name": "Payment Service",
+        "service_type": "api_service",
+        "owner": "payment-team",
+        "criticality": "critical",
+        "description": "Handles payment authorization.",
+        "downstream_dependencies": [
+            {
+                "name": "payment_db",
+                "type": "database",
+                "relation": "sql",
+                "endpoint": "mysql://payment-db:3306/payment",
+                "criticality": "critical",
+                "timeout_seconds": 3.0,
+                "failure_impact": "Payment authorization may fail."
+            }
+        ],
+        "upstream_callers": [
+            {
+                "name": "service_a",
+                "type": "service",
+                "relation": "sync_http",
+                "failure_impact": "Order payment cannot complete."
+            }
+        ]
+    }
+}

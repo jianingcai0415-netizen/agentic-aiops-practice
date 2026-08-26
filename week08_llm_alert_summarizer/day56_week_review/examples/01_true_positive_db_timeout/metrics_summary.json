@@ -1,0 +1,6 @@
+{
+  "qps": 42.5,
+  "error_rate": 0.18,
+  "p95_latency_seconds": 2.8,
+  "suspected_endpoint": "/api/order"
+}

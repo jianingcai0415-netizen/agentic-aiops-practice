@@ -1,0 +1,5 @@
+{
+  "compression_strategy": "time_window + error_filter + top_n",
+  "top_errors": [],
+  "grounding_rule": "No error log evidence found. LLM must not invent root cause."
+}

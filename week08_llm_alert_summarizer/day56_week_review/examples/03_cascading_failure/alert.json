@@ -1,0 +1,9 @@
+{
+  "alert_name": "ErrorRateSpike",
+  "service": "service_a",
+  "severity": "critical",
+  "starts_at": "2026-08-22T14:30:00+08:00",
+  "metric": "http_5xx_error_rate",
+  "value": 0.35,
+  "threshold": 0.1
+}

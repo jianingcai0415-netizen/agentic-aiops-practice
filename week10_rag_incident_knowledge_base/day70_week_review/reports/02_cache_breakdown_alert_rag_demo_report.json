@@ -1,0 +1,186 @@
+{
+  "case_file": "02_cache_breakdown_alert.json",
+  "query": "alert_name: InventoryLatencySpike\nservice: service_b\nseverity: critical\ndescription: Inventory service latency increased while Redis cache hit ratio dropped and MySQL connections reached capacity.\ncandidate_services: service_b, redis_inventory_cache, mysql_inventory\ntags: cache, redis, mysql, connection_pool\nmetric service_b_p95_latency_seconds: 4.2\nmetric redis_cache_hit_ratio: 0.21\nmetric mysql_active_connections: 498\nmetric mysql_max_connections: 500\nlog: service_b cache_miss_burst Redis cache miss burst detected for hot key inventory:item:1001. service_b:cache_miss_burst:hot key expired\nlog: mysql_inventory connection_pool_exhausted SQLTransientConnectionException: Connection is not available. mysql_inventory:connection_pool_exhausted",
+  "filters": {
+    "services": [
+      "service_b",
+      "redis_inventory_cache",
+      "mysql_inventory"
+    ],
+    "tags": [
+      "cache",
+      "redis",
+      "mysql",
+      "connection_pool"
+    ]
+  },
+  "candidate_counts": {
+    "pure_vector_total_chunks": 25,
+    "hybrid_after_metadata_filter": 5
+  },
+  "without_rag_agent": {
+    "mode": "without_rag",
+    "summary": "service_b triggered InventoryLatencySpike. The agent can only give generic troubleshooting advice.",
+    "limitations": [
+      "No historical incident was retrieved.",
+      "The answer cannot cite previous verified remediation.",
+      "The diagnosis is more likely to be generic."
+    ],
+    "generic_next_steps": [
+      "Check service metrics.",
+      "Check recent error logs.",
+      "Check downstream dependencies."
+    ]
+  },
+  "retrieval_comparison": {
+    "pure_vector_top_k": [
+      {
+        "rank": 1,
+        "score": 0.7407437562942505,
+        "chunk_id": "INC-105::Symptoms::1",
+        "doc_id": "INC-105",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "section": "Symptoms",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "text": "- `service_b` 查询库存接口延迟升高。\n- Redis 命中率骤降。\n- MySQL 连接数接近上限。\n- 上游订单接口出现级联超时。"
+      },
+      {
+        "rank": 2,
+        "score": 0.7349367737770081,
+        "chunk_id": "INC-105::Metrics::1",
+        "doc_id": "INC-105",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "section": "Metrics",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "text": "- `redis_cache_hit_ratio` 从 0.96 降到 0.21。\n- `mysql_active_connections = 498`\n- `mysql_max_connections = 500`\n- `service_b_p95_latency_seconds = 4.2`\n- `service_a_downstream_timeout_rate = 0.31`"
+      },
+      {
+        "rank": 3,
+        "score": 0.7176966071128845,
+        "chunk_id": "INC-105::Logs::1",
+        "doc_id": "INC-105",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "section": "Logs",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "text": "- `Redis cache miss burst detected for hot key inventory:item:1001`\n- `SQLTransientConnectionException: Connection is not available`\n- `Downstream inventory query timeout`"
+      }
+    ],
+    "hybrid_top_k": [
+      {
+        "rank": 1,
+        "score": 0.7407437562942505,
+        "chunk_id": "INC-105::Symptoms::1",
+        "doc_id": "INC-105",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "section": "Symptoms",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "text": "- `service_b` 查询库存接口延迟升高。\n- Redis 命中率骤降。\n- MySQL 连接数接近上限。\n- 上游订单接口出现级联超时。"
+      },
+      {
+        "rank": 2,
+        "score": 0.7349367737770081,
+        "chunk_id": "INC-105::Metrics::1",
+        "doc_id": "INC-105",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "section": "Metrics",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "text": "- `redis_cache_hit_ratio` 从 0.96 降到 0.21。\n- `mysql_active_connections = 498`\n- `mysql_max_connections = 500`\n- `service_b_p95_latency_seconds = 4.2`\n- `service_a_downstream_timeout_rate = 0.31`"
+      },
+      {
+        "rank": 3,
+        "score": 0.7176966071128845,
+        "chunk_id": "INC-105::Logs::1",
+        "doc_id": "INC-105",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "section": "Logs",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "text": "- `Redis cache miss burst detected for hot key inventory:item:1001`\n- `SQLTransientConnectionException: Connection is not available`\n- `Downstream inventory query timeout`"
+      }
+    ]
+  },
+  "with_rag_agent": {
+    "mode": "with_rag",
+    "summary": "service_b triggered InventoryLatencySpike. The agent retrieved historical incidents before generating RCA.",
+    "similar_incidents": [
+      {
+        "doc_id": "INC-105",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "score": 0.7407437562942505,
+        "matched_section": "Symptoms",
+        "reason": "This incident matched the current alert after service/tag pre-filtering and vector similarity ranking."
+      }
+    ],
+    "rag_value": [
+      "Historical cases make the diagnosis citeable.",
+      "Metadata filtering reduces cross-domain retrieval noise.",
+      "Vector similarity finds semantically similar incidents even when wording differs."
+    ],
+    "suggested_use": "Inject these similar incidents into the final LLM prompt as historical references, but do not treat their service names, timestamps, or versions as current facts."
+  }
+}

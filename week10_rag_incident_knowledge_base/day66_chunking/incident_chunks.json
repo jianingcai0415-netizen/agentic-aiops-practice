@@ -1,0 +1,556 @@
+{
+  "source_incident_count": 5,
+  "chunk_count": 25,
+  "chunks": [
+    {
+      "chunk_id": "INC-101::Symptoms::1",
+      "text": "- `order_service` 响应逐渐变慢，接口偶发超时。\n- Pod 在高峰期多次重启。\n- 用户侧表现为订单提交卡顿和少量失败。",
+      "metadata": {
+        "doc_id": "INC-101",
+        "source_file": "INC-101-java-fullgc-oom.md",
+        "title": "Java 内存泄漏导致 Full GC 与 OOM",
+        "services": [
+          "order_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "memory",
+          "java",
+          "full_gc",
+          "oom",
+          "slow_burn"
+        ],
+        "section": "Symptoms"
+      }
+    },
+    {
+      "chunk_id": "INC-101::Metrics::1",
+      "text": "- `jvm_memory_used_bytes` 持续上升。\n- `jvm_gc_pause_seconds_count` 在 30 分钟内快速增加。\n- `http_request_duration_seconds_p95` 从 0.3s 升高到 4.8s。\n- `container_restart_count` 在 1 小时内增加 3 次。",
+      "metadata": {
+        "doc_id": "INC-101",
+        "source_file": "INC-101-java-fullgc-oom.md",
+        "title": "Java 内存泄漏导致 Full GC 与 OOM",
+        "services": [
+          "order_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "memory",
+          "java",
+          "full_gc",
+          "oom",
+          "slow_burn"
+        ],
+        "section": "Metrics"
+      }
+    },
+    {
+      "chunk_id": "INC-101::Logs::1",
+      "text": "- `java.lang.OutOfMemoryError: Java heap space`\n- `Full GC pause exceeded threshold: 5.2s`\n- `Killed process due to memory limit`",
+      "metadata": {
+        "doc_id": "INC-101",
+        "source_file": "INC-101-java-fullgc-oom.md",
+        "title": "Java 内存泄漏导致 Full GC 与 OOM",
+        "services": [
+          "order_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "memory",
+          "java",
+          "full_gc",
+          "oom",
+          "slow_burn"
+        ],
+        "section": "Logs"
+      }
+    },
+    {
+      "chunk_id": "INC-101::Root Cause::1",
+      "text": "新版本在订单聚合逻辑中引入本地缓存，但没有设置最大容量和 TTL。缓存对象持续堆积，引发频繁 Full GC，最终触发 OOM Kill。",
+      "metadata": {
+        "doc_id": "INC-101",
+        "source_file": "INC-101-java-fullgc-oom.md",
+        "title": "Java 内存泄漏导致 Full GC 与 OOM",
+        "services": [
+          "order_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "memory",
+          "java",
+          "full_gc",
+          "oom",
+          "slow_burn"
+        ],
+        "section": "Root Cause"
+      }
+    },
+    {
+      "chunk_id": "INC-101::Mitigation::1",
+      "text": "1. 立即回滚 `order_service` 到上一稳定版本。\n2. 给本地缓存增加最大容量和过期时间。\n3. 增加 JVM heap 使用率与 Full GC 次数告警。\n4. 在压测中加入长时间运行场景，观察内存趋势。",
+      "metadata": {
+        "doc_id": "INC-101",
+        "source_file": "INC-101-java-fullgc-oom.md",
+        "title": "Java 内存泄漏导致 Full GC 与 OOM",
+        "services": [
+          "order_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "memory",
+          "java",
+          "full_gc",
+          "oom",
+          "slow_burn"
+        ],
+        "section": "Mitigation"
+      }
+    },
+    {
+      "chunk_id": "INC-102::Symptoms::1",
+      "text": "- `service_a` 大量请求返回 500 或超时。\n- `service_b` 库存检查接口响应时间急剧升高。\n- 上游看起来像 `service_a` 故障，但根因在下游数据库。",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Symptoms"
+      }
+    },
+    {
+      "chunk_id": "INC-102::Metrics::1",
+      "text": "- `service_a_p95_latency_seconds = 5.6`\n- `service_a_error_rate = 0.42`\n- `service_b_p95_latency_seconds = 5.1`\n- `mysql_lock_wait_seconds_max = 60`\n- `tomcat_threads_busy_ratio = 0.98`",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Metrics"
+      }
+    },
+    {
+      "chunk_id": "INC-102::Logs::1",
+      "text": "- `java.sql.SQLTransactionRollbackException: Lock wait timeout exceeded`\n- `HTTP thread pool exhausted while waiting for service_b`\n- `Downstream timeout: inventory check exceeded 3000ms`",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Logs"
+      }
+    },
+    {
+      "chunk_id": "INC-102::Root Cause::1",
+      "text": "库存表发生长事务锁表，`service_b` 查询库存时持续等待数据库锁。`service_a` 同步等待 `service_b`，最终 HTTP 线程池耗尽，形成级联故障。",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Root Cause"
+      }
+    },
+    {
+      "chunk_id": "INC-102::Mitigation::1",
+      "text": "1. Kill 阻塞库存表的长事务。\n2. 给库存更新 SQL 增加索引并缩短事务范围。\n3. 给 `service_a -> service_b` 调用增加熔断和 fallback。\n4. 增加数据库锁等待时间告警。",
+      "metadata": {
+        "doc_id": "INC-102",
+        "source_file": "INC-102-db-lock-thread-pool.md",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "severity": "P0",
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "section": "Mitigation"
+      }
+    },
+    {
+      "chunk_id": "INC-103::Symptoms::1",
+      "text": "- 支付成功率明显下降。\n- 下单流程中支付步骤失败，但订单创建服务本身正常。\n- 故障集中在调用外部支付网关的请求。",
+      "metadata": {
+        "doc_id": "INC-103",
+        "source_file": "INC-103-payment-ssl-expired.md",
+        "title": "第三方支付证书过期导致 SSL 握手失败",
+        "services": [
+          "payment_service",
+          "external_payment_gateway"
+        ],
+        "severity": "P0",
+        "tags": [
+          "payment",
+          "ssl",
+          "certificate",
+          "third_party",
+          "dependency"
+        ],
+        "section": "Symptoms"
+      }
+    },
+    {
+      "chunk_id": "INC-103::Metrics::1",
+      "text": "- `payment_success_rate` 从 0.997 降到 0.61。\n- `payment_service_error_rate = 0.39`\n- `external_gateway_call_latency_p95 = 2.4`\n- `service_a_qps` 基本稳定。",
+      "metadata": {
+        "doc_id": "INC-103",
+        "source_file": "INC-103-payment-ssl-expired.md",
+        "title": "第三方支付证书过期导致 SSL 握手失败",
+        "services": [
+          "payment_service",
+          "external_payment_gateway"
+        ],
+        "severity": "P0",
+        "tags": [
+          "payment",
+          "ssl",
+          "certificate",
+          "third_party",
+          "dependency"
+        ],
+        "section": "Metrics"
+      }
+    },
+    {
+      "chunk_id": "INC-103::Logs::1",
+      "text": "- `javax.net.ssl.SSLHandshakeException: PKIX path validation failed`\n- `certificate has expired`\n- `Failed to call external payment gateway`",
+      "metadata": {
+        "doc_id": "INC-103",
+        "source_file": "INC-103-payment-ssl-expired.md",
+        "title": "第三方支付证书过期导致 SSL 握手失败",
+        "services": [
+          "payment_service",
+          "external_payment_gateway"
+        ],
+        "severity": "P0",
+        "tags": [
+          "payment",
+          "ssl",
+          "certificate",
+          "third_party",
+          "dependency"
+        ],
+        "section": "Logs"
+      }
+    },
+    {
+      "chunk_id": "INC-103::Root Cause::1",
+      "text": "外部支付网关证书过期，`payment_service` 与网关建立 TLS 连接时 SSL 握手失败，导致支付请求大量失败。",
+      "metadata": {
+        "doc_id": "INC-103",
+        "source_file": "INC-103-payment-ssl-expired.md",
+        "title": "第三方支付证书过期导致 SSL 握手失败",
+        "services": [
+          "payment_service",
+          "external_payment_gateway"
+        ],
+        "severity": "P0",
+        "tags": [
+          "payment",
+          "ssl",
+          "certificate",
+          "third_party",
+          "dependency"
+        ],
+        "section": "Root Cause"
+      }
+    },
+    {
+      "chunk_id": "INC-103::Mitigation::1",
+      "text": "1. 联系第三方支付网关确认并更新证书。\n2. 临时切换备用支付通道。\n3. 给证书有效期增加提前 14 天告警。\n4. 支付依赖调用增加降级策略和清晰错误码。",
+      "metadata": {
+        "doc_id": "INC-103",
+        "source_file": "INC-103-payment-ssl-expired.md",
+        "title": "第三方支付证书过期导致 SSL 握手失败",
+        "services": [
+          "payment_service",
+          "external_payment_gateway"
+        ],
+        "severity": "P0",
+        "tags": [
+          "payment",
+          "ssl",
+          "certificate",
+          "third_party",
+          "dependency"
+        ],
+        "section": "Mitigation"
+      }
+    },
+    {
+      "chunk_id": "INC-104::Symptoms::1",
+      "text": "- `inventory_service` 发布后实例无法稳定启动。\n- Kubernetes 显示 Pod 反复重启。\n- 上游 `service_a` 调用库存接口失败。",
+      "metadata": {
+        "doc_id": "INC-104",
+        "source_file": "INC-104-env-crashloop.md",
+        "title": "YAML 环境变量错误导致 CrashLoopBackOff",
+        "services": [
+          "inventory_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "deployment",
+          "kubernetes",
+          "env",
+          "crashloop",
+          "config"
+        ],
+        "section": "Symptoms"
+      }
+    },
+    {
+      "chunk_id": "INC-104::Metrics::1",
+      "text": "- `kube_pod_container_status_restarts_total` 快速增加。\n- `up{service=\"inventory_service\"} = 0`\n- `service_a_downstream_error_rate = 0.58`\n- `inventory_service_qps = 0`",
+      "metadata": {
+        "doc_id": "INC-104",
+        "source_file": "INC-104-env-crashloop.md",
+        "title": "YAML 环境变量错误导致 CrashLoopBackOff",
+        "services": [
+          "inventory_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "deployment",
+          "kubernetes",
+          "env",
+          "crashloop",
+          "config"
+        ],
+        "section": "Metrics"
+      }
+    },
+    {
+      "chunk_id": "INC-104::Logs::1",
+      "text": "- `KeyError: 'DATABASE_URL'`\n- `Application startup failed: missing required environment variable DATABASE_URL`\n- `Back-off restarting failed container`",
+      "metadata": {
+        "doc_id": "INC-104",
+        "source_file": "INC-104-env-crashloop.md",
+        "title": "YAML 环境变量错误导致 CrashLoopBackOff",
+        "services": [
+          "inventory_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "deployment",
+          "kubernetes",
+          "env",
+          "crashloop",
+          "config"
+        ],
+        "section": "Logs"
+      }
+    },
+    {
+      "chunk_id": "INC-104::Root Cause::1",
+      "text": "新版本 Kubernetes YAML 中将 `DATABASE_URL` 错写为 `DATABSE_URL`。应用启动时读取不到必要配置，导致容器启动失败并进入 CrashLoopBackOff。",
+      "metadata": {
+        "doc_id": "INC-104",
+        "source_file": "INC-104-env-crashloop.md",
+        "title": "YAML 环境变量错误导致 CrashLoopBackOff",
+        "services": [
+          "inventory_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "deployment",
+          "kubernetes",
+          "env",
+          "crashloop",
+          "config"
+        ],
+        "section": "Root Cause"
+      }
+    },
+    {
+      "chunk_id": "INC-104::Mitigation::1",
+      "text": "1. 修复 YAML 环境变量名称并重新部署。\n2. 在 CI 中增加配置必填项校验。\n3. 应用启动时输出结构化配置校验错误。\n4. 给 CrashLoopBackOff 增加告警规则。",
+      "metadata": {
+        "doc_id": "INC-104",
+        "source_file": "INC-104-env-crashloop.md",
+        "title": "YAML 环境变量错误导致 CrashLoopBackOff",
+        "services": [
+          "inventory_service"
+        ],
+        "severity": "P1",
+        "tags": [
+          "deployment",
+          "kubernetes",
+          "env",
+          "crashloop",
+          "config"
+        ],
+        "section": "Mitigation"
+      }
+    },
+    {
+      "chunk_id": "INC-105::Symptoms::1",
+      "text": "- `service_b` 查询库存接口延迟升高。\n- Redis 命中率骤降。\n- MySQL 连接数接近上限。\n- 上游订单接口出现级联超时。",
+      "metadata": {
+        "doc_id": "INC-105",
+        "source_file": "INC-105-cache-breakdown-mysql.md",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "severity": "P1",
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "section": "Symptoms"
+      }
+    },
+    {
+      "chunk_id": "INC-105::Metrics::1",
+      "text": "- `redis_cache_hit_ratio` 从 0.96 降到 0.21。\n- `mysql_active_connections = 498`\n- `mysql_max_connections = 500`\n- `service_b_p95_latency_seconds = 4.2`\n- `service_a_downstream_timeout_rate = 0.31`",
+      "metadata": {
+        "doc_id": "INC-105",
+        "source_file": "INC-105-cache-breakdown-mysql.md",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "severity": "P1",
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "section": "Metrics"
+      }
+    },
+    {
+      "chunk_id": "INC-105::Logs::1",
+      "text": "- `Redis cache miss burst detected for hot key inventory:item:1001`\n- `SQLTransientConnectionException: Connection is not available`\n- `Downstream inventory query timeout`",
+      "metadata": {
+        "doc_id": "INC-105",
+        "source_file": "INC-105-cache-breakdown-mysql.md",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "severity": "P1",
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "section": "Logs"
+      }
+    },
+    {
+      "chunk_id": "INC-105::Root Cause::1",
+      "text": "热点库存 key 同时过期，短时间大量请求绕过 Redis 直接访问 MySQL。MySQL 连接池被打满，导致 `service_b` 延迟升高并拖慢上游服务。",
+      "metadata": {
+        "doc_id": "INC-105",
+        "source_file": "INC-105-cache-breakdown-mysql.md",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "severity": "P1",
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "section": "Root Cause"
+      }
+    },
+    {
+      "chunk_id": "INC-105::Mitigation::1",
+      "text": "1. 给热点 key TTL 增加随机抖动。\n2. 对热点 key 做缓存预热。\n3. 增加 Redis 命中率和 MySQL 连接池告警。\n4. 对库存查询增加请求合并和限流保护。",
+      "metadata": {
+        "doc_id": "INC-105",
+        "source_file": "INC-105-cache-breakdown-mysql.md",
+        "title": "缓存击穿导致 MySQL 连接数打满",
+        "services": [
+          "service_b",
+          "redis_inventory_cache",
+          "mysql_inventory"
+        ],
+        "severity": "P1",
+        "tags": [
+          "cache",
+          "redis",
+          "mysql",
+          "connection_pool",
+          "traffic_spike"
+        ],
+        "section": "Mitigation"
+      }
+    }
+  ]
+}

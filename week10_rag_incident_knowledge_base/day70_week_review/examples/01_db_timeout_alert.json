@@ -1,0 +1,36 @@
+{
+    "alert_name": "HighLatencyAndErrorRate",
+    "service": "service_a",
+    "severity": "critical",
+    "description": "service_a order API latency increased and downstream inventory calls started timing out.",
+    "candidate_services": [
+        "service_a",
+        "service_b",
+        "mysql_inventory"
+    ],
+    "tags": [
+        "database",
+        "timeout",
+        "cascading_failure"
+    ],
+    "metrics_snapshot": {
+        "service_a_p95_latency_seconds": 3.4,
+        "service_a_error_rate": 0.35,
+        "service_b_p95_latency_seconds": 3.1,
+        "service_b_error_rate": 0.42
+    },
+    "log_evidence": [
+        {
+            "service": "service_a",
+            "event": "downstream_call_failed",
+            "message": "Downstream service_b timeout while checking inventory.",
+            "error_signature": "service_a:downstream_call_failed:service_b timeout"
+        },
+        {
+            "service": "service_b",
+            "event": "inventory_db_timeout",
+            "message": "Inventory database timeout while executing SELECT stock FROM inventory.",
+            "error_signature": "service_b:inventory_db_timeout:database timeout"
+        }
+    ]
+}

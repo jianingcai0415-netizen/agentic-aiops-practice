@@ -1,0 +1,59 @@
+{
+  "report_status": "ok",
+  "generated_from": {
+    "alert": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day55_context_compression\\day55_alert.json",
+    "metrics": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day55_context_compression\\day55_metrics_summary.json",
+    "log_evidence": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day55_context_compression\\compressed_log_evidence.json"
+  },
+  "provider_metadata": {
+    "provider": "openai-compatible",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-v4-flash",
+    "usage": {
+      "prompt_tokens": 1704,
+      "completion_tokens": 2102,
+      "total_tokens": 3806,
+      "prompt_tokens_details": {
+        "cached_tokens": 1664
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 1598
+      },
+      "prompt_cache_hit_tokens": 1664,
+      "prompt_cache_miss_tokens": 40
+    },
+    "response_id": "b73c6ed0-d2ff-443a-9b31-4ee83a6b211f"
+  },
+  "diagnosis": {
+    "summary": "Service A /api/order 延迟超阈值且 5xx 错误率升高，根因指向 Service B 库存数据库查询超时，导致内部服务返回 500。",
+    "severity": "critical",
+    "suspected_service": "service_b",
+    "root_cause_hypothesis": "Service B 的库存数据库查找超时，导致对 Service A 的 /api/inventory 调用返回 HTTP 500，进而造成 /api/order 请求失败和高延迟。",
+    "potential_impact": "下单接口 /api/order 出现大量失败，p95 延迟达到 2.31s，HTTP 5xx 错误率升至 35%，可能影响用户下单和订单处理流程。",
+    "evidence": [
+      {
+        "type": "log",
+        "detail": "Inventory database timeout.",
+        "evidence_id": "log_top_1",
+        "why_it_matters": "直接显示 service_b 在库存数据库查找时发生超时，与告警时间和 trace 对应，是根因的底层信号。"
+      },
+      {
+        "type": "log",
+        "detail": "500 Server Error: Internal Server Error for url: http://127.0.0.1:8001/api/inventory?item_id=1&simulate_slow=False&simulate_error=True",
+        "evidence_id": "log_top_2",
+        "why_it_matters": "service_a 收到 service_b 的 500 错误导致订单失败，解释了 /api/order 高延迟和 5xx 错误率升高。"
+      }
+    ],
+    "next_steps": [
+      "检查 service_b 依赖的库存数据库连接池、超时设置及该时段的慢查询日志。",
+      "确认 service_b 实例 127.0.0.1:8001 的健康状态和资源使用情况。",
+      "结合 trace a1d28b577c8e60651829e7e288781403 查看 service_a 到 service_b 调用的完整链路耗时。",
+      "调查数据库服务在 2026-08-19T09:02 前后的网络和负载情况。"
+    ],
+    "confidence": "high",
+    "need_more_info": true,
+    "safe_to_auto_recover": false
+  },
+  "raw_llm_output": "{\n  \"summary\": \"Service A /api/order 延迟超阈值且 5xx 错误率升高，根因指向 Service B 库存数据库查询超时，导致内部服务返回 500。\",\n  \"severity\": \"critical\",\n  \"suspected_service\": \"service_b\",\n  \"root_cause_hypothesis\": \"Service B 的库存数据库查找超时，导致对 Service A 的 /api/inventory 调用返回 HTTP 500，进而造成 /api/order 请求失败和高延迟。\",\n  \"potential_impact\": \"下单接口 /api/order 出现大量失败，p95 延迟达到 2.31s，HTTP 5xx 错误率升至 35%，可能影响用户下单和订单处理流程。\",\n  \"evidence\": [\n    {\n      \"type\": \"log\",\n      \"detail\": \"Inventory database timeout.\",\n      \"evidence_id\": \"log_top_1\",\n      \"why_it_matters\": \"直接显示 service_b 在库存数据库查找时发生超时，与告警时间和 trace 对应，是根因的底层信号。\"\n    },\n    {\n      \"type\": \"log\",\n      \"detail\": \"500 Server Error: Internal Server Error for url: http://127.0.0.1:8001/api/inventory?item_id=1&simulate_slow=False&simulate_error=True\",\n      \"evidence_id\": \"log_top_2\",\n      \"why_it_matters\": \"service_a 收到 service_b 的 500 错误导致订单失败，解释了 /api/order 高延迟和 5xx 错误率升高。\"\n    }\n  ],\n  \"next_steps\": [\n    \"检查 service_b 依赖的库存数据库连接池、超时设置及该时段的慢查询日志。\",\n    \"确认 service_b 实例 127.0.0.1:8001 的健康状态和资源使用情况。\",\n    \"结合 trace a1d28b577c8e60651829e7e288781403 查看 service_a 到 service_b 调用的完整链路耗时。\",\n    \"调查数据库服务在 2026-08-19T09:02 前后的网络和负载情况。\"\n  ],\n  \"confidence\": \"high\",\n  \"need_more_info\": true,\n  \"safe_to_auto_recover\": false\n}",
+  "parse_error": null
+}

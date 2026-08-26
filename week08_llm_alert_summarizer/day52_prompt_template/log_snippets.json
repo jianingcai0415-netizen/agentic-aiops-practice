@@ -1,0 +1,37 @@
+{
+    "source": "day45_top_errors_and_day44_trace_query",
+    "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+    "top_errors": [
+        {
+            "service": "service_b",
+            "error_signature": "Inventory database timeout",
+            "count": 23,
+            "last_seen": "2026-08-20T10:05:12+08:00",
+            "example_message": "Inventory database timeout."
+        }
+    ],
+    "matched_logs": [
+        {
+            "timestamp": "2026-08-20T10:05:10+08:00",
+            "level": "ERROR",
+            "service": "service_b",
+            "event": "inventory_db_lookup_failed",
+            "message": "Inventory database timeout.",
+            "endpoint": "/api/inventory",
+            "status_code": 500,
+            "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+            "span_id": "9c12ab34ef567890"
+        },
+        {
+            "timestamp": "2026-08-20T10:05:10+08:00",
+            "level": "ERROR",
+            "service": "service_a",
+            "event": "order_failed",
+            "message": "Order failed because downstream Service B failed.",
+            "endpoint": "/api/order",
+            "status_code": 502,
+            "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+            "span_id": "8b45cd12ef908877"
+        }
+    ]
+}

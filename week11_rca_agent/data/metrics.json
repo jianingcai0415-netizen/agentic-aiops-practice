@@ -1,0 +1,42 @@
+{
+  "service_a": {
+    "qps_avg": 92.4,
+    "qps_drop_percent": 31.0,
+    "error_rate": 0.28,
+    "p95_latency_seconds": 4.8,
+    "cpu_usage_percent": 51.0,
+    "memory_usage_percent": 62.0
+  },
+  "service_b": {
+    "qps_avg": 88.7,
+    "qps_drop_percent": 26.0,
+    "error_rate": 0.42,
+    "p95_latency_seconds": 4.4,
+    "cpu_usage_percent": 76.0,
+    "memory_usage_percent": 71.0
+  },
+  "mysql_inventory": {
+    "qps_avg": 240.0,
+    "qps_drop_percent": 0.0,
+    "error_rate": 0.08,
+    "p95_latency_seconds": 5.2,
+    "cpu_usage_percent": 96.0,
+    "memory_usage_percent": 83.0
+  },
+  "payment_service": {
+    "qps_avg": 35.5,
+    "qps_drop_percent": 18.0,
+    "error_rate": 0.18,
+    "p95_latency_seconds": 1.2,
+    "cpu_usage_percent": 43.0,
+    "memory_usage_percent": 58.0
+  },
+  "external_payment_gateway": {
+    "qps_avg": 35.0,
+    "qps_drop_percent": 20.0,
+    "error_rate": 0.21,
+    "p95_latency_seconds": 2.3,
+    "cpu_usage_percent": 0.0,
+    "memory_usage_percent": 0.0
+  }
+}

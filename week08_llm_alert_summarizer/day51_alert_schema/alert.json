@@ -1,0 +1,45 @@
+{
+    "alert_name": "ServiceAHighLatency",
+    "service": "service_a",
+    "severity": "critical",
+    "status": "firing",
+    "starts_at": "2026-08-20T10:05:00+08:00",
+    "ends_at": null,
+    "metric": "p95_latency_seconds",
+    "value": 2.31,
+    "threshold": 1.0,
+    "unit": "seconds",
+    "time_window": {
+        "lookback_minutes": 5,
+        "for_minutes": 1
+    },
+    "labels": {
+        "environment": "local-demo",
+        "endpoint": "/api/order",
+        "method": "GET",
+        "instance": "127.0.0.1:8000"
+    },
+    "annotations": {
+        "summary": "Service A /api/order P95 latency is above threshold.",
+        "description": "The P95 latency of service_a /api/order exceeded 1.0 second for at least 1 minute."
+    },
+    "diagnosis_hints": {
+        "required_anchors": [
+            "service",
+            "starts_at",
+            "alert_name",
+            "metric"
+        ],
+        "suggested_tools": [
+            "query_metrics",
+            "query_traces",
+            "query_logs",
+            "aggregate_top_errors"
+        ],
+        "related_trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11"
+    },
+    "evidence_refs": {
+        "promql": "histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\"service_a\", endpoint=\"/api/order\"}[1m])))",
+        "log_query": "query_logs(service='service_a', level='ERROR', start_time='2026-08-20T10:00:00+08:00', end_time='2026-08-20T10:10:00+08:00')"
+    }
+}

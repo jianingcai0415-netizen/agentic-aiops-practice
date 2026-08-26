@@ -1,0 +1,33 @@
+{
+  "compression_strategy": "time_window + error_filter + top_n",
+  "top_errors": [
+    {
+      "evidence_id": "log_top_1",
+      "error_signature": "service_b:inventory_service_unavailable:Connection refused.",
+      "count": 86,
+      "last_seen": "2026-08-22T14:30:42+08:00",
+      "services": [
+        "service_b"
+      ],
+      "events": [
+        "inventory_service_unavailable"
+      ],
+      "example_trace_id": "trace-cascade-001",
+      "example_message": "Connection refused while calling inventory database."
+    },
+    {
+      "evidence_id": "log_top_2",
+      "error_signature": "service_a:order_failed:Downstream service_b failed.",
+      "count": 64,
+      "last_seen": "2026-08-22T14:30:45+08:00",
+      "services": [
+        "service_a"
+      ],
+      "events": [
+        "order_failed"
+      ],
+      "example_trace_id": "trace-cascade-001",
+      "example_message": "Order failed because downstream service_b failed."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+algorithm,anomaly_type,total,detected,recall_by_type
+global_zscore,contextual_qps_drop_error_spike,16,16,1.0
+global_zscore,downstream_latency_level_shift,21,21,1.0
+global_zscore,memory_leak_level_shift,121,91,0.7521
+global_zscore,spike_cpu_latency,1,1,1.0
+global_zscore,traffic_spike_cc_attack,4,4,1.0
+rolling_zscore,contextual_qps_drop_error_spike,16,5,0.3125
+rolling_zscore,downstream_latency_level_shift,21,3,0.1429
+rolling_zscore,memory_leak_level_shift,121,1,0.0083
+rolling_zscore,spike_cpu_latency,1,1,1.0
+rolling_zscore,traffic_spike_cc_attack,4,4,1.0
+isolation_forest,contextual_qps_drop_error_spike,16,16,1.0
+isolation_forest,downstream_latency_level_shift,21,21,1.0
+isolation_forest,memory_leak_level_shift,121,52,0.4298
+isolation_forest,spike_cpu_latency,1,1,1.0
+isolation_forest,traffic_spike_cc_attack,4,4,1.0

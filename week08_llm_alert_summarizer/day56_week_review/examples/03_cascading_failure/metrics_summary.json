@@ -1,0 +1,10 @@
+{
+  "qps": 55.0,
+  "error_rate": 0.35,
+  "p95_latency_seconds": 3.4,
+  "affected_endpoints": [
+    "/api/order",
+    "/api/payment",
+    "/api/cart"
+  ]
+}

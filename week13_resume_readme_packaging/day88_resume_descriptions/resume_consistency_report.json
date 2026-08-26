@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "unsupported_claims": [],
+  "missing_evidence": [],
+  "matched_keywords": [
+    "AIOps",
+    "LLM Agent",
+    "Tool Calling",
+    "RAG",
+    "RCA",
+    "Prometheus"
+  ],
+  "required_keywords": [
+    "AIOps",
+    "LLM Agent",
+    "Tool Calling",
+    "RAG",
+    "RCA",
+    "Prometheus"
+  ],
+  "missing_evidence_paths": []
+}

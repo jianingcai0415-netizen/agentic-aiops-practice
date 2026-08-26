@@ -1,0 +1,35 @@
+{
+  "report_status": "ok",
+  "generated_from": {
+    "alert": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day56_week_review\\examples\\01_true_positive_db_timeout\\alert.json",
+    "metrics": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day56_week_review\\examples\\01_true_positive_db_timeout\\metrics_summary.json",
+    "log_evidence": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day56_week_review\\examples\\01_true_positive_db_timeout\\compressed_log_evidence.json"
+  },
+  "provider_metadata": {
+    "provider": "mock"
+  },
+  "diagnosis": {
+    "summary": "service_a 告警与高频错误日志相关",
+    "severity": "critical",
+    "suspected_service": "service_b",
+    "root_cause_hypothesis": "service_b:inventory_db_lookup_failed:Inventory database timeout.",
+    "potential_impact": "用户可能遇到接口失败、下单延迟或库存查询失败",
+    "evidence": [
+      {
+        "type": "log",
+        "detail": "Inventory database timeout.",
+        "evidence_id": "log_top_1",
+        "why_it_matters": "该错误在窗口内出现 23 次，属于高频主干异常。"
+      }
+    ],
+    "next_steps": [
+      "根据 example_trace_id 查询完整 Trace",
+      "检查 suspected_service 的数据库连接、超时和下游依赖"
+    ],
+    "confidence": "medium",
+    "need_more_info": false,
+    "safe_to_auto_recover": false
+  },
+  "raw_llm_output": "{\"summary\": \"service_a 告警与高频错误日志相关\", \"severity\": \"critical\", \"suspected_service\": \"service_b\", \"root_cause_hypothesis\": \"service_b:inventory_db_lookup_failed:Inventory database timeout.\", \"potential_impact\": \"用户可能遇到接口失败、下单延迟或库存查询失败\", \"evidence\": [{\"type\": \"log\", \"detail\": \"Inventory database timeout.\", \"evidence_id\": \"log_top_1\", \"why_it_matters\": \"该错误在窗口内出现 23 次，属于高频主干异常。\"}], \"next_steps\": [\"根据 example_trace_id 查询完整 Trace\", \"检查 suspected_service 的数据库连接、超时和下游依赖\"], \"confidence\": \"medium\", \"need_more_info\": false, \"safe_to_auto_recover\": false}",
+  "parse_error": null
+}

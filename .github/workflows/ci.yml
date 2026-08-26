@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements-ci.txt
+            week12_final_project/requirements.txt
+
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements-ci.txt
+
+      - name: Compile Python sources
+        run: python -m compileall -q week01_log_analyzer week02_health_checker week03_ml_basic week04-time-series-anomaly-detection week05_aiops_observability_basics week06_prometheus_grafana_alert week07_logs_traces_demo week08_llm_alert_summarizer week09_agent_tool_calling week10_rag_incident_knowledge_base week11_rca_agent week12_final_project week13_resume_readme_packaging week14_interview_sprint
+
+      - name: Run automated tests
+        run: >-
+          python -m pytest
+          week02_health_checker/day14_tests
+          week08_llm_alert_summarizer/day55_context_compression
+          week11_rca_agent/tests
+          week12_final_project/tests
+          week13_resume_readme_packaging
+          week14_interview_sprint/tests
+          -q -p no:cacheprovider
+
+      - name: Audit repository delivery risks
+        run: python week13_resume_readme_packaging/day90_github_cleanup/audit_repository.py --repo-root . --output /tmp/repository_audit_report.json

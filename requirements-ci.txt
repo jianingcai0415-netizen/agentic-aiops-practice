@@ -1,0 +1,2 @@
+-r week12_final_project/requirements.txt
+requests>=2.31,<3.0

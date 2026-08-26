@@ -1,0 +1,62 @@
+[
+    {
+        "service": "service_b",
+        "version": "v2.0.0",
+        "previous_version": "v1.9.3",
+        "git_commit": "a8f31c9",
+        "change_type": "code_release",
+        "deploy_start_time": "2026-08-22T09:52:00+08:00",
+        "deploy_end_time": "2026-08-22T09:55:00+08:00",
+        "status": "success",
+        "operator": "ci-bot",
+        "summary": "Optimize inventory query and add new cache layer.",
+        "risk_level": "high",
+        "rollback_version": "v1.9.3",
+        "pipeline_url": "https://ci.example.com/pipelines/1001"
+    },
+    {
+        "service": "service_a",
+        "version": "v1.5.2",
+        "previous_version": "v1.5.1",
+        "git_commit": "b7e92aa",
+        "change_type": "config_change",
+        "deploy_start_time": "2026-08-22T08:30:00+08:00",
+        "deploy_end_time": "2026-08-22T08:34:00+08:00",
+        "status": "success",
+        "operator": "sre-user",
+        "summary": "Increase order API timeout from 2s to 3s.",
+        "risk_level": "medium",
+        "rollback_version": "v1.5.1",
+        "pipeline_url": "https://ci.example.com/pipelines/1000"
+    },
+    {
+        "service": "service_b",
+        "version": "v2.0.1",
+        "previous_version": "v2.0.0",
+        "git_commit": "c9d02ef",
+        "change_type": "rollback",
+        "deploy_start_time": "2026-08-22T10:20:00+08:00",
+        "deploy_end_time": "2026-08-22T10:24:00+08:00",
+        "status": "rolling_back",
+        "operator": "sre-user",
+        "summary": "Rollback service_b after inventory timeout incident.",
+        "risk_level": "high",
+        "rollback_version": "v1.9.3",
+        "pipeline_url": "https://ci.example.com/pipelines/1002"
+    },
+    {
+        "service": "service_c",
+        "version": "v3.1.0",
+        "previous_version": "v3.0.8",
+        "git_commit": "de819aa",
+        "change_type": "code_release",
+        "deploy_start_time": "2026-08-21T23:10:00+08:00",
+        "deploy_end_time": "2026-08-21T23:18:00+08:00",
+        "status": "success",
+        "operator": "ci-bot",
+        "summary": "Refactor profile cache refresh logic.",
+        "risk_level": "low",
+        "rollback_version": "v3.0.8",
+        "pipeline_url": "https://ci.example.com/pipelines/998"
+    }
+]

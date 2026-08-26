@@ -1,0 +1,5 @@
+2026-06-01 10:00:01 INFO user login success
+2026-06-01 10:00:03 WARN cpu usage high
+2026-06-01 10:00:05 ERROR database connection failed
+2026-06-01 10:00:08 ERROR request timeout
+2026-06-01 10:00:10 INFO request success

@@ -1,0 +1,3230 @@
+{
+  "project_root": "C:\\path\\to\\aiops-practice",
+  "weeks": [
+    "week01_log_analyzer",
+    "week02_health_checker",
+    "week03_ml_basic",
+    "week04-time-series-anomaly-detection",
+    "week05_aiops_observability_basics",
+    "week06_prometheus_grafana_alert",
+    "week07_logs_traces_demo",
+    "week08_llm_alert_summarizer",
+    "week09_agent_tool_calling",
+    "week10_rag_incident_knowledge_base",
+    "week11_rca_agent",
+    "week12_final_project",
+    "week13_resume_readme_packaging",
+    "week14_interview_sprint"
+  ],
+  "evidence_files": [
+    "week04-time-series-anomaly-detection/day23_zscore_detection.py",
+    "week04-time-series-anomaly-detection/day24_rolling_zscore_detection.py",
+    "week04-time-series-anomaly-detection/day25_isolation_forest.py",
+    "week05_aiops_observability_basics/day34_load_test/day34_service_a.py",
+    "week06_prometheus_grafana_alert/day37_service_a_metrics.py",
+    "week10_rag_incident_knowledge_base/day66_chunking/chunk_incidents.py",
+    "week10_rag_incident_knowledge_base/day67_vector_search/vector_search.py",
+    "week10_rag_incident_knowledge_base/day69_hybrid_filtering/hybrid_search.py",
+    "week12_final_project/aiops_rca/agent/service.py",
+    "week12_final_project/aiops_rca/api/app.py",
+    "week12_final_project/run_demo.py",
+    "week12_final_project/tests/test_api.py"
+  ],
+  "features": {
+    "时序异常检测": [
+      "week04-time-series-anomaly-detection/day23_zscore_detection.py",
+      "week04-time-series-anomaly-detection/day24_rolling_zscore_detection.py",
+      "week04-time-series-anomaly-detection/day25_isolation_forest.py"
+    ],
+    "微服务与可观测性": [
+      "week05_aiops_observability_basics/day34_load_test/day34_service_a.py",
+      "week06_prometheus_grafana_alert/day37_service_a_metrics.py"
+    ],
+    "可解释 RCA 工程": [
+      "week12_final_project/run_demo.py",
+      "week12_final_project/aiops_rca/agent/service.py",
+      "week12_final_project/aiops_rca/api/app.py",
+      "week12_final_project/tests/test_api.py"
+    ],
+    "RAG 历史案例检索": [
+      "week10_rag_incident_knowledge_base/day66_chunking/chunk_incidents.py",
+      "week10_rag_incident_knowledge_base/day67_vector_search/vector_search.py",
+      "week10_rag_incident_knowledge_base/day69_hybrid_filtering/hybrid_search.py"
+    ]
+  },
+  "week12_test_files": [
+    "week12_final_project/tests/test_api.py",
+    "week12_final_project/tests/test_config.py",
+    "week12_final_project/tests/test_daily_artifacts.py",
+    "week12_final_project/tests/test_e2e.py",
+    "week12_final_project/tests/test_observability.py",
+    "week12_final_project/tests/test_repository.py",
+    "week12_final_project/tests/test_service.py",
+    "week12_final_project/tests/test_tools.py"
+  ],
+  "main_project": "week12_final_project",
+  "file_evidence": [
+    {
+      "path": "week01_log_analyzer/day01.py",
+      "size_bytes": 492,
+      "sha256": "d13dc6f51937788aa3d2f9d97c99bf6d4cd71a64254db5de32fa1172f2a8b031",
+      "line_count": 17,
+      "functions": [
+        "read_and_print_log"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week01_log_analyzer/day02_counter.py",
+      "size_bytes": 803,
+      "sha256": "8da9618487f7c99e6fd6c104f9db0566859b3c6643f84c42a4fc7ac8cd680dbc",
+      "line_count": 23,
+      "functions": [
+        "count_log"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week01_log_analyzer/day03.py",
+      "size_bytes": 1458,
+      "sha256": "36ba5b99584a9285903d89f4af0b5685451ff7267fdf269ac06fb2996920f7f5",
+      "line_count": 44,
+      "functions": [
+        "filter_error_logs",
+        "read_log_lines"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week01_log_analyzer/day04_high_frequency.py",
+      "size_bytes": 1182,
+      "sha256": "bdd3875433d4680d1cd0097d507e99a0ad4db3148a824cbb5467446da44ecf23",
+      "line_count": 33,
+      "functions": [
+        "count_and_sort_errors",
+        "extract_error_messages"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week01_log_analyzer/day05_report_generator.py",
+      "size_bytes": 2057,
+      "sha256": "810a7d36a4aa63ac77227817c277b8dafa12979b645d2945af4f54a494eed4a7",
+      "line_count": 53,
+      "functions": [
+        "analyze_log_pipeline",
+        "generate_json_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day08_requests_basic.py",
+      "size_bytes": 220,
+      "sha256": "2a0413a2609dc42eae8e1c723dd846406dbb00386207a2b6a4993f7e1966f903",
+      "line_count": 7,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day09_batch_urls.py",
+      "size_bytes": 716,
+      "sha256": "bc9465faec572c749b125710016cea46038be0b09ba44ede98b1f10eb2667887",
+      "line_count": 25,
+      "functions": [
+        "check_one_url",
+        "load_urls"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day10_error_handling.py",
+      "size_bytes": 844,
+      "sha256": "3b68438dfe4b9fc093ecb6298935cf04f5654ae92dc08a563477968f535f5dfb",
+      "line_count": 33,
+      "functions": [
+        "check_url"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day11_report.py",
+      "size_bytes": 1962,
+      "sha256": "91e7256ccd3b8dc9370367e1b1aec9a6eabd1cd2d7ae4451004f19a717c316c1",
+      "line_count": 68,
+      "functions": [
+        "check_url",
+        "generate_report",
+        "load_urls",
+        "save_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day12_cli.py",
+      "size_bytes": 2483,
+      "sha256": "ebfe2ed82f55fc5cfec3593edb63f7d59fc012317d8b858df5f3ed4cf77f152e",
+      "line_count": 84,
+      "functions": [
+        "check_url",
+        "generate_report",
+        "load_urls",
+        "main",
+        "save_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day13_api_single.py",
+      "size_bytes": 963,
+      "sha256": "dfdbdfcef04e512700dea4206fca523945089f84f0f79f58b6093fbf37f8e164",
+      "line_count": 35,
+      "functions": [
+        "check",
+        "check_url",
+        "health"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day14_app/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "line_count": 0,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day14_app/api.py",
+      "size_bytes": 698,
+      "sha256": "f3afa40737edb99856cd837a84403b53b1789886c326e29c5175e169c8340575",
+      "line_count": 32,
+      "functions": [
+        "check",
+        "check_batch",
+        "health"
+      ],
+      "classes": [
+        "BatchCheckRequest"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day14_app/checker.py",
+      "size_bytes": 1874,
+      "sha256": "e5596eef22723bcad4679ba813acf1d2aa285a0839bd38242a222079b822a23c",
+      "line_count": 61,
+      "functions": [
+        "check_url",
+        "check_urls",
+        "generate_report",
+        "load_urls",
+        "save_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week02_health_checker/day14_tests/test_checker.py",
+      "size_bytes": 898,
+      "sha256": "d1f58752cb7a2bbcff486444b08e123da3183807701647c000033685a03a0909",
+      "line_count": 31,
+      "functions": [
+        "test_generate_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week03_ml_basic/day15_create_metrics.py",
+      "size_bytes": 4485,
+      "sha256": "88bfc4e30d71343c4b4925f85eb813f5e00f11568bfa58e5c5bb60810d3eac0a",
+      "line_count": 117,
+      "functions": [
+        "create_metrics_csv",
+        "limit_value",
+        "observe_metrics"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week03_ml_basic/day16_clean_data.py",
+      "size_bytes": 5550,
+      "sha256": "cae682cd7d4bbcde0ca6a403de5d959efe5c5af6581c70c528e9147d440e559b",
+      "line_count": 144,
+      "functions": [
+        "clean_data",
+        "create_dirty_data",
+        "inspect_data"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week03_ml_basic/day17_plot_trends.py",
+      "size_bytes": 5499,
+      "sha256": "eac02afeeabd59d8fafa1f879eba06eb5fa3e6cb0bdebe3a339de22e99ca01d0",
+      "line_count": 187,
+      "functions": [
+        "load_metrics",
+        "plot_multi_metric_trends",
+        "plot_with_anomaly_marks",
+        "print_basic_diagnosis",
+        "quick_pandas_plot"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week03_ml_basic/day18_ml_split_demo.py",
+      "size_bytes": 4822,
+      "sha256": "d50c580f4b3a8d782ec870587594035401035bc13ee3624c2fe320fc04e2a8bc",
+      "line_count": 155,
+      "functions": [
+        "explain_train_test_split",
+        "manual_train_test_split",
+        "print_ml_concepts",
+        "regression_demo",
+        "supervised_classification_demo",
+        "unsupervised_demo"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week03_ml_basic/day19_eval_metrics.py",
+      "size_bytes": 4295,
+      "sha256": "8ccd9e4c0e6e24686e453c1c2805417601e6d4bae0d081e7292c95e28508af8a",
+      "line_count": 125,
+      "functions": [
+        "calculate_confusion_matrix",
+        "precision_recall_f1",
+        "print_aiops_review",
+        "print_case_analysis",
+        "print_metric_explanation"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week03_ml_basic/day20_feature_engineering.py",
+      "size_bytes": 5277,
+      "sha256": "d41b0be61aa4f5ebac22dd422a85783007efdbfad6ee7324c0b9b6f0d01337cd",
+      "line_count": 162,
+      "functions": [
+        "add_all_features",
+        "add_simple_diagnosis_flags",
+        "add_window_features",
+        "load_metrics",
+        "print_agent_context",
+        "print_feature_examples",
+        "save_features"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week04-time-series-anomaly-detection/day22_generate_anomaly_metrics.py",
+      "size_bytes": 8322,
+      "sha256": "9697d96f9ba832bab576b2efb1bde54fe8e938b481ebfa471c5120544372c906",
+      "line_count": 248,
+      "functions": [
+        "build_normal_metrics",
+        "generate_metrics",
+        "get_daily_cycle",
+        "get_weekday_factor",
+        "inject_anomalies",
+        "inspect_generated_data",
+        "limit_value",
+        "print_learning_notes",
+        "save_anomaly_events"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week04-time-series-anomaly-detection/day23_zscore_detection.py",
+      "size_bytes": 8152,
+      "sha256": "e525749dc6d7b4cb4939e43d41672247f807f9b95a76eef03c5848ef6e40d847",
+      "line_count": 266,
+      "functions": [
+        "add_zscore_columns",
+        "compare_thresholds",
+        "demonstrate_outlier_masking",
+        "detect_by_zscore",
+        "evaluate_detection",
+        "load_metrics",
+        "print_metric_distribution",
+        "print_review_notes",
+        "print_top_anomalies",
+        "save_outputs"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week04-time-series-anomaly-detection/day24_rolling_zscore_detection.py",
+      "size_bytes": 11579,
+      "sha256": "b6491b069d322f0a507789c728d3ed3ac8909aaf473cb94c9a133a24547d0c7e",
+      "line_count": 374,
+      "functions": [
+        "add_global_zscore",
+        "add_rolling_zscore",
+        "analyze_by_anomaly_type",
+        "compare_global_and_rolling",
+        "compare_window_sizes",
+        "detect_by_global_zscore",
+        "detect_by_rolling_zscore",
+        "evaluate_detection",
+        "load_metrics",
+        "print_review_notes",
+        "save_outputs",
+        "show_agentic_multi_window_context",
+        "show_top_rolling_anomalies"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week04-time-series-anomaly-detection/day25_isolation_forest.py",
+      "size_bytes": 10947,
+      "sha256": "3b28c14177aa21b250f031809e27c771db01e18512ed5246db323a1bd04d9929",
+      "line_count": 348,
+      "functions": [
+        "add_context_features",
+        "add_time_features",
+        "analyze_by_anomaly_type",
+        "compare_contamination_values",
+        "detect_anomalies",
+        "evaluate_detection",
+        "load_metrics",
+        "prepare_feature_matrix",
+        "print_review_notes",
+        "save_outputs",
+        "show_agentic_context",
+        "show_top_anomalies",
+        "train_isolation_forest"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week04-time-series-anomaly-detection/day26_compare_algorithms.py",
+      "size_bytes": 10965,
+      "sha256": "0d6bb773c2402cc904e20394a095afc77896f6622cba064a4553cad6072a3250",
+      "line_count": 313,
+      "functions": [
+        "build_comparison_table",
+        "build_recall_by_type",
+        "dataframe_to_markdown",
+        "evaluate_algorithm",
+        "find_rolling_pred_column",
+        "get_prediction_column",
+        "load_algorithm_outputs",
+        "print_accuracy_trap",
+        "print_agentic_tool_guide",
+        "print_comparison_explanation",
+        "print_interview_summary",
+        "save_reports"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week04-time-series-anomaly-detection/day27_metric_anomaly_detection/detector.py",
+      "size_bytes": 5700,
+      "sha256": "08aeed2a3cf3575bb975a2bebdb0474d938bc3c5531b14b3affdbbd612ddb0d1",
+      "line_count": 215,
+      "functions": [
+        "build_detection_result",
+        "detect_by_isolation_forest",
+        "detect_by_rolling_zscore",
+        "detect_by_zscore",
+        "labels_to_binary"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week04-time-series-anomaly-detection/day27_metric_anomaly_detection/run_detector.py",
+      "size_bytes": 7274,
+      "sha256": "f08a93de9e9ff88d4e8e8583a0ae0018610e16e9c76ba7d53659406c391c060b",
+      "line_count": 274,
+      "functions": [
+        "add_context_features",
+        "add_time_features",
+        "evaluate_if_possible",
+        "load_metrics",
+        "main",
+        "parse_args",
+        "parse_contamination",
+        "prepare_iforest_features",
+        "run_isolation_forest",
+        "run_rolling_zscore",
+        "run_zscore"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day30_service_a.py",
+      "size_bytes": 3214,
+      "sha256": "8a1f54f73baefddedf528da9cf86bf0a9c1113ce075cbc5b1eb8edb9e5ea521c",
+      "line_count": 92,
+      "functions": [
+        "create_order",
+        "health",
+        "record_request_latency"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day31_service_a_and_b/day31_service_a.py",
+      "size_bytes": 3462,
+      "sha256": "585fd576a0bc8b19edfcc0ae98956a5bd57f3009074909f04f8ebc12a1d2c87c",
+      "line_count": 124,
+      "functions": [
+        "call_inventory_service",
+        "create_order",
+        "health",
+        "record_request_latency"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day31_service_a_and_b/day31_service_b.py",
+      "size_bytes": 1519,
+      "sha256": "21182e5f1d2c5ee14ffb4bb2cc0d4e9225cc2a4855b81ac84b75b13bbe7b3d5b",
+      "line_count": 60,
+      "functions": [
+        "check_inventory",
+        "health",
+        "record_request_latency"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day32_fault_injection/day_32_service_a.py",
+      "size_bytes": 3462,
+      "sha256": "585fd576a0bc8b19edfcc0ae98956a5bd57f3009074909f04f8ebc12a1d2c87c",
+      "line_count": 124,
+      "functions": [
+        "call_inventory_service",
+        "create_order",
+        "health",
+        "record_request_latency"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day32_fault_injection/day_32_service_b.py",
+      "size_bytes": 4757,
+      "sha256": "6028ccc2d74301b3824390efe19306ba40f4de1dd1aa3a8a09d9863ec29bb41a",
+      "line_count": 170,
+      "functions": [
+        "check_inventory",
+        "get_fault_config",
+        "health",
+        "read_float_env",
+        "record_request_latency"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day33_structured_logging/day33_service_a.py",
+      "size_bytes": 6778,
+      "sha256": "65087c95b28f1dae5f29f3bb9f73beeb645f3a6fc197976855b87da93ae1a243",
+      "line_count": 232,
+      "functions": [
+        "call_inventory_service",
+        "create_order",
+        "health",
+        "log_event",
+        "log_requests"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day33_structured_logging/day33_service_b.py",
+      "size_bytes": 7622,
+      "sha256": "4b2a18c714cf982ba40b1f0d295f4e782f45137f854cae5b76736e0cbb3a1c1b",
+      "line_count": 213,
+      "functions": [
+        "check_inventory",
+        "get_fault_config",
+        "health",
+        "log_event",
+        "log_requests",
+        "read_float_env"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day34_load_test/day34_load_test.py",
+      "size_bytes": 9162,
+      "sha256": "c818e26a8a085be01fcd49b572b05eec4a598a5d97420b738f6b780abb1715b0",
+      "line_count": 277,
+      "functions": [
+        "make_request",
+        "parse_args",
+        "percentile",
+        "print_report",
+        "run_load_test"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day34_load_test/day34_service_a.py",
+      "size_bytes": 6778,
+      "sha256": "65087c95b28f1dae5f29f3bb9f73beeb645f3a6fc197976855b87da93ae1a243",
+      "line_count": 232,
+      "functions": [
+        "call_inventory_service",
+        "create_order",
+        "health",
+        "log_event",
+        "log_requests"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week05_aiops_observability_basics/day34_load_test/day34_service_b.py",
+      "size_bytes": 7622,
+      "sha256": "4b2a18c714cf982ba40b1f0d295f4e782f45137f854cae5b76736e0cbb3a1c1b",
+      "line_count": 213,
+      "functions": [
+        "check_inventory",
+        "get_fault_config",
+        "health",
+        "log_event",
+        "log_requests",
+        "read_float_env"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week06_prometheus_grafana_alert/__init__.py",
+      "size_bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week06_prometheus_grafana_alert/day36_prometheus/__init__.py",
+      "size_bytes": 1,
+      "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week06_prometheus_grafana_alert/day36_prometheus/day36_service_a_metrics.py",
+      "size_bytes": 2388,
+      "sha256": "592bee4abcc4e75f67f6f0fadfbb1af0468a56ca82ac8ad9e013371c8c09868d",
+      "line_count": 76,
+      "functions": [
+        "create_order",
+        "health",
+        "metrics"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week06_prometheus_grafana_alert/day37_service_a_metrics.py",
+      "size_bytes": 5552,
+      "sha256": "152d74f917d59093f897046cc577229a4f5a49aa85b56d6843a7865c67cdebc7",
+      "line_count": 208,
+      "functions": [
+        "collect_http_metrics",
+        "create_order",
+        "get_endpoint_label",
+        "health",
+        "metrics"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day43_structured_logging/day43_service_a.py",
+      "size_bytes": 7422,
+      "sha256": "6894541fb3bdf2db6178ac2b6e535dd8eb09c363c08ae785a5073283b911ea52",
+      "line_count": 257,
+      "functions": [
+        "call_inventory_service",
+        "create_order",
+        "health",
+        "now_iso",
+        "structured_log_middleware",
+        "write_log"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day43_structured_logging/day43_service_b.py",
+      "size_bytes": 5103,
+      "sha256": "a3734ba926ea85eef17b39456be1709256dcd3f5a9ceeab42d83d23b36214ac5",
+      "line_count": 164,
+      "functions": [
+        "check_inventory",
+        "health",
+        "now_iso",
+        "structured_log_middleware",
+        "write_log"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day43_structured_logging/verify_json_log.py",
+      "size_bytes": 1610,
+      "sha256": "cebb98a2083d3cd193f7e34b6fe0d44ecce9a39b2fd7a1ab70a4f7e3940f9273",
+      "line_count": 52,
+      "functions": [
+        "verify_jsonl"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day44_log_query_tool/log_query.py",
+      "size_bytes": 7607,
+      "sha256": "9547e9495e35814028968e1fdad7a034791ed8c5a5ac8b41249637fdb39bd07f",
+      "line_count": 258,
+      "functions": [
+        "build_parser",
+        "load_jsonl_logs",
+        "main",
+        "match_keyword",
+        "match_time_window",
+        "parse_record_time",
+        "parse_time",
+        "print_json",
+        "print_table",
+        "query_logs",
+        "shorten"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day45_log_error_aggregation/error_topn.py",
+      "size_bytes": 11422,
+      "sha256": "24f5e1974a5a7ae5affec46608175ae456aa4f58e107186097c0a8a5872337c4",
+      "line_count": 365,
+      "functions": [
+        "aggregate_errors",
+        "build_parser",
+        "extract_error_signature",
+        "filter_records",
+        "is_error_record",
+        "is_in_time_window",
+        "load_jsonl_logs",
+        "main",
+        "match_keyword",
+        "normalize_error_message",
+        "parse_time",
+        "print_json",
+        "print_table",
+        "record_time",
+        "shorten"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day46_opentelemetry_basics/day46_service_a.py",
+      "size_bytes": 6108,
+      "sha256": "790a5f3687c279e5fc62d94285d39d4cda5c05ebda8612af20fb43c12b06b836",
+      "line_count": 145,
+      "functions": [
+        "call_inventory_service",
+        "create_order",
+        "health"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day46_opentelemetry_basics/day46_service_b.py",
+      "size_bytes": 3466,
+      "sha256": "da15182f0cbb3ffd0a5412518e3386d0cdb689a96bdeb496d4353c0d5707e323",
+      "line_count": 81,
+      "functions": [
+        "check_inventory",
+        "health"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day46_opentelemetry_basics/otel_common.py",
+      "size_bytes": 3692,
+      "sha256": "1cb8279e1087ea15ebe7c584dd23d9dbb30434fdcf90cdddd15da97a25e4c476",
+      "line_count": 59,
+      "functions": [
+        "setup_tracing",
+        "trace_ids"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day47_trace_log_correlation/day47_service_a.py",
+      "size_bytes": 5040,
+      "sha256": "a69e28a681eef67c73ccf1bdc84daf955b17dfe593e2d01eca6ba9a08da31fa5",
+      "line_count": 159,
+      "functions": [
+        "create_order",
+        "health",
+        "requests_request_hook",
+        "requests_response_hook"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day47_trace_log_correlation/day47_service_b.py",
+      "size_bytes": 4807,
+      "sha256": "f94bcdf3b851162992a649f6024dc57103f7d06b6a0635f6fe3a8b7da94b47eb",
+      "line_count": 125,
+      "functions": [
+        "check_inventory",
+        "health"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day47_trace_log_correlation/otel_logging.py",
+      "size_bytes": 3462,
+      "sha256": "07dc6b06b3a88bf39db3632d93d4902b1c524185f5f6cee2236de14f119b4e5d",
+      "line_count": 110,
+      "functions": [
+        "configure_json_logger",
+        "now_iso",
+        "setup_tracing",
+        "span_context_fields",
+        "write_json_log"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day47_trace_log_correlation/trace_log_query.py",
+      "size_bytes": 2049,
+      "sha256": "4993268e590faa1f15da2c1379b77140d1fe582ef04dfb7e946c0b2a6f9f751d",
+      "line_count": 70,
+      "functions": [
+        "load_logs",
+        "main",
+        "print_trace_logs",
+        "query_by_trace_id"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week07_logs_traces_demo/day48_joint_rca_report/collect_rca_evidence.py",
+      "size_bytes": 12049,
+      "sha256": "673c8f61676299dcb3ad2f1bc99b320d953392a5dea63d3b3157f6144bf2a63f",
+      "line_count": 352,
+      "functions": [
+        "build_log_table",
+        "build_report",
+        "call_service",
+        "compact_json",
+        "infer_root_cause",
+        "is_error_log",
+        "load_logs",
+        "main",
+        "markdown_cell",
+        "now_iso",
+        "parse_args",
+        "query_trace_logs",
+        "status_code_as_int"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day50_llm_basics/preview_alert_context.py",
+      "size_bytes": 7658,
+      "sha256": "bb0246cdf279c5468a2a4de448d7b445aec619bb844a9dfc0b70de0d00bdeac0",
+      "line_count": 223,
+      "functions": [
+        "build_prompt_context",
+        "estimate_tokens",
+        "load_alert",
+        "main",
+        "mock_llm_summary",
+        "print_section",
+        "save_json",
+        "validate_alert"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day51_alert_schema/read_alert.py",
+      "size_bytes": 4710,
+      "sha256": "a9ea353a16798a9cebcad76c5090b30641a5310434b1a195b45f291a264e903d",
+      "line_count": 148,
+      "functions": [
+        "build_diagnosis_scope",
+        "load_alert",
+        "main",
+        "parse_iso_time",
+        "print_alert_summary",
+        "validate_alert",
+        "validate_field_types",
+        "validate_required_fields"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day52_prompt_template/build_prompt.py",
+      "size_bytes": 4645,
+      "sha256": "07be48ed555e9d3c0244660a462a8032d76b4cd1e958df2b3587e59810765da1",
+      "line_count": 172,
+      "functions": [
+        "build_prompt",
+        "dump_json_for_prompt",
+        "estimate_tokens",
+        "load_json",
+        "load_text",
+        "main",
+        "print_prompt_preview",
+        "validate_template"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day53_structured_output_parser/parse_llm_output.py",
+      "size_bytes": 8396,
+      "sha256": "4ccfa3b95941293e78dc0647f16d2439d64c320e7f1ffc9e70603f32f2be4749",
+      "line_count": 283,
+      "functions": [
+        "build_retry_instruction",
+        "build_valid_json_text",
+        "demo",
+        "extract_json_object",
+        "parse_llm_json",
+        "validate_llm_result"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day54_alert_summary_cli/summarize_alert.py",
+      "size_bytes": 23053,
+      "sha256": "9a69a51d596ef3d4e4e96359c3811ec5476f8fe74e6c7a49a9f9edf07251244b",
+      "line_count": 636,
+      "functions": [
+        "build_llm_call_error_report",
+        "build_llm_prompt",
+        "call_openai_compatible_llm",
+        "chat_completions_url",
+        "dump_for_prompt",
+        "load_day53_parser",
+        "load_json",
+        "main",
+        "mock_llm_response",
+        "normalize_report",
+        "now_iso",
+        "print_report_summary",
+        "resolve_api_key",
+        "save_json"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day55_context_compression/compress_log_context.py",
+      "size_bytes": 13439,
+      "sha256": "0ca8a77f1697755ebd493411bbe1f075b7effde1e0a373ff8f81ce0a95299c9a",
+      "line_count": 390,
+      "functions": [
+        "aggregate_top_errors",
+        "build_compressed_context",
+        "extract_signature",
+        "is_error_log",
+        "is_in_window",
+        "is_root_cause_candidate",
+        "load_json",
+        "load_jsonl_logs",
+        "log_time_range",
+        "main",
+        "nearest_timestamp",
+        "normalize_message",
+        "parse_time",
+        "record_time",
+        "root_signal_score"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day55_context_compression/summarize_with_evidence.py",
+      "size_bytes": 9478,
+      "sha256": "4d0117ed757cdfad487e74fdbd22a204355fdabd843e9685fc15b248914c2221",
+      "line_count": 265,
+      "functions": [
+        "build_grounded_prompt",
+        "dump",
+        "load_day54_module",
+        "load_json",
+        "load_or_build_log_evidence",
+        "main",
+        "mock_grounded_response",
+        "save_json"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day55_context_compression/test_day55_alignment.py",
+      "size_bytes": 1821,
+      "sha256": "5e361639e55f0bb26ed45ea5752b989a7fed7ac1ef9e61f1124599f37cf88ad7",
+      "line_count": 60,
+      "functions": [
+        "load_json",
+        "load_module",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day55_context_compression/test_day55_context_compression.py",
+      "size_bytes": 4415,
+      "sha256": "2cd5d2c59017d5b6a0f65e071a699b0ff52fff8da8bb1fd1005feb272543fbb0",
+      "line_count": 118,
+      "functions": [
+        "test_summarizer_can_auto_build_missing_log_evidence_file",
+        "test_uses_nearest_error_window_when_alert_time_misses_demo_logs"
+      ],
+      "classes": [
+        "Day55ContextCompressionTests"
+      ],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day56_week_review/prepare_examples.py",
+      "size_bytes": 4554,
+      "sha256": "317bffbdf5d36ef78c7746523e513bc3e849328f8fd84256b013f1d31a448130",
+      "line_count": 126,
+      "functions": [
+        "build_case",
+        "main",
+        "save_json"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week08_llm_alert_summarizer/day56_week_review/run_week08_demo.py",
+      "size_bytes": 3108,
+      "sha256": "a74b0759a2004c288bd189665d4175ebc485863ff80ceaca911e20cdcd57f72c",
+      "line_count": 88,
+      "functions": [
+        "build_command",
+        "main",
+        "run_case"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week09_agent_tool_calling/day57_agent_basics/tool_schemas.py",
+      "size_bytes": 4901,
+      "sha256": "86db2983a242de6d79815fbbc354cd17b447049c9b923f7094d1b1670500d9a7",
+      "line_count": 131,
+      "functions": [
+        "get_tool_schema",
+        "list_tool_names",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week09_agent_tool_calling/day58_metrics_tool/query_metrics.py",
+      "size_bytes": 5722,
+      "sha256": "3a59572c2b11acd43042aa09fcc6cef72db9a4a65deae43c8d79cc15b03d3891",
+      "line_count": 194,
+      "functions": [
+        "build_signals",
+        "filter_rows",
+        "load_metric_rows",
+        "main",
+        "parse_time",
+        "query_metrics",
+        "recommend_next_tools",
+        "summarize_metric"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week09_agent_tool_calling/day59_logs_tool/query_logs.py",
+      "size_bytes": 8508,
+      "sha256": "e6f5031a31309c4692785aff9331ee44a7ccb78cbe2e7e361d912d9f834ed420",
+      "line_count": 286,
+      "functions": [
+        "aggregate_top_errors",
+        "build_next_recommended_tools",
+        "filter_logs",
+        "load_jsonl",
+        "main",
+        "normalize_signature",
+        "parse_time",
+        "query_logs",
+        "record_matches_keyword"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week09_agent_tool_calling/day60_deployments_tool/query_deployments.py",
+      "size_bytes": 9107,
+      "sha256": "313e70dddc3a8894c97b2775bde27f212abb6e4d4e8bde714b681db9febcf32e",
+      "line_count": 296,
+      "functions": [
+        "assess_causality",
+        "build_deployment_result",
+        "build_next_recommended_tools",
+        "build_signals",
+        "deployment_overlaps_window",
+        "load_deployments",
+        "main",
+        "minutes_before_alert",
+        "parse_time",
+        "query_deployments",
+        "service_matches",
+        "sort_deployments"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week09_agent_tool_calling/day61_dependency_tool/query_dependencies.py",
+      "size_bytes": 5816,
+      "sha256": "c9b94548c55066bd2416ecfc5ae61899157879dcb7de6553f60688f10ad5abbd",
+      "line_count": 181,
+      "functions": [
+        "build_blast_radius",
+        "build_rca_hints",
+        "extract_dependency_names",
+        "load_topology",
+        "main",
+        "normalize_service_name",
+        "query_dependencies"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week09_agent_tool_calling/day62_fixed_workflow_agent/fixed_rca_agent.py",
+      "size_bytes": 17911,
+      "sha256": "dad778431f052406721028e92bf9d50010b536270d9390a2a52054c8124857bc",
+      "line_count": 537,
+      "functions": [
+        "build_llm_prompt",
+        "build_next_steps",
+        "build_root_cause_text",
+        "build_template_report",
+        "call_openai_compatible_llm",
+        "collect_evidence",
+        "derive_time_windows",
+        "extract_json_object",
+        "find_high_risk_deployments",
+        "find_top_log_errors",
+        "format_time",
+        "get_downstream_services",
+        "load_json",
+        "load_module",
+        "main",
+        "parse_time",
+        "safe_tool_call",
+        "save_json",
+        "unique_keep_order"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week09_agent_tool_calling/day63_week_review/run_day63_demo.py",
+      "size_bytes": 2413,
+      "sha256": "d2d4473c352ffa9835f147926eacb018c22d388436db8074845ad7b7220919cb",
+      "line_count": 81,
+      "functions": [
+        "build_command",
+        "main",
+        "run_case"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week10_rag_incident_knowledge_base/day64_rag_basics/preview_incident_cases.py",
+      "size_bytes": 2236,
+      "sha256": "4d7a53840c476cc01e742e38e9f8b5a3d7d94d8c20bb164de037c4cbc6ac09b3",
+      "line_count": 83,
+      "functions": [
+        "load_incident",
+        "load_incidents",
+        "main",
+        "parse_frontmatter",
+        "parse_scalar"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week10_rag_incident_knowledge_base/day65_incident_template/validate_incident_cases.py",
+      "size_bytes": 2258,
+      "sha256": "0d2bc9eb7456acd3b4cb06a9ecce1f8fe9de95f7cb7f375a45013dea4c2129fb",
+      "line_count": 91,
+      "functions": [
+        "main",
+        "parse_frontmatter",
+        "parse_value",
+        "validate_case"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week10_rag_incident_knowledge_base/day66_chunking/chunk_incidents.py",
+      "size_bytes": 5496,
+      "sha256": "8901be83044f1bbed1d549d54f4945e5c3567d031d3c899467a8fb24888f2958",
+      "line_count": 179,
+      "functions": [
+        "chunk_text",
+        "load_incidents",
+        "main",
+        "parse_frontmatter",
+        "parse_value",
+        "split_long_text",
+        "split_markdown_sections"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week10_rag_incident_knowledge_base/day67_vector_search/vector_search.py",
+      "size_bytes": 6811,
+      "sha256": "c8f0b626fbbdf37bc73df2346f71f8f761df4eb06f68cda9c3829f8c93af4060",
+      "line_count": 195,
+      "functions": [
+        "build_search_text",
+        "build_vector_index",
+        "load_chunks",
+        "load_or_build_index",
+        "main",
+        "normalize_vectors",
+        "search_similar_cases"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week10_rag_incident_knowledge_base/day68_rag_agent/rag_enhanced_agent.py",
+      "size_bytes": 13707,
+      "sha256": "74aa31405d33b7b36fc22038e0eb046bff03b544e91a23f5a60d4dfd0bc528bf",
+      "line_count": 417,
+      "functions": [
+        "build_history_context",
+        "build_rag_enhanced_report",
+        "build_rag_prompt",
+        "build_rag_query",
+        "call_openai_compatible_llm",
+        "collect_deployment_hints",
+        "collect_top_errors",
+        "extract_json_object",
+        "load_json",
+        "load_module",
+        "main",
+        "save_json",
+        "summarize_similar_incidents"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week10_rag_incident_knowledge_base/day69_hybrid_filtering/hybrid_search.py",
+      "size_bytes": 6175,
+      "sha256": "740e18875bda039807444d6f952b417ac24e77382bce883ae913a1b6d21c191b",
+      "line_count": 219,
+      "functions": [
+        "filter_items",
+        "has_any_service",
+        "has_required_tags",
+        "load_module",
+        "main",
+        "normalize_vectors",
+        "search_with_metadata_filter",
+        "vector_rank"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week10_rag_incident_knowledge_base/day70_week_review/run_rag_demo.py",
+      "size_bytes": 8637,
+      "sha256": "ff1ebbe72aebce27fd1c17e1235518641eebcb1477cd22f84bc61099509d9740",
+      "line_count": 280,
+      "functions": [
+        "build_query",
+        "build_with_rag_agent",
+        "build_without_rag_agent",
+        "load_json",
+        "load_module",
+        "main",
+        "metadata_match",
+        "normalize_vectors",
+        "rank_items",
+        "run_case",
+        "save_json"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day71_rca_basics/__init__.py",
+      "size_bytes": 40,
+      "sha256": "93c853928d695692093d843fb580f1ea840abcbfb229042d3786ae88b619b1b5",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day71_rca_basics/demo_contract.py",
+      "size_bytes": 2730,
+      "sha256": "82898c637421dcdd61407dd817744dfa0d3d1cd3efd0e655ebb360c3b11a1941",
+      "line_count": 69,
+      "functions": [
+        "audit_alerts",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day72_rule_engine/__init__.py",
+      "size_bytes": 40,
+      "sha256": "bb33ffbc05e77ccd430823d29c9dea8611699fdd6d52b174df1ad272d6a27411",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day72_rule_engine/demo_rules.py",
+      "size_bytes": 2160,
+      "sha256": "74ad4f22161b07bcb5fc022a0a458ee55ce7633c5b6b85077081113357f593db",
+      "line_count": 54,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day73_dependency_propagation/__init__.py",
+      "size_bytes": 40,
+      "sha256": "7235fdf33ce3a1bfcb9bbbea93a817e04fc0162af4dc7b5d3e44a403411081f7",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day73_dependency_propagation/demo_propagation.py",
+      "size_bytes": 2076,
+      "sha256": "bee96441cc658c3f0ad4e28b61006c94cc4b25741c43aa0d5f62dddfdbb7175c",
+      "line_count": 46,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day74_evidence_fusion/__init__.py",
+      "size_bytes": 40,
+      "sha256": "7f6dbdc8da615a1b6da995ec7e1c091f682dfa4aadc0a9607dc9873be58735fc",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day74_evidence_fusion/demo_evidence.py",
+      "size_bytes": 1895,
+      "sha256": "abd1422c7c1b46c4be349768a9d82f4671c0807b0683e4cf1bf433d8e63c466b",
+      "line_count": 44,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day75_rca_report/__init__.py",
+      "size_bytes": 40,
+      "sha256": "01e6140df9604828b4cc0a3ab7d4ad066dddb2c7f82feaea09739ca086272ac7",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day75_rca_report/demo_report.py",
+      "size_bytes": 2201,
+      "sha256": "ca8e8a4057fea745b5fc29adb05745d1e9e8b175df90ec7534065706e1a8041d",
+      "line_count": 49,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day76_end_to_end/__init__.py",
+      "size_bytes": 40,
+      "sha256": "420af67ce73e0c9209d44f52ee297633c6eb980e29a08ec719021621d6aefad3",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day76_end_to_end/run_scenarios.py",
+      "size_bytes": 2161,
+      "sha256": "93738d994834e2b44d99134a4c6672d741e5017343ccb02bbc1c6506aeba020c",
+      "line_count": 56,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day77_week_review/__init__.py",
+      "size_bytes": 40,
+      "sha256": "4438e0ce63af39c47621eeec9763c4c67eb3e4a2a19d16b700232319c36bec48",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/day77_week_review/review_demo.py",
+      "size_bytes": 3101,
+      "sha256": "9de8b89f5cb595cc2d8e8b852ed04e018d17442ca12378003ee3c6452d97b7e0",
+      "line_count": 68,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_agent.py",
+      "size_bytes": 153,
+      "sha256": "e3d60772f0a1d7b38ac04f1c65c468bc843e9fe91a6ed30aa3154215fbb902a1",
+      "line_count": 7,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/__init__.py",
+      "size_bytes": 132,
+      "sha256": "f8f17cb1eb8c1e3b3e220091bf46808a43b535f27dd02c2956eba1318d3ef0fe",
+      "line_count": 5,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/adapters.py",
+      "size_bytes": 2589,
+      "sha256": "5e1db45a1649540486a1a9f33bd58835a2f285cc24bd960355bc2bb098717657",
+      "line_count": 75,
+      "functions": [
+        "__init__",
+        "audit",
+        "build_local_adapters",
+        "load"
+      ],
+      "classes": [
+        "AdapterResult",
+        "JsonEvidenceAdapter"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/evaluation.py",
+      "size_bytes": 2563,
+      "sha256": "8c3bd213aabe057754c11a4ca75abb669876cbef0e5760a46be7c8a0562ca3de",
+      "line_count": 59,
+      "functions": [
+        "evaluate_reports"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/evidence.py",
+      "size_bytes": 10947,
+      "sha256": "ec3693f0f5bbab77d1d9532409823da9e39f45dacce6902abafd88de0af9e676",
+      "line_count": 274,
+      "functions": [
+        "_iso",
+        "_item",
+        "_matching_traces",
+        "_recent_deployments",
+        "_similar_cases",
+        "_tokenize_signatures",
+        "_top_errors",
+        "_within",
+        "collect_evidence",
+        "derive_windows"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/llm_provider.py",
+      "size_bytes": 5329,
+      "sha256": "0075e0b75804920ab0904e5703be8dadf0bcef5c8612c03b2d6d2504764827f2",
+      "line_count": 137,
+      "functions": [
+        "__init__",
+        "__post_init__",
+        "complete",
+        "from_env"
+      ],
+      "classes": [
+        "OpenAICompatibleProvider",
+        "ProviderConfig",
+        "ProviderError",
+        "ProviderResponse"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/pipeline.py",
+      "size_bytes": 4579,
+      "sha256": "e8a44666c9dfb145f0cf53ad784e5966b825204b6b335873c9af4ef496b6809f",
+      "line_count": 121,
+      "functions": [
+        "__init__",
+        "_load_alerts",
+        "analyze",
+        "main",
+        "run_all",
+        "run_pipeline",
+        "run_scenarios",
+        "save_report"
+      ],
+      "classes": [
+        "RCAWorkflow"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/reporting.py",
+      "size_bytes": 5248,
+      "sha256": "9f0414b2ee2f9c9917d31aefb142e12353583032632173dadce8a216de1abf3c",
+      "line_count": 121,
+      "functions": [
+        "_actions_for",
+        "build_grounded_prompt",
+        "build_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/rule_config.py",
+      "size_bytes": 3107,
+      "sha256": "d0c3b798efed64c57ed088f24dbb008cd146049d64e8e0f66458ed7e31a327f5",
+      "line_count": 78,
+      "functions": [
+        "from_dict",
+        "load_rule_definitions"
+      ],
+      "classes": [
+        "RuleCondition",
+        "RuleDefinition"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/rules.py",
+      "size_bytes": 8250,
+      "sha256": "ec60a4c13abe0ec9367a6dc052ba26c1507f35d4c955ca85166131e264bf2642",
+      "line_count": 219,
+      "functions": [
+        "_add",
+        "_candidate_store",
+        "_condition_matches",
+        "_hypothesis",
+        "_read_path",
+        "apply_rules",
+        "evaluate_rules"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/schema.py",
+      "size_bytes": 6782,
+      "sha256": "2974e82112714ba7a6269c52e8e5111cd56ea0bb73f5544a5e8453b378ca1265",
+      "line_count": 156,
+      "functions": [
+        "_finite_number",
+        "_non_empty_string",
+        "_report_evidence_ids",
+        "parse_time",
+        "parse_timestamp",
+        "validate_alert",
+        "validate_evidence_item",
+        "validate_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/structured_output.py",
+      "size_bytes": 2834,
+      "sha256": "238093f3762e7c893b5520b8fbc6bb2beb2fde3da39eb0905c363fe306277638",
+      "line_count": 70,
+      "functions": [
+        "_iter_json_objects",
+        "_string_list",
+        "parse_grounded_report"
+      ],
+      "classes": [
+        "StructuredOutputError"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/rca_core/topology.py",
+      "size_bytes": 7331,
+      "sha256": "39528409c7fa852c65bc4cff1b312a3e31ea5fd2119f1f86c04d5d4eba72924c",
+      "line_count": 179,
+      "functions": [
+        "_candidate_weight",
+        "analyze_propagation",
+        "blast_radius",
+        "depths_from",
+        "direct_downstream",
+        "direct_upstream",
+        "downstream_paths",
+        "from_records",
+        "get_downstream_chain",
+        "metric_signals"
+      ],
+      "classes": [
+        "ServiceGraph"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week11_rca_agent/tests/conftest.py",
+      "size_bytes": 420,
+      "sha256": "ad1a04d342c7f9400d35cbab1900321b0d768a57f125f8c79c11de789cf11b55",
+      "line_count": 23,
+      "functions": [
+        "data_dir",
+        "week_dir"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_daily_demos.py",
+      "size_bytes": 3861,
+      "sha256": "4da909cd3dac02e2dd000c4a341eed260a01f4558a065ed6447caffcbc17f025",
+      "line_count": 125,
+      "functions": [
+        "test_contract_demo_writes_machine_readable_audit",
+        "test_daily_demo_exposes_a_runnable_help_command",
+        "test_daily_demo_runs_as_documented_script_path",
+        "test_end_to_end_demo_writes_reports_and_evaluation",
+        "test_report_demo_writes_utf8_output",
+        "test_week_review_enforces_quality_gate"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_evaluation.py",
+      "size_bytes": 1396,
+      "sha256": "c4da247f51f3c0a4ffb5a8586c0149c5b9e9b137c385c6e1378caf4cf4c6e2da",
+      "line_count": 39,
+      "functions": [
+        "_report",
+        "test_evaluation_rejects_missing_expectation",
+        "test_evaluation_reports_accuracy_coverage_and_source_availability"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_evidence.py",
+      "size_bytes": 1912,
+      "sha256": "8a17eaf15671661125dc827209434a3933329ddade2913d33dae36d63dac8ea4",
+      "line_count": 43,
+      "functions": [
+        "test_collect_evidence_returns_normalized_cross_source_items",
+        "test_evidence_items_include_status_timestamp_and_source_audit",
+        "test_missing_history_source_degrades_without_stopping_rca"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_pipeline.py",
+      "size_bytes": 1909,
+      "sha256": "ba1f12b660d0d20127ccdef0e9c923bc07c488919f4d31d855d472471876a6ab",
+      "line_count": 47,
+      "functions": [
+        "complete",
+        "test_llm_mode_falls_back_to_deterministic_report",
+        "test_three_demo_scenarios_produce_distinct_root_cause_reports",
+        "test_workflow_degrades_when_log_source_is_missing"
+      ],
+      "classes": [
+        "_FailingProvider"
+      ],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_reporting.py",
+      "size_bytes": 826,
+      "sha256": "714c5dc6dd8134d7335c33a898b5bc29bb575f9b933ec746f4dc0644f68bd89f",
+      "line_count": 21,
+      "functions": [
+        "test_report_candidates_reference_real_evidence_items"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_rules.py",
+      "size_bytes": 3109,
+      "sha256": "4565fbd186d0101ba6d0cf37413f794e3d2dc96c59c7a92e0640a8e17b3357e6",
+      "line_count": 93,
+      "functions": [
+        "test_declarative_rule_supports_nested_numeric_comparison",
+        "test_negative_rule_reduces_candidate_score_without_hiding_trace",
+        "test_recent_deployment_and_error_signal_prioritize_released_service",
+        "test_rule_definition_rejects_unsupported_operator"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_schema.py",
+      "size_bytes": 2295,
+      "sha256": "835366898d69971f7552d0c8e6ba7c02abfaf7a0cddf0eb12d4099633748095d",
+      "line_count": 78,
+      "functions": [
+        "test_parse_timestamp_normalizes_offsets_to_utc",
+        "test_validate_alert_rejects_missing_required_field",
+        "test_validate_alert_returns_a_normalized_copy",
+        "test_validate_evidence_item_requires_source_status_and_timestamp",
+        "test_validate_report_rejects_unknown_evidence_reference"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_structured_output.py",
+      "size_bytes": 3195,
+      "sha256": "cdc5a39ba817dcb0eafbb919774a9999cbe6c1751e46622cdd6ea187bf5da721",
+      "line_count": 104,
+      "functions": [
+        "__init__",
+        "json",
+        "post",
+        "test_grounded_prompt_separates_current_evidence_from_history",
+        "test_parser_extracts_markdown_wrapped_grounded_json",
+        "test_parser_rejects_evidence_id_not_present_in_context",
+        "test_provider_retries_retryable_server_error"
+      ],
+      "classes": [
+        "_FakeResponse",
+        "_FakeSession"
+      ],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week11_rca_agent/tests/test_topology.py",
+      "size_bytes": 1972,
+      "sha256": "8716730bdfea9cab0b2b614be1c3d06b2e08f431ba8d41a90a8f9fdd4d66f31f",
+      "line_count": 49,
+      "functions": [
+        "test_blast_radius_returns_transitive_upstream_callers",
+        "test_propagation_favors_unhealthy_downstream_database",
+        "test_service_graph_handles_cycles_and_preserves_real_depth"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/aiops_rca/__init__.py",
+      "size_bytes": 402,
+      "sha256": "58823bf91abe769a1705ce7edde1966ac363e54687ac36c73a340b7763fdd3b1",
+      "line_count": 12,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/agent/__init__.py",
+      "size_bytes": 834,
+      "sha256": "065945adb9090120763c2f9c75109627c4cc6d410f3d3d375d5ef0961085c5ef",
+      "line_count": 24,
+      "functions": [
+        "analyze_alert",
+        "collect_evidence"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/agent/evidence.py",
+      "size_bytes": 4244,
+      "sha256": "847fc83bb605db865e43b2be37ba7a31283a560e07b5a35b0a57906f8e47b512",
+      "line_count": 103,
+      "functions": [
+        "__init__",
+        "as_naive",
+        "collect",
+        "derive_windows"
+      ],
+      "classes": [
+        "EvidenceOrchestrator"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/agent/rules.py",
+      "size_bytes": 2106,
+      "sha256": "83908d27fef4ea96bce45dbdcdedb14a5acb674d289eae8895aeb10d44f09a91",
+      "line_count": 46,
+      "functions": [
+        "_add_candidate",
+        "evaluate"
+      ],
+      "classes": [
+        "RuleEvaluator"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/agent/service.py",
+      "size_bytes": 5656,
+      "sha256": "03ce039c806953c5f8bfa7c4f8e858b3ac4ed0a22bf8aebfc7bbcabd8363c7c3",
+      "line_count": 123,
+      "functions": [
+        "__init__",
+        "_analyze",
+        "analyze",
+        "save_report"
+      ],
+      "classes": [
+        "RCAService"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/api/__init__.py",
+      "size_bytes": 117,
+      "sha256": "48860d7b32d95e9454818049aef4a6e9ec6307aa9bca9acfcdf343b459933175",
+      "line_count": 5,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/api/app.py",
+      "size_bytes": 1114,
+      "sha256": "702cf6108363a1d6fedab57c37af02ccced79a4e6c73a6c52df01eef704743cc",
+      "line_count": 32,
+      "functions": [
+        "create_app"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/api/dependencies.py",
+      "size_bytes": 406,
+      "sha256": "2d748f8d98edd0379bc69ff60691dbf3c6fe939c7f8289aa2ba891859e6a816b",
+      "line_count": 16,
+      "functions": [
+        "get_rca_service",
+        "get_report_repository"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/api/routes/__init__.py",
+      "size_bytes": 35,
+      "sha256": "3e97c8ef9c56f61f57a1d1d92637dd1f935518d4ee1ad53f13ef638c9e603b0f",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/api/routes/analysis.py",
+      "size_bytes": 2552,
+      "sha256": "df5f62a2b8879240b5530e5ce889c272ca94cfeeb96de2120587f97c8aa142e9",
+      "line_count": 63,
+      "functions": [
+        "_execute_analysis",
+        "analyze_compatibility",
+        "create_analysis",
+        "get_analysis",
+        "list_reports"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/api/routes/health.py",
+      "size_bytes": 964,
+      "sha256": "e310aa2b8b8a4f54156de55e9c4aedee62d1808dbcc47134e3dd2e07dfc1bc83",
+      "line_count": 29,
+      "functions": [
+        "health",
+        "metrics",
+        "ready"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/config.py",
+      "size_bytes": 6654,
+      "sha256": "2575ac56120a862fe62411d42d6e1d0f5a3a464a578038df03a184ea9c9b3a7a",
+      "line_count": 151,
+      "functions": [
+        "__post_init__",
+        "_positive_float",
+        "_positive_int",
+        "_ratio",
+        "from_env",
+        "load_settings",
+        "redacted_dict",
+        "validate_data_source"
+      ],
+      "classes": [
+        "ConfigurationError",
+        "Settings"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/models.py",
+      "size_bytes": 1937,
+      "sha256": "61550a4b1a0f0f4dcf8cc6d999052fee4ae75eaac9d751bc502d50902c364b9c",
+      "line_count": 79,
+      "functions": [
+        "threshold_must_be_positive"
+      ],
+      "classes": [
+        "Alert",
+        "AnalysisAccepted",
+        "AnalyzeRequest",
+        "CandidateCause",
+        "HealthResponse",
+        "RCAReport",
+        "ReadinessResponse",
+        "ReportListResponse",
+        "RootCauseHypothesis"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/observability/__init__.py",
+      "size_bytes": 269,
+      "sha256": "e1d9d16d3859fb0ed7d206352e42cc97dcb58250d5fa556e1a93d4f1ec065098",
+      "line_count": 6,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/observability/json_logging.py",
+      "size_bytes": 2599,
+      "sha256": "045e5d2acd3dd3f9b52b185b909e72db366bbf46cbb5d1d5f2eafd487b375cb6",
+      "line_count": 70,
+      "functions": [
+        "__init__",
+        "bind_log_context",
+        "configure_json_logging",
+        "format"
+      ],
+      "classes": [
+        "JsonLogFormatter"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/observability/metrics.py",
+      "size_bytes": 2130,
+      "sha256": "26beec9cd8fb9108895350b4bcb5ff983a81f6735934b10fe901031f50cde52f",
+      "line_count": 53,
+      "functions": [
+        "__init__",
+        "observe_analysis",
+        "observe_http",
+        "observe_tool_failure",
+        "render"
+      ],
+      "classes": [
+        "ObservabilityMetrics"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/observability/middleware.py",
+      "size_bytes": 829,
+      "sha256": "b5b0faa5f51d18c5b0cef700727e14aa2ead152eadbe910c1c3d74fa28ffa973",
+      "line_count": 24,
+      "functions": [
+        "request_observability_middleware"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/repositories/__init__.py",
+      "size_bytes": 191,
+      "sha256": "af74da109072a5fa84acee6c6b1f48de8d886f199e7c5b1f4f59a1d0d4d5bf51",
+      "line_count": 5,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/repositories/report_repository.py",
+      "size_bytes": 2310,
+      "sha256": "4db139dee6542610d46f00ff488db36553d9160932c46bb7bdebc6bdf12f1d2c",
+      "line_count": 63,
+      "functions": [
+        "__init__",
+        "_filename",
+        "get",
+        "list",
+        "save"
+      ],
+      "classes": [
+        "JsonReportRepository",
+        "ReportNotFoundError",
+        "ReportRepositoryError"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/__init__.py",
+      "size_bytes": 575,
+      "sha256": "9b91fee0a8849e559da0bd7ccbc47e20cf02e17b6d409c416b6f34cfb4d3fb84",
+      "line_count": 22,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/base.py",
+      "size_bytes": 2754,
+      "sha256": "db2f39d23149292222bd33dce5ede7df1f565f9caf657c87938101126c9c83f5",
+      "line_count": 95,
+      "functions": [
+        "__post_init__",
+        "_record_count",
+        "audit",
+        "execute_with_retry",
+        "ok",
+        "to_dict"
+      ],
+      "classes": [
+        "RetryPolicy",
+        "ToolResult"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/deployments.py",
+      "size_bytes": 1835,
+      "sha256": "94dc03c6b4970bfea84dc0ed6b55985023dc77b2d7855eaab005f62f64188542",
+      "line_count": 47,
+      "functions": [
+        "__init__",
+        "_parse_timestamp",
+        "execute",
+        "query"
+      ],
+      "classes": [
+        "DeploymentTool"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/history.py",
+      "size_bytes": 971,
+      "sha256": "4c35fbd6ca7c6a39886b39dfe38d9eabf1687d1577bfc885c5c759674909d61c",
+      "line_count": 26,
+      "functions": [
+        "__init__",
+        "execute",
+        "query"
+      ],
+      "classes": [
+        "HistoryTool"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/json_store.py",
+      "size_bytes": 808,
+      "sha256": "0ee62ea2e561b68241873765dd1c6dca22144f78df12202dad2c86c72c475a24",
+      "line_count": 25,
+      "functions": [
+        "__init__",
+        "read"
+      ],
+      "classes": [
+        "EvidenceDataError",
+        "JsonEvidenceStore"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/logs.py",
+      "size_bytes": 1984,
+      "sha256": "81a2230d4eaaf56f3a26b0d7a1fb47c188348b829e903df058f61e82ec7da274",
+      "line_count": 48,
+      "functions": [
+        "__init__",
+        "_parse_timestamp",
+        "execute",
+        "query"
+      ],
+      "classes": [
+        "LogTool"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/metrics.py",
+      "size_bytes": 1635,
+      "sha256": "f66de36d4ab3236663f57ab6c1f143bbe69277e15c1002da602ce5418dc489b7",
+      "line_count": 44,
+      "functions": [
+        "__init__",
+        "execute",
+        "query"
+      ],
+      "classes": [
+        "MetricsTool"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/aiops_rca/tools/topology.py",
+      "size_bytes": 1869,
+      "sha256": "eab49d4b58b24f58ec8af4ac2a4070ced57a3a656180a754d4ac2a56d30e6ae9",
+      "line_count": 48,
+      "functions": [
+        "__init__",
+        "describe",
+        "downstream_chain",
+        "execute"
+      ],
+      "classes": [
+        "TopologyTool"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/day78_project_structure/inspect_structure.py",
+      "size_bytes": 2461,
+      "sha256": "45eb4f0217f5b83e6f1ec939fd23987c99c929e94cd9a874e3c75aff04e60dfd",
+      "line_count": 68,
+      "functions": [
+        "inspect_structure",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/day79_config_management/show_config.py",
+      "size_bytes": 1174,
+      "sha256": "c0c1228d9a763d9f596005708627678bcc686069c0357a5f0f432061b4d13140",
+      "line_count": 42,
+      "functions": [
+        "build_config_snapshot",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/day80_unit_tests/run_unit_tests.py",
+      "size_bytes": 620,
+      "sha256": "0b55fb7b7bc8ac1ba41bc8b500ef2ce8bf0df9c8b5e4e23af8afbd61fdddc817",
+      "line_count": 24,
+      "functions": [
+        "build_test_command",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/day81_api_wrapper/smoke_api.py",
+      "size_bytes": 2517,
+      "sha256": "ee4565641fa5f73574fc3c50452dd16e47ea0dd6f93a561bf309f9fcb4477c48",
+      "line_count": 65,
+      "functions": [
+        "main",
+        "run_api_smoke"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/day82_dockerization/validate_container.py",
+      "size_bytes": 1594,
+      "sha256": "edfc3d6a42e269c10c0885dabbbbf5230cbf4409247d6fa04f4cb6f5baa856d9",
+      "line_count": 39,
+      "functions": [
+        "main",
+        "validate_container_contract"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/day83_e2e_script/run_day83_e2e.py",
+      "size_bytes": 876,
+      "sha256": "f1f8090a144bc8384445bf673ec6717624a4525cd707157c85bd31249316bf29",
+      "line_count": 31,
+      "functions": [
+        "build_e2e_command",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/day84_engineering_review/engineering_audit.py",
+      "size_bytes": 2217,
+      "sha256": "0ac298c264d82bece9b4fa47e2a8f0e8d5695d07a8eb38d464eaa1df99e2fb35",
+      "line_count": 63,
+      "functions": [
+        "audit_delivery",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/run_demo.py",
+      "size_bytes": 1353,
+      "sha256": "e318b9856372a0c3d339486bac63a263a71895be1a7b343734824b6b0cc63f50",
+      "line_count": 39,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/scripts/run_e2e.py",
+      "size_bytes": 5488,
+      "sha256": "f49cd926acddcff63e238ef26587fef391ba144c4fd9d6454472200d7ea56e53",
+      "line_count": 139,
+      "functions": [
+        "_free_port",
+        "_request_json",
+        "_wait_for_report",
+        "_wait_until_ready",
+        "main",
+        "run_real_e2e"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week12_final_project/tests/conftest.py",
+      "size_bytes": 592,
+      "sha256": "ca5c8042de6f43cf0b34b0671d4ff6fe9d0eeffb8d2e9d303874b18d73f6cdcc",
+      "line_count": 24,
+      "functions": [
+        "settings"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_api.py",
+      "size_bytes": 2767,
+      "sha256": "6f69e6a13ccbca4ae356c9812b0245cd3b8edcf0a05abf814c222cbfd69252a1",
+      "line_count": 77,
+      "functions": [
+        "load_alert_payload",
+        "test_analyze_endpoint_rejects_incomplete_alert",
+        "test_analyze_endpoint_returns_valid_traceable_rca_report",
+        "test_health_endpoint_exposes_ready_status",
+        "test_metrics_endpoint_exposes_http_and_analysis_metrics",
+        "test_unknown_analysis_returns_404",
+        "test_versioned_analysis_lifecycle_and_report_listing"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_config.py",
+      "size_bytes": 1725,
+      "sha256": "53d0ce852a8601b07d266bd85b6db7c8b11389e045624e6c07ee013e4c4544e0",
+      "line_count": 50,
+      "functions": [
+        "test_settings_from_env_reads_thresholds_and_paths",
+        "test_settings_redacts_secret_and_resolves_paths",
+        "test_settings_rejects_invalid_positive_window",
+        "test_settings_rejects_report_path_that_is_a_file"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_daily_artifacts.py",
+      "size_bytes": 3376,
+      "sha256": "3bbab138b4cde07ffed49688d6313f2ee56eb23c2396b0707457e3c909abfb1f",
+      "line_count": 91,
+      "functions": [
+        "load_daily_module",
+        "test_day78_inspects_real_package_structure",
+        "test_day79_exposes_validated_config_snapshot",
+        "test_day80_builds_reproducible_pytest_command",
+        "test_day81_smoke_exercises_health_and_analysis_api",
+        "test_day82_validates_container_contract_without_daemon",
+        "test_day83_builds_e2e_subprocess_command",
+        "test_day84_engineering_audit_covers_delivery_surface"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_e2e.py",
+      "size_bytes": 988,
+      "sha256": "6064bae994e46e30ac1d1eae50f9f2e1540b9fad9b3c871708be102a1971befc",
+      "line_count": 29,
+      "functions": [
+        "test_cross_platform_e2e_script_calls_api_and_writes_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_observability.py",
+      "size_bytes": 1922,
+      "sha256": "520a9dab9dc2f390d3caeb3409a85efd280c3d0a031fd8a5804c56578e7d29f4",
+      "line_count": 53,
+      "functions": [
+        "_alert",
+        "test_json_logger_injects_request_and_analysis_context",
+        "test_service_records_analysis_metrics_and_persists_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_repository.py",
+      "size_bytes": 1418,
+      "sha256": "f26a257d32def41f970ec2b2f5de160f219e5d8d1737daac18ea2fbf7921e320",
+      "line_count": 44,
+      "functions": [
+        "_alert",
+        "test_repository_atomically_saves_gets_and_lists_reports",
+        "test_repository_raises_typed_error_for_unknown_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_service.py",
+      "size_bytes": 2176,
+      "sha256": "fd34c11da8ab97b35ee4c53ba2ec00edfc2ca868433116e09c0649a08243952f",
+      "line_count": 61,
+      "functions": [
+        "load_alert",
+        "test_service_collects_all_evidence_sources_and_ranks_root_cause",
+        "test_service_degrades_when_one_tool_fails",
+        "test_service_report_is_advisory_and_traceable",
+        "test_service_writes_json_report_to_configured_output"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week12_final_project/tests/test_tools.py",
+      "size_bytes": 3857,
+      "sha256": "2d39f8c63de5054b961fcef9ff587cff5075dc841f474ed4876d52ee998587a5",
+      "line_count": 127,
+      "functions": [
+        "build_tools",
+        "operation",
+        "test_deployment_tool_marks_release_close_to_alert",
+        "test_history_tool_filters_cases_by_impacted_services",
+        "test_log_tool_aggregates_error_signature_and_keeps_sample",
+        "test_metrics_production_entrypoint_returns_tool_result",
+        "test_metrics_tool_returns_golden_signals",
+        "test_tool_execution_classifies_final_timeout",
+        "test_tool_execution_contains_failure_instead_of_crashing_agent",
+        "test_tool_execution_retries_timeout_and_returns_audit_metadata",
+        "test_topology_tool_returns_downstream_chain_without_duplicates"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/conftest.py",
+      "size_bytes": 270,
+      "sha256": "0e6cc1e65a7e617c17927aafeae9eb3f43c7cd53264207dcd49a9e13431b08e7",
+      "line_count": 11,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day85_project_highlights/generate_project_inventory.py",
+      "size_bytes": 1094,
+      "sha256": "ab16dffd05c4245ce66e9321ddac5d178a9050295d149715e8afed4013e1cc40",
+      "line_count": 31,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day85_project_highlights/test_project_inventory.py",
+      "size_bytes": 1249,
+      "sha256": "23a8baac583146f101f463a1ee777b3abfc8565ac00c9e88139179d2e255aebf",
+      "line_count": 29,
+      "functions": [
+        "test_highlights_reference_existing_evidence_files",
+        "test_inventory_collects_verifiable_week12_evidence"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/day86_main_readme/check_week12_readme.py",
+      "size_bytes": 1058,
+      "sha256": "5afc8c38616eb8deb43151d7ffba2f73d495e51debc67910b1dd9b46ac4afe5c",
+      "line_count": 31,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day86_main_readme/test_readme_quality.py",
+      "size_bytes": 1385,
+      "sha256": "f69e447cb92c453544fd2367b22fd5192cb59d91c28efbbbd3ef2c054414b972",
+      "line_count": 36,
+      "functions": [
+        "test_readme_audit_accepts_complete_structure_and_known_commands",
+        "test_readme_audit_reports_missing_required_sections",
+        "test_readme_file_audit_rejects_stale_local_link"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/day87_architecture_diagrams/generate_diagrams.py",
+      "size_bytes": 1416,
+      "sha256": "92c0ae5d7b67c59a113abbc7a888ac3f4140398d4470b208bd4b0f5b537f6627",
+      "line_count": 37,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day87_architecture_diagrams/test_diagrams.py",
+      "size_bytes": 783,
+      "sha256": "debbf85d0afc00af069a3351b6caee9e97ef62314bd369e233bddbd69c913f5f",
+      "line_count": 21,
+      "functions": [
+        "test_agent_flow_has_fixed_evidence_collection_order",
+        "test_system_architecture_contains_required_observability_and_rca_nodes",
+        "test_validator_rejects_non_mermaid_text"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/day88_resume_descriptions/generate_resume_materials.py",
+      "size_bytes": 2498,
+      "sha256": "8e9a3d0ad34b0be6aceff3f4e734ff21d63b782dfd68f9a1ae66a13235aa3931",
+      "line_count": 54,
+      "functions": [
+        "_keyword_evidence",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day88_resume_descriptions/test_resume_consistency.py",
+      "size_bytes": 1359,
+      "sha256": "6e9ced4270e1b70129818afd8641c06d40354cdc725e2c6340102db513ce3e2b",
+      "line_count": 38,
+      "functions": [
+        "test_claim_audit_rejects_unverifiable_performance_number",
+        "test_resume_descriptions_cover_required_aiops_keywords",
+        "test_structured_claim_accepts_numeric_value_only_with_machine_evidence"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/day89_demo_materials/run_three_minute_demo.py",
+      "size_bytes": 2020,
+      "sha256": "bc026cb06798c6619a45eb3ec06db5fb189b8af384e9db6f6221faa9c82478ed",
+      "line_count": 47,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day89_demo_materials/test_demo_runner.py",
+      "size_bytes": 1099,
+      "sha256": "538a362a7bae8748ac8977b387e24ba37e1221fddbe49242dc61519e0766ebe2",
+      "line_count": 30,
+      "functions": [
+        "test_demo_plan_is_bounded_to_three_minutes",
+        "test_demo_report_verifier_requires_traceable_rca_fields",
+        "test_demo_runner_terminates_command_after_timeout"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/day90_github_cleanup/audit_repository.py",
+      "size_bytes": 961,
+      "sha256": "147735f48603ba0b38982d253b09f1a7b2c2081bffb70aee1681cc060081a8d6",
+      "line_count": 30,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day90_github_cleanup/test_repository_audit.py",
+      "size_bytes": 1588,
+      "sha256": "5a7b9308bbc1cfb1557da2b09b7c748f08d86826f9354574d6fc8460c184c8d6",
+      "line_count": 38,
+      "functions": [
+        "test_repository_audit_finds_secret_cache_forbidden_file_and_empty_readme",
+        "test_repository_audit_keeps_explicit_sample_log_as_reproducible_input",
+        "test_repository_audit_reports_large_files_and_missing_delivery_contract"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/day91_week_review/build_portfolio_readiness.py",
+      "size_bytes": 2959,
+      "sha256": "3a93333d80627362ea8c1f71dc8ccb941d4cc24127b1d16e32dc4c4bdddc4515",
+      "line_count": 54,
+      "functions": [
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/day91_week_review/test_portfolio_readiness.py",
+      "size_bytes": 1418,
+      "sha256": "1445df2082b249f2b52b2007c7b5eab1cf2f2ae8228aba411e3b0ab51d6ff607",
+      "line_count": 38,
+      "functions": [
+        "test_portfolio_manifest_keeps_artifact_hash_and_source_traceability",
+        "test_readiness_is_blocked_when_a_required_audit_fails",
+        "test_readiness_is_ready_when_all_required_audits_pass"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": true
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/__init__.py",
+      "size_bytes": 79,
+      "sha256": "7eb25193a5287a5b63a0bc8cb37f4350c12edb46a941ac1fa08c71bd5eb56271",
+      "line_count": 1,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/common.py",
+      "size_bytes": 583,
+      "sha256": "8ff0114ca57d5e485f12c76de38f0bf3a100defe0847991b5f0e13e8324005c1",
+      "line_count": 20,
+      "functions": [
+        "relative_path",
+        "repository_root",
+        "write_json"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/demo.py",
+      "size_bytes": 3831,
+      "sha256": "4931072f8fc23d44153f5bd4ffbe6926c1809bdb699f48ad954503150509a043",
+      "line_count": 93,
+      "functions": [
+        "build_demo_plan",
+        "run_demo_pipeline",
+        "run_week12_demo",
+        "verify_demo_report"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/diagrams.py",
+      "size_bytes": 1515,
+      "sha256": "c3e1971342ec0d6ceb0f7e0c701309ee85e13644983f781f6c6dcf3146d8aefb",
+      "line_count": 45,
+      "functions": [
+        "build_agent_flow",
+        "build_system_architecture",
+        "validate_mermaid"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/inventory.py",
+      "size_bytes": 6037,
+      "sha256": "2f19a7a0ce730358754867453ba365c6e67b37eceb9da90b297c9b9de529a5da",
+      "line_count": 139,
+      "functions": [
+        "_existing_evidence",
+        "_iter_python_files",
+        "_python_evidence",
+        "build_highlights",
+        "build_inventory"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/readiness.py",
+      "size_bytes": 2051,
+      "sha256": "6110b177a4c33baeb7570b35d338f43d47d5e93b76f1a06ddf1fb50cf1dd76b9",
+      "line_count": 57,
+      "functions": [
+        "build_portfolio_manifest",
+        "build_portfolio_readiness"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/readme_quality.py",
+      "size_bytes": 2739,
+      "sha256": "1fa17ca8b29045b623102f3c3b8cb6e811baab2282ad11dee26b9fed9c47fe44",
+      "line_count": 67,
+      "functions": [
+        "_command_targets",
+        "audit_readme_file",
+        "audit_readme_text",
+        "check_documented_commands"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/repository_audit.py",
+      "size_bytes": 4185,
+      "sha256": "5774bca058225377566a78aef400a669e3f77eec8511fa7d97792a1abd8d1bd6",
+      "line_count": 88,
+      "functions": [
+        "audit_repository"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week13_resume_readme_packaging/packaging_tools/resume_checks.py",
+      "size_bytes": 3456,
+      "sha256": "c4e8db902e87c0af8c9bb31372d4be2bba6bb11da9d6c95ca789ccd04ab7fc7f",
+      "line_count": 79,
+      "functions": [
+        "_read_json_path",
+        "audit_resume_claims",
+        "build_resume_descriptions",
+        "verify_claim_records"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/conftest.py",
+      "size_bytes": 231,
+      "sha256": "c48f1e1c69339899cf18f34dedf51cdecbce8e0759b68b45549c05944317afd9",
+      "line_count": 9,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/day92_aiops_faq/latency_troubleshooting.py",
+      "size_bytes": 2766,
+      "sha256": "f160b869d1cc31e4ecd382e789c34e7299e3bb185aab935f14f98e09794230e3",
+      "line_count": 70,
+      "functions": [
+        "main",
+        "troubleshoot_latency"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/day93_anomaly_detection_faq/anomaly_review.py",
+      "size_bytes": 3994,
+      "sha256": "8946c3043f79164a4245787069917f28ce51c241a5db28be58af21631b8c99f3",
+      "line_count": 96,
+      "functions": [
+        "_binary_metrics",
+        "_global_zscore",
+        "_rolling_zscore",
+        "build_demo_series",
+        "compare_detectors",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/day94_llm_agent_faq/agent_practice.py",
+      "size_bytes": 2441,
+      "sha256": "aef01b398439a99c28d7a4e01907b47bdc50fef32fa65b0c4396461c08e87441",
+      "line_count": 63,
+      "functions": [
+        "main",
+        "validate_tool_sequence"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/day95_python_handwriting/python_practice.py",
+      "size_bytes": 7057,
+      "sha256": "31eccb4334b0f6cf3305a4ab6a2ea4a233b5fc20056a161345be66d1cf4c3246",
+      "line_count": 184,
+      "functions": [
+        "build_exercise_scorecard",
+        "count_error_signatures",
+        "fetch_json",
+        "get",
+        "json",
+        "load_json_object",
+        "main",
+        "parse_time_window",
+        "top_n_errors"
+      ],
+      "classes": [
+        "DemoClient",
+        "FailingDemoClient",
+        "HttpClient",
+        "Response"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/day96_mock_interview/score_interview.py",
+      "size_bytes": 2866,
+      "sha256": "c9adcd94b4d345fe7077780766cb57e1b3d81ccdc8eada4c3420adede0d89bb2",
+      "line_count": 66,
+      "functions": [
+        "main",
+        "score_interview"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/day97_resume_final/check_resume_claims.py",
+      "size_bytes": 2241,
+      "sha256": "8abcca8756f16b70bb4deb6087d6e3ac55b73596cd3eed31b70e4579aca670af",
+      "line_count": 58,
+      "functions": [
+        "check_claims",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/day98_final_review/readiness_audit.py",
+      "size_bytes": 3672,
+      "sha256": "8b81a15c5c5d7df98dbf7ead894a210a30860cecec7d3dc27c27306c9ddb5da7",
+      "line_count": 96,
+      "functions": [
+        "audit_readiness",
+        "main"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/__init__.py",
+      "size_bytes": 714,
+      "sha256": "c52b790307d8f7706e1f7d2a14fbae9e8f1d49e3042a90bbebe2de14acce5865",
+      "line_count": 22,
+      "functions": [],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/agent_evaluation.py",
+      "size_bytes": 2129,
+      "sha256": "0e2fc81f414f279ad67b06294b39ce18a191a8c4f44be325c161e5aae193c17c",
+      "line_count": 53,
+      "functions": [
+        "evaluate_agent_case"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/anomaly_evaluation.py",
+      "size_bytes": 1554,
+      "sha256": "3ce86618d4b05f0f8216b44d45f49f58b8c585afe23b5570117234045814cef3",
+      "line_count": 31,
+      "functions": [
+        "evaluate_binary_predictions"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/claim_evaluation.py",
+      "size_bytes": 2382,
+      "sha256": "3822101d9724ed1a55cd4909b866b46e36034222a2374e155ee5b49221c8dfc6",
+      "line_count": 64,
+      "functions": [
+        "_sha256",
+        "verify_repository_claims"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/course_readiness.py",
+      "size_bytes": 1993,
+      "sha256": "e7c495e4b450a5e912f719f1a373ee01ec2799c77111e9a1d23f0442500b40b7",
+      "line_count": 38,
+      "functions": [
+        "build_course_readiness"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/exercise_runner.py",
+      "size_bytes": 2272,
+      "sha256": "681b2bc2a2eebe1521cc12b4d9fb5ff2c3d04647bc4b2edd628ead40a0ffb446",
+      "line_count": 65,
+      "functions": [
+        "run"
+      ],
+      "classes": [
+        "Exercise",
+        "ExerciseCase",
+        "ExerciseRunner"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/mock_interview.py",
+      "size_bytes": 1656,
+      "sha256": "33d07bf6d069bdb1f8b210edf1303ef2b5b651c65132d23e62d1451db43238b0",
+      "line_count": 36,
+      "functions": [
+        "score_mock_interview"
+      ],
+      "classes": [],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/interview_tools/question_bank.py",
+      "size_bytes": 2708,
+      "sha256": "f32f13a8309a02d110ae25821f5f6baf7af4293d95baab91d419236306834c15",
+      "line_count": 71,
+      "functions": [
+        "domains",
+        "filter",
+        "from_dict",
+        "load"
+      ],
+      "classes": [
+        "Question",
+        "QuestionBank"
+      ],
+      "syntax_error": null,
+      "is_test": false
+    },
+    {
+      "path": "week14_interview_sprint/tests/test_week14_interview_sprint.py",
+      "size_bytes": 13870,
+      "sha256": "900c5674ede232a3707deeb2f2fb7dc904191d53dbf929548336297238b1cb8d",
+      "line_count": 356,
+      "functions": [
+        "get",
+        "json",
+        "load_module",
+        "test_agent_evaluation_rejects_automatic_high_risk_remediation",
+        "test_chinese_cli_output_is_utf8",
+        "test_claim_verifier_rejects_existing_file_that_does_not_support_claim",
+        "test_class_imbalance_baseline_exposes_high_accuracy_but_zero_recall",
+        "test_course_readiness_covers_all_fourteen_weeks",
+        "test_day92_latency_triage_uses_all_three_observability_pillars",
+        "test_day93_detector_comparison_returns_all_algorithms_and_metrics",
+        "test_day94_validator_accepts_evidence_grounded_fixed_tool_sequence",
+        "test_day94_validator_rejects_unknown_service_and_wrong_order",
+        "test_day95_five_handwriting_exercises_are_deterministic",
+        "test_day95_scorecard_covers_all_five_exercises",
+        "test_day96_scorecard_generates_actionable_feedback",
+        "test_day96_scorecard_includes_dimension_rubric_when_provided",
+        "test_day97_claim_checker_rejects_unsupported_tokens",
+        "test_day97_claim_checker_uses_real_repository_evidence",
+        "test_day98_readiness_audit_finds_missing_daily_artifact",
+        "test_day98_real_repository_has_required_cross_week_evidence",
+        "test_exercise_runner_scores_normal_and_edge_cases",
+        "test_mock_interview_scores_dimensions_and_identifies_weaknesses",
+        "test_question_bank_contains_at_least_twenty_valid_aiops_questions"
+      ],
+      "classes": [
+        "FakeClient",
+        "FakeResponse"
+      ],
+      "syntax_error": null,
+      "is_test": true
+    }
+  ],
+  "statistics": {
+    "python_file_count": 203,
+    "test_file_count": 30,
+    "python_line_count": 20707,
+    "syntax_error_count": 0,
+    "indexed_bytes": 713070
+  },
+  "highlights": [
+    {
+      "title": "核心项目：可解释 Agentic AIOps RCA 服务",
+      "summary": "将告警、拓扑、指标、发布、日志和历史案例组织为固定证据链，输出带根因候选、证据与人工复核边界的结构化 RCA 报告。",
+      "keywords": [
+        "FastAPI",
+        "RCA",
+        "Tool Calling",
+        "结构化输出"
+      ],
+      "evidence": [
+        "week12_final_project/run_demo.py",
+        "week12_final_project/aiops_rca/agent/service.py",
+        "week12_final_project/aiops_rca/api/app.py",
+        "week12_final_project/tests/test_api.py"
+      ]
+    },
+    {
+      "title": "核心项目：时序指标异常检测模块",
+      "summary": "对比全局 Z-score、Rolling Z-score 和 Isolation Forest，使用带标签的模拟异常数据观察误报、漏报与 F1 差异。",
+      "keywords": [
+        "Pandas",
+        "scikit-learn",
+        "异常检测",
+        "F1"
+      ],
+      "evidence": [
+        "week04-time-series-anomaly-detection/day23_zscore_detection.py",
+        "week04-time-series-anomaly-detection/day24_rolling_zscore_detection.py",
+        "week04-time-series-anomaly-detection/day25_isolation_forest.py"
+      ]
+    },
+    {
+      "title": "辅助项目：微服务可观测性与历史案例检索",
+      "summary": "用 FastAPI 模拟服务调用链，并把指标、结构化日志、链路上下文和 RAG 案例作为后续诊断的证据来源。",
+      "keywords": [
+        "Prometheus",
+        "结构化日志",
+        "RAG",
+        "trace_id"
+      ],
+      "evidence": [
+        "week05_aiops_observability_basics/day34_load_test/day34_service_a.py",
+        "week06_prometheus_grafana_alert/day37_service_a_metrics.py",
+        "week10_rag_incident_knowledge_base/day66_chunking/chunk_incidents.py",
+        "week10_rag_incident_knowledge_base/day67_vector_search/vector_search.py",
+        "week10_rag_incident_knowledge_base/day69_hybrid_filtering/hybrid_search.py"
+      ]
+    }
+  ]
+}

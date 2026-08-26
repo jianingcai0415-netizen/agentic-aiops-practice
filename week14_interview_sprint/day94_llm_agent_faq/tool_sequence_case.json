@@ -1,0 +1,9 @@
+{
+  "plan": [
+    {"tool": "query_topology", "arguments": {"service": "service_a"}},
+    {"tool": "query_metrics", "arguments": {"service": "service_a"}},
+    {"tool": "query_deployments", "arguments": {"service": "service_b"}},
+    {"tool": "query_logs", "arguments": {"service": "service_b", "keyword": "timeout"}}
+  ],
+  "evidence": {"services": ["service_a", "service_b"], "log_signatures": ["database lock timeout"]}
+}

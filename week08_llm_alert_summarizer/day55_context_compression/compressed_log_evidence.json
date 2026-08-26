@@ -1,0 +1,56 @@
+{
+  "compression_strategy": "time_window + error_filter + top_n_signature_aggregation",
+  "alert_service": "service_a",
+  "scope_mode": "alert_time_window",
+  "fallback_used": false,
+  "fallback_reason": null,
+  "related_trace_id": "a1d28b577c8e60651829e7e288781403",
+  "available_log_time_range": {
+    "earliest": "2026-08-18T15:45:32.379650+00:00",
+    "latest": "2026-08-19T09:02:32.944095+00:00"
+  },
+  "time_window": {
+    "start": "2026-08-19T08:57:16+00:00",
+    "end": "2026-08-19T09:07:16+00:00"
+  },
+  "raw_log_count_in_window": 21,
+  "error_log_count_in_window": 3,
+  "raw_log_count_in_scope": 21,
+  "error_log_count_in_scope": 3,
+  "root_candidate_count_in_scope": 2,
+  "top_errors": [
+    {
+      "evidence_id": "log_top_1",
+      "error_signature": "service_b:inventory_db_lookup_failed:Inventory database timeout.",
+      "count": 1,
+      "last_seen": "2026-08-19T09:02:16.970252+00:00",
+      "services": [
+        "service_b"
+      ],
+      "events": [
+        "inventory_db_lookup_failed"
+      ],
+      "example_trace_id": "a1d28b577c8e60651829e7e288781403",
+      "example_message": "Inventory database timeout.",
+      "example_source": "service_b.jsonl:15",
+      "root_signal_score": 9
+    },
+    {
+      "evidence_id": "log_top_2",
+      "error_signature": "service_a:order_failed:<num> Server Error: Internal Server Error for url: http://<num>.<num>.<num>.<num>:<num>/api/inventory?<query>",
+      "count": 1,
+      "last_seen": "2026-08-19T09:02:16.979320+00:00",
+      "services": [
+        "service_a"
+      ],
+      "events": [
+        "order_failed"
+      ],
+      "example_trace_id": "a1d28b577c8e60651829e7e288781403",
+      "example_message": "500 Server Error: Internal Server Error for url: http://127.0.0.1:8001/api/inventory?item_id=1&simulate_slow=False&simulate_error=True",
+      "example_source": "service_a.jsonl:20",
+      "root_signal_score": 6
+    }
+  ],
+  "grounding_rule": "LLM must cite evidence_id and example_message from top_errors. If top_errors is empty, output evidence_insufficient."
+}

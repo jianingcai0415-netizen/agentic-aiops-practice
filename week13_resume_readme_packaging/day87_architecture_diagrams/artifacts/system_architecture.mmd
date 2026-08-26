@@ -1,0 +1,16 @@
+flowchart LR
+    Client[Client / Alertmanager] --> Alert[Alert JSON]
+    Service[FastAPI service_a -> service_b] --> Metrics[Prometheus Metrics]
+    Service --> Logs[Structured Logs]
+    Service --> Traces[Trace Context]
+    Metrics --> Prometheus[Prometheus]
+    Prometheus --> Dashboard[Grafana]
+    Alert --> Agent[RCA Agent]
+    Metrics --> Agent
+    Logs --> Agent
+    Traces --> Agent
+    Deploy[Deployment Records] --> Agent
+    Topology[Service Topology] --> Agent
+    RAG[Historical Incident RAG] --> Agent
+    Agent --> Report[RCA Report]
+    Report --> Review[Human Review]

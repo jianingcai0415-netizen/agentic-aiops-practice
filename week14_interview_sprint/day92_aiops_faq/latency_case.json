@@ -1,0 +1,5 @@
+{
+  "metrics": {"p95_latency_seconds": 4.8, "error_rate": 0.35, "qps": 42},
+  "traces": [{"service": "service_a", "downstream": "service_b", "duration_seconds": 4.6}],
+  "logs": [{"service": "service_b", "level": "ERROR", "message": "database lock timeout while checking inventory"}]
+}

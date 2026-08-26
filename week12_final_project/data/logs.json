@@ -1,0 +1,47 @@
+[
+  {
+    "timestamp": "2026-08-15T10:04:20",
+    "service": "service_b",
+    "level": "ERROR",
+    "trace_id": "trace-db-lock-001",
+    "event": "inventory_db_timeout",
+    "error_signature": "SQLLockTimeout: inventory table locked",
+    "message": "Inventory database timeout while executing SELECT stock FROM inventory."
+  },
+  {
+    "timestamp": "2026-08-15T10:05:08",
+    "service": "service_b",
+    "level": "ERROR",
+    "trace_id": "trace-db-lock-002",
+    "event": "inventory_db_timeout",
+    "error_signature": "SQLLockTimeout: inventory table locked",
+    "message": "SQLLockTimeoutException: lock wait timeout exceeded."
+  },
+  {
+    "timestamp": "2026-08-15T10:10:12",
+    "service": "service_a",
+    "level": "ERROR",
+    "trace_id": "trace-order-500-001",
+    "event": "downstream_call_failed",
+    "error_signature": "service_b timeout",
+    "message": "Downstream service_b timeout while checking inventory."
+  },
+  {
+    "timestamp": "2026-08-15T10:10:13",
+    "service": "service_b",
+    "level": "ERROR",
+    "trace_id": "trace-order-500-001",
+    "event": "inventory_db_timeout",
+    "error_signature": "SQLLockTimeout: inventory table locked",
+    "message": "Inventory query blocked by database row lock."
+  },
+  {
+    "timestamp": "2026-08-15T11:01:40",
+    "service": "payment_service",
+    "level": "ERROR",
+    "trace_id": "trace-pay-ssl-001",
+    "event": "payment_callback_failed",
+    "error_signature": "SSLCertVerificationError",
+    "message": "SSL certificate verify failed while calling external payment gateway."
+  }
+]

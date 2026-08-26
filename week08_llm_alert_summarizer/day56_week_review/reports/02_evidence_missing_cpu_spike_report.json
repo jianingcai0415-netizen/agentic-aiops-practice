@@ -1,0 +1,28 @@
+{
+  "report_status": "ok",
+  "generated_from": {
+    "alert": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day56_week_review\\examples\\02_evidence_missing_cpu_spike\\alert.json",
+    "metrics": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day56_week_review\\examples\\02_evidence_missing_cpu_spike\\metrics_summary.json",
+    "log_evidence": "C:\\path\\to\\aiops-practice\\week08_llm_alert_summarizer\\day56_week_review\\examples\\02_evidence_missing_cpu_spike\\compressed_log_evidence.json"
+  },
+  "provider_metadata": {
+    "provider": "mock"
+  },
+  "diagnosis": {
+    "summary": "告警触发但缺少错误日志证据",
+    "severity": "warning",
+    "suspected_service": "unknown",
+    "root_cause_hypothesis": "evidence_insufficient",
+    "potential_impact": "需要补充日志或 Trace 后才能评估业务影响",
+    "evidence": [],
+    "next_steps": [
+      "扩大时间窗口重新检索日志",
+      "按 trace_id 查询完整调用链"
+    ],
+    "confidence": "low",
+    "need_more_info": true,
+    "safe_to_auto_recover": false
+  },
+  "raw_llm_output": "{\"summary\": \"告警触发但缺少错误日志证据\", \"severity\": \"warning\", \"suspected_service\": \"unknown\", \"root_cause_hypothesis\": \"evidence_insufficient\", \"potential_impact\": \"需要补充日志或 Trace 后才能评估业务影响\", \"evidence\": [], \"next_steps\": [\"扩大时间窗口重新检索日志\", \"按 trace_id 查询完整调用链\"], \"confidence\": \"low\", \"need_more_info\": true, \"safe_to_auto_recover\": false}",
+  "parse_error": null
+}

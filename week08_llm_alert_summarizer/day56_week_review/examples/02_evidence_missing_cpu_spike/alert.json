@@ -1,0 +1,9 @@
+{
+  "alert_name": "HighCPU",
+  "service": "service_a",
+  "severity": "warning",
+  "starts_at": "2026-08-22T11:20:00+08:00",
+  "metric": "cpu_usage_percent",
+  "value": 92.4,
+  "threshold": 85.0
+}

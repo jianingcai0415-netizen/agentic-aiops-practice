@@ -1,0 +1,377 @@
+{
+  "report_id": "RCA-ALERT-071-003",
+  "severity": "warning",
+  "alert": {
+    "alert_id": "ALERT-071-003",
+    "alert_name": "PaymentGatewaySSLError",
+    "service": "payment_service",
+    "severity": "warning",
+    "starts_at": "2026-08-15T11:02:00",
+    "metric": "error_rate",
+    "current_value": 0.18,
+    "threshold": 0.05,
+    "description": "Payment callbacks failed with SSL handshake errors."
+  },
+  "root_cause_hypothesis": {
+    "service": "external_payment_gateway",
+    "confidence": 0.77,
+    "summary": "external_payment_gateway 的性能或可用性异常，可能通过调用链拖慢上游服务。",
+    "evidence_ids": [
+      "metric:external_payment_gateway",
+      "topology:1"
+    ]
+  },
+  "suspected_root_causes": [
+    {
+      "service": "external_payment_gateway",
+      "confidence": 0.77,
+      "hypothesis": "external_payment_gateway 的性能或可用性异常，可能通过调用链拖慢上游服务。",
+      "rule_hits": [
+        "metric_breach",
+        "dependent_service_degradation"
+      ],
+      "reasons": [
+        "metrics signals: error_rate_breached, latency_breached",
+        "downstream propagation candidate weight=0.57"
+      ],
+      "evidence_ids": [
+        "metric:external_payment_gateway",
+        "topology:1"
+      ]
+    },
+    {
+      "service": "payment_service",
+      "confidence": 0.4,
+      "hypothesis": "payment_service 出现可观测性异常，需要结合更多实时证据确认。",
+      "rule_hits": [
+        "metric_breach",
+        "error_log_signature"
+      ],
+      "reasons": [
+        "metrics signals: error_rate_breached, latency_breached",
+        "SSLCertVerificationError occurred 1 time(s)"
+      ],
+      "evidence_ids": [
+        "metric:payment_service",
+        "log:payment_service:1"
+      ]
+    }
+  ],
+  "evidence": {
+    "windows": {
+      "metrics": {
+        "start": "2026-08-15T10:52:00+00:00",
+        "end": "2026-08-15T11:07:00+00:00"
+      },
+      "logs": {
+        "start": "2026-08-15T10:52:00+00:00",
+        "end": "2026-08-15T11:07:00+00:00"
+      },
+      "traces": {
+        "start": "2026-08-15T10:52:00+00:00",
+        "end": "2026-08-15T11:07:00+00:00"
+      },
+      "deployments": {
+        "start": "2026-08-14T11:02:00+00:00",
+        "end": "2026-08-15T11:07:00+00:00"
+      }
+    },
+    "topology": {
+      "service": "payment_service",
+      "downstream_chain": [
+        "external_payment_gateway"
+      ],
+      "upstream_callers": [
+        "api_gateway"
+      ],
+      "propagation_candidates": [
+        {
+          "service": "external_payment_gateway",
+          "weight": 0.57,
+          "depth": 1,
+          "signals": [
+            "error_rate_breached",
+            "latency_breached"
+          ],
+          "paths": [
+            [
+              "payment_service",
+              "external_payment_gateway"
+            ]
+          ],
+          "blast_radius": {
+            "root_service": "external_payment_gateway",
+            "affected_services": [
+              "payment_service",
+              "api_gateway"
+            ],
+            "affected_count": 2,
+            "max_upstream_depth": 2,
+            "paths": [
+              [
+                "external_payment_gateway",
+                "payment_service"
+              ],
+              [
+                "external_payment_gateway",
+                "payment_service",
+                "api_gateway"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    "source_status": {
+      "metrics": {
+        "source": "metrics",
+        "status": "ok",
+        "record_count": 5,
+        "duration_ms": 0.143,
+        "error": null
+      },
+      "logs": {
+        "source": "logs",
+        "status": "ok",
+        "record_count": 5,
+        "duration_ms": 0.135,
+        "error": null
+      },
+      "deployments": {
+        "source": "deployments",
+        "status": "ok",
+        "record_count": 2,
+        "duration_ms": 0.107,
+        "error": null
+      },
+      "topology": {
+        "source": "topology",
+        "status": "ok",
+        "record_count": 5,
+        "duration_ms": 0.1,
+        "error": null
+      },
+      "history": {
+        "source": "history",
+        "status": "ok",
+        "record_count": 2,
+        "duration_ms": 0.105,
+        "error": null
+      },
+      "traces": {
+        "source": "traces",
+        "status": "ok",
+        "record_count": 2,
+        "duration_ms": 0.102,
+        "error": null
+      }
+    },
+    "items": [
+      {
+        "id": "metric:payment_service",
+        "source": "metric",
+        "service": "payment_service",
+        "observed_at": "2026-08-15T11:02:00",
+        "status": "ok",
+        "summary": "metrics signals: error_rate_breached, latency_breached",
+        "details": {
+          "summary": {
+            "qps_avg": 35.5,
+            "qps_drop_percent": 18.0,
+            "error_rate": 0.18,
+            "p95_latency_seconds": 1.2,
+            "cpu_usage_percent": 43.0,
+            "memory_usage_percent": 58.0
+          },
+          "signals": [
+            "error_rate_breached",
+            "latency_breached"
+          ]
+        }
+      },
+      {
+        "id": "metric:external_payment_gateway",
+        "source": "metric",
+        "service": "external_payment_gateway",
+        "observed_at": "2026-08-15T11:02:00",
+        "status": "ok",
+        "summary": "metrics signals: error_rate_breached, latency_breached",
+        "details": {
+          "summary": {
+            "qps_avg": 35.0,
+            "qps_drop_percent": 20.0,
+            "error_rate": 0.21,
+            "p95_latency_seconds": 2.3,
+            "cpu_usage_percent": 0.0,
+            "memory_usage_percent": 0.0
+          },
+          "signals": [
+            "error_rate_breached",
+            "latency_breached"
+          ]
+        }
+      },
+      {
+        "id": "log:payment_service:1",
+        "source": "log",
+        "service": "payment_service",
+        "observed_at": "2026-08-15T11:01:40",
+        "status": "ok",
+        "summary": "SSLCertVerificationError occurred 1 time(s)",
+        "details": {
+          "error_signature": "SSLCertVerificationError",
+          "count": 1,
+          "first_seen": "2026-08-15T11:01:40",
+          "last_seen": "2026-08-15T11:01:40",
+          "trace_ids": [
+            "trace-pay-ssl-001"
+          ],
+          "sample_log": {
+            "timestamp": "2026-08-15T11:01:40",
+            "service": "payment_service",
+            "level": "ERROR",
+            "trace_id": "trace-pay-ssl-001",
+            "event": "payment_callback_failed",
+            "error_signature": "SSLCertVerificationError",
+            "message": "SSL certificate verify failed while calling external payment gateway."
+          }
+        }
+      },
+      {
+        "id": "deployment:payment_service:1",
+        "source": "deployment",
+        "service": "payment_service",
+        "observed_at": "2026-08-15T10:24:10",
+        "status": "ok",
+        "summary": "v1.8.4 finished 37.83 minute(s) before alert",
+        "details": {
+          "service": "payment_service",
+          "version": "v1.8.4",
+          "git_commit": "ab22f9e",
+          "deploy_start_time": "2026-08-15T10:20:00",
+          "deploy_end_time": "2026-08-15T10:24:10",
+          "status": "success",
+          "change_summary": "Rotated outbound gateway certificate bundle.",
+          "rollback_version": "v1.8.3",
+          "minutes_before_alert": 37.83,
+          "causality_hint": "medium"
+        }
+      },
+      {
+        "id": "topology:1",
+        "source": "topology",
+        "service": "external_payment_gateway",
+        "observed_at": "2026-08-15T11:02:00",
+        "status": "ok",
+        "summary": "downstream propagation candidate weight=0.57",
+        "details": {
+          "service": "external_payment_gateway",
+          "weight": 0.57,
+          "depth": 1,
+          "signals": [
+            "error_rate_breached",
+            "latency_breached"
+          ],
+          "paths": [
+            [
+              "payment_service",
+              "external_payment_gateway"
+            ]
+          ],
+          "blast_radius": {
+            "root_service": "external_payment_gateway",
+            "affected_services": [
+              "payment_service",
+              "api_gateway"
+            ],
+            "affected_count": 2,
+            "max_upstream_depth": 2,
+            "paths": [
+              [
+                "external_payment_gateway",
+                "payment_service"
+              ],
+              [
+                "external_payment_gateway",
+                "payment_service",
+                "api_gateway"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "id": "trace:1",
+        "source": "trace",
+        "service": "external_payment_gateway",
+        "observed_at": "2026-08-15T11:01:40Z",
+        "status": "ok",
+        "summary": "trace trace-pay-ssl-001 duration=2.28s",
+        "details": {
+          "trace_id": "trace-pay-ssl-001",
+          "timestamp": "2026-08-15T11:01:40Z",
+          "service": "external_payment_gateway",
+          "services": [
+            "payment_service",
+            "external_payment_gateway"
+          ],
+          "duration_seconds": 2.28,
+          "critical_path": [
+            {
+              "span": "payment_service callback",
+              "duration_seconds": 2.3
+            },
+            {
+              "span": "payment_service -> external gateway",
+              "duration_seconds": 2.25
+            }
+          ],
+          "status": "error"
+        }
+      },
+      {
+        "id": "history:INC-103",
+        "source": "history",
+        "service": "payment_service,external_payment_gateway",
+        "observed_at": "2026-08-15T11:02:00",
+        "status": "ok",
+        "summary": "similar historical case: 第三方支付证书过期导致 SSL 握手失败",
+        "details": {
+          "case_id": "INC-103",
+          "title": "第三方支付证书过期导致 SSL 握手失败",
+          "services": [
+            "payment_service",
+            "external_payment_gateway"
+          ],
+          "tags": [
+            "payment",
+            "ssl",
+            "certificate",
+            "network"
+          ],
+          "root_cause": "Outbound certificate bundle expired after deployment.",
+          "mitigation": "Rollback certificate bundle, refresh CA chain, add certificate expiry alert.",
+          "retrieval_score": 1.2,
+          "matched_services": [
+            "external_payment_gateway",
+            "payment_service"
+          ]
+        }
+      }
+    ]
+  },
+  "actions": [
+    "在 2026-08-15T11:02:00 前后检查 external_payment_gateway 的结构化日志和 Trace。",
+    "检查 external_payment_gateway 的下游依赖可用性、超时和熔断指标。",
+    "对比告警前后的延迟和错误率，确认是否需要人工升级 Incident。"
+  ],
+  "limitations": [
+    "本周使用本地 JSON 作为可复现实验数据，不连接真实 Prometheus、日志平台或 Trace 后端。",
+    "候选分数是可解释的规则权重，不代表统计因果证明；高风险操作必须由人工确认。"
+  ],
+  "generation": {
+    "mode": "deterministic",
+    "status": "completed",
+    "deterministic_baseline_retained": true
+  }
+}

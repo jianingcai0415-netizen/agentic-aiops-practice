@@ -1,0 +1,110 @@
+{
+  "report_status": "error",
+  "generated_at": "2026-08-20T15:59:24.361429+00:00",
+  "source": {
+    "alert_name": "ServiceAHighLatency",
+    "service": "service_a",
+    "severity": "critical",
+    "starts_at": "2026-08-20T10:05:00+08:00"
+  },
+  "diagnosis": {
+    "summary": "LLM output could not be parsed into a valid diagnosis report.",
+    "potential_impact": "Unknown. Human review is required.",
+    "suggested_next_steps": [
+      "Inspect raw_llm_output.",
+      "Use retry_instruction to ask the model for valid JSON again.",
+      "Fallback to manual incident review if retry still fails."
+    ],
+    "suspected_service": "unknown",
+    "root_cause_hypothesis": "evidence_insufficient",
+    "confidence": "low",
+    "need_more_info": true,
+    "safe_to_auto_recover": false
+  },
+  "evidence": {
+    "metrics_summary": {
+      "time_window": "last_5m",
+      "service": "service_a",
+      "endpoint": "/api/order",
+      "metric_findings": [
+        {
+          "metric": "p95_latency_seconds",
+          "current_value": 2.31,
+          "baseline": 0.35,
+          "threshold": 1.0,
+          "status": "breached",
+          "interpretation": "P95 latency is significantly higher than normal baseline."
+        },
+        {
+          "metric": "error_rate",
+          "current_value": 0.12,
+          "baseline": 0.01,
+          "threshold": 0.05,
+          "status": "breached",
+          "interpretation": "5xx error rate is above alert threshold."
+        },
+        {
+          "metric": "qps",
+          "current_value": 4.8,
+          "baseline": 5.2,
+          "threshold": null,
+          "status": "stable",
+          "interpretation": "Traffic volume is close to baseline, so latency is unlikely caused by traffic spike."
+        }
+      ],
+      "promql_refs": {
+        "p95_latency": "histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\"service_a\", endpoint=\"/api/order\"}[1m])))",
+        "error_rate": "sum(rate(aiops_http_requests_total{service=\"service_a\", http_status=~\"5..\"}[1m])) / sum(rate(aiops_http_requests_total{service=\"service_a\"}[1m]))"
+      }
+    },
+    "log_snippets": {
+      "source": "day45_top_errors_and_day44_trace_query",
+      "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+      "top_errors": [
+        {
+          "service": "service_b",
+          "error_signature": "Inventory database timeout",
+          "count": 23,
+          "last_seen": "2026-08-20T10:05:12+08:00",
+          "example_message": "Inventory database timeout."
+        }
+      ],
+      "matched_logs": [
+        {
+          "timestamp": "2026-08-20T10:05:10+08:00",
+          "level": "ERROR",
+          "service": "service_b",
+          "event": "inventory_db_lookup_failed",
+          "message": "Inventory database timeout.",
+          "endpoint": "/api/inventory",
+          "status_code": 500,
+          "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+          "span_id": "9c12ab34ef567890"
+        },
+        {
+          "timestamp": "2026-08-20T10:05:10+08:00",
+          "level": "ERROR",
+          "service": "service_a",
+          "event": "order_failed",
+          "message": "Order failed because downstream Service B failed.",
+          "endpoint": "/api/order",
+          "status_code": 502,
+          "trace_id": "4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11",
+          "span_id": "8b45cd12ef908877"
+        }
+      ]
+    }
+  },
+  "llm_debug": {
+    "parse_status": "error",
+    "parse_stage": "parse",
+    "parse_message": "JSON object is incomplete. Missing closing '}'.",
+    "retry_instruction": "Your previous output could not be parsed as valid JSON.\n\nParser error:\nJSON object is incomplete. Missing closing '}'.\n\nPrevious output:\n{\n  \"summary\": \"service_a alert is firing: ServiceAHighLatency.\",\n  \"severity\": \"critical\",\n  \"suspected_service\": \"service_b\",\n  \"root_cause_hypothesis\": \"Inventory database timeout\",\n  \"potential_impact\": \"Users may experience slow or failed order creation if this alert continues.\",\n  \"evidence\": [\n    {\n      \"type\": \"alert\",\n      \"detail\": \"p95_latency_seconds=2.31 exceeded \n\nPlease retry and follow these rules strictly:\n1. Output exactly one JSON object.\n2. Do not wrap the JSON in Markdown code fences.\n3. Do not add any explanation before or after the JSON.\n4. Include all required fields: summary, severity, suspected_service, root_cause_hypothesis, evidence, next_steps, confidence, need_more_info, safe_to_auto_recover.",
+    "provider_metadata": {
+      "provider": "mock",
+      "mock_mode": "broken"
+    },
+    "prompt_preview": "You are a senior SRE and Agentic AIOps diagnosis assistant.\n\nTask:\nSummarize the alert, estimate potential impact, identify the most suspicious\nservice, and suggest safe next checks.\n\nRules:\n1. Use only the evidence provided below.\n2. Do not invent services, metrics, logs, commands, or root causes.\n3. If evidence is insufficient, say evidence_insufficient.\n4. Do not recommend destructive operations or production recovery without human approval.\n5. Output exactly one valid JSON object.\n6. Do not wrap the JSON in Markdown code fences.\n7. Do not add any explanation before or after the JSON.\n\nRequired output JSON schema:\n{\n  \"summary\": \"Short incident summary.\",\n  \"severity\": \"critical | warning | info\",\n  \"suspected_service\": \"Most suspicious service, or unknown.\",\n  \"root_cause_hypothesis\": \"Evidence-based hypothesis, or evidence_insufficient.\",\n  \"potential_impact\": \"Likely user or business impact.\",\n  \"evidence\": [\n    {\n      \"type\": \"alert | metric | log\",\n      \"detail\": \"Concrete evidence from the input.\"\n    }\n  ],\n  \"next_steps\": [\n    \"Safe check action 1.\",\n    \"Safe check action 2.\"\n  ],\n  \"confidence\": \"low | medium | high\",\n  \"need_more_info\": true,\n  \"safe_to_auto_recover\": false\n}\n\nAlert JSON:\n{\n  \"alert_name\": \"ServiceAHighLatency\",\n  \"service\": \"service_a\",\n  \"severity\": \"critical\",\n  \"status\": \"firing\",\n  \"starts_at\": \"2026-08-20T10:05:00+08:00\",\n  \"ends_at\": null,\n  \"metric\": \"p95_latency_seconds\",\n  \"value\": 2.31,\n  \"threshold\": 1.0,\n  \"unit\": \"seconds\",\n  \"time_window\": {\n    \"lookback_minutes\": 5,\n    \"for_minutes\": 1\n  },\n  \"labels\": {\n    \"environment\": \"local-demo\",\n    \"endpoint\": \"/api/order\",\n    \"method\": \"GET\",\n    \"instance\": \"127.0.0.1:8000\"\n  },\n  \"annotations\": {\n    \"summary\": \"Service A /api/order P95 latency is above threshold.\",\n    \"description\": \"The P95 latency of service_a /api/order exceeded 1.0 second for at least 1 minute.\"\n  },\n  \"diagnosis_hints\": {\n    \"required_anchors\": [\n      \"service\",\n      \"starts_at\",\n      \"alert_name\",\n      \"metric\"\n    ],\n    \"suggested_tools\": [\n      \"query_metrics\",\n      \"query_traces\",\n      \"query_logs\",\n      \"aggregate_top_errors\"\n    ],\n    \"related_trace_id\": \"4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11\"\n  },\n  \"evidence_refs\": {\n    \"promql\": \"histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\\\"service_a\\\", endpoint=\\\"/api/order\\\"}[1m])))\",\n    \"log_query\": \"query_logs(service='service_a', level='ERROR', start_time='2026-08-20T10:00:00+08:00', end_time='2026-08-20T10:10:00+08:00')\"\n  }\n}\n\nMetrics summary:\n{\n  \"time_window\": \"last_5m\",\n  \"service\": \"service_a\",\n  \"endpoint\": \"/api/order\",\n  \"metric_findings\": [\n    {\n      \"metric\": \"p95_latency_seconds\",\n      \"current_value\": 2.31,\n      \"baseline\": 0.35,\n      \"threshold\": 1.0,\n      \"status\": \"breached\",\n      \"interpretation\": \"P95 latency is significantly higher than normal baseline.\"\n    },\n    {\n      \"metric\": \"error_rate\",\n      \"current_value\": 0.12,\n      \"baseline\": 0.01,\n      \"threshold\": 0.05,\n      \"status\": \"breached\",\n      \"interpretation\": \"5xx error rate is above alert threshold.\"\n    },\n    {\n      \"metric\": \"qps\",\n      \"current_value\": 4.8,\n      \"baseline\": 5.2,\n      \"threshold\": null,\n      \"status\": \"stable\",\n      \"interpretation\": \"Traffic volume is close to baseline, so latency is unlikely caused by traffic spike.\"\n    }\n  ],\n  \"promql_refs\": {\n    \"p95_latency\": \"histogram_quantile(0.95, sum by (le) (rate(aiops_http_request_duration_seconds_bucket{service=\\\"service_a\\\", endpoint=\\\"/api/order\\\"}[1m])))\",\n    \"error_rate\": \"sum(rate(aiops_http_requests_total{service=\\\"service_a\\\", http_status=~\\\"5..\\\"}[1m])) / sum(rate(aiops_http_requests_total{service=\\\"service_a\\\"}[1m]))\"\n  }\n}\n\nLog snippets:\n{\n  \"source\": \"day45_top_errors_and_day44_trace_query\",\n  \"trace_id\": \"4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11\",\n  \"top_errors\": [\n    {\n      \"service\": \"service_b\",\n      \"error_signature\": \"Inventory database timeout\",\n      \"count\": 23,\n      \"last_seen\": \"2026-08-20T10:05:12+08:00\",\n      \"example_message\": \"Inventory database timeout.\"\n    }\n  ],\n  \"matched_logs\": [\n    {\n      \"timestamp\": \"2026-08-20T10:05:10+08:00\",\n      \"level\": \"ERROR\",\n      \"service\": \"service_b\",\n      \"event\": \"inventory_db_lookup_failed\",\n      \"message\": \"Inventory database timeout.\",\n      \"endpoint\": \"/api/inventory\",\n      \"status_code\": 500,\n      \"trace_id\": \"4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11\",\n      \"span_id\": \"9c12ab34ef567890\"\n    },\n    {\n      \"timestamp\": \"2026-08-20T10:05:10+08:00\",\n      \"level\": \"ERROR\",\n      \"service\": \"service_a\",\n      \"event\": \"order_failed\",\n      \"message\": \"Order failed because downstream Service B failed.\",\n      \"endpoint\": \"/api/order\",\n      \"status_code\": 502,\n      \"trace_id\": \"4f2a9f6e2a8d4ad8a7e7b56c8d1c9a11\",\n      \"span_id\": \"8b45cd12ef908877\"\n    }\n  ]\n}",
+    "raw_llm_output": "{\n  \"summary\": \"service_a alert is firing: ServiceAHighLatency.\",\n  \"severity\": \"critical\",\n  \"suspected_service\": \"service_b\",\n  \"root_cause_hypothesis\": \"Inventory database timeout\",\n  \"potential_impact\": \"Users may experience slow or failed order creation if this alert continues.\",\n  \"evidence\": [\n    {\n      \"type\": \"alert\",\n      \"detail\": \"p95_latency_seconds=2.31 exceeded "
+  }
+}

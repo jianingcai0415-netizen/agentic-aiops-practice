@@ -1,0 +1,27 @@
+[
+  {
+    "trace_id": "trace-order-500-001",
+    "timestamp": "2026-08-15T10:10:12Z",
+    "service": "mysql_inventory",
+    "services": ["service_a", "service_b", "mysql_inventory"],
+    "duration_seconds": 4.76,
+    "critical_path": [
+      {"span": "service_a HTTP /api/order", "duration_seconds": 4.80},
+      {"span": "service_a -> service_b", "duration_seconds": 4.68},
+      {"span": "service_b -> mysql_inventory", "duration_seconds": 4.52}
+    ],
+    "status": "error"
+  },
+  {
+    "trace_id": "trace-pay-ssl-001",
+    "timestamp": "2026-08-15T11:01:40Z",
+    "service": "external_payment_gateway",
+    "services": ["payment_service", "external_payment_gateway"],
+    "duration_seconds": 2.28,
+    "critical_path": [
+      {"span": "payment_service callback", "duration_seconds": 2.30},
+      {"span": "payment_service -> external gateway", "duration_seconds": 2.25}
+    ],
+    "status": "error"
+  }
+]

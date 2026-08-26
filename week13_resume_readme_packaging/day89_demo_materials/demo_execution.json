@@ -1,0 +1,51 @@
+{
+  "command": [
+    "C:\\path\\to\\aiops-practice\\.venv\\Scripts\\python.exe",
+    "C:\\path\\to\\aiops-practice\\week12_final_project\\run_demo.py",
+    "--alert-id",
+    "ALERT-071-002",
+    "--output",
+    "C:\\path\\to\\aiops-practice\\week13_resume_readme_packaging\\day89_demo_materials\\demo_output_report.json"
+  ],
+  "returncode": 0,
+  "status": "completed",
+  "duration_seconds": 0.376,
+  "stdout_tail": [
+    "  ]",
+    "}",
+    "Saved: C:\\path\\to\\aiops-practice\\week13_resume_readme_packaging\\day89_demo_materials\\demo_output_report.json"
+  ],
+  "stderr": "",
+  "report_path": "C:\\path\\to\\aiops-practice\\week13_resume_readme_packaging\\day89_demo_materials\\demo_output_report.json",
+  "report_verification": {
+    "passed": true,
+    "missing_fields": [],
+    "alert_id": "RCA-anl-2680efe7ba7a43fb90878e0162fcff56"
+  },
+  "demo_plan": {
+    "maximum_seconds": 180,
+    "steps": [
+      {
+        "name": "输入告警",
+        "seconds": 20,
+        "purpose": "展示 alert_id、服务、指标与阈值。"
+      },
+      {
+        "name": "运行 RCA",
+        "seconds": 45,
+        "purpose": "调用 Week12 本地 RCA CLI，不依赖外部基础设施。"
+      },
+      {
+        "name": "解读证据链",
+        "seconds": 70,
+        "purpose": "解释拓扑、指标、发布、日志与历史案例如何收敛。"
+      },
+      {
+        "name": "边界与问答",
+        "seconds": 35,
+        "purpose": "说明 Human-in-the-loop 与生产替换路径。"
+      }
+    ],
+    "total_seconds": 170
+  }
+}

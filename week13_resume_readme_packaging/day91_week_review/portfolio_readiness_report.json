@@ -1,0 +1,63 @@
+{
+  "ready_for_github": true,
+  "checks": {
+    "inventory": "pass",
+    "readme": "pass",
+    "resume": "pass",
+    "demo": "pass",
+    "repository": "pass"
+  },
+  "blockers": [],
+  "interview_readiness": {
+    "five_minute_outline": [
+      "背景与问题",
+      "证据链架构",
+      "可解释 RCA 结果",
+      "安全边界与下一步"
+    ],
+    "honest_limitations": [
+      "默认数据源是本地 JSON",
+      "规则评分不是统计因果证明",
+      "修复建议必须经过人工审批"
+    ]
+  },
+  "evidence_summary": {
+    "highlight_count": 3,
+    "week12_readme": {
+      "passed": true,
+      "headings": [
+        "Week 12：Agentic AIOps RCA 工程化项目",
+        "1. 项目定位与边界",
+        "2. 目录与职责",
+        "3. 快速开始",
+        "4. 一键验证",
+        "5. Docker 与 Compose",
+        "6. 配置",
+        "7. 验收与面试复盘",
+        "8. 当前限制与生产升级"
+      ],
+      "missing_sections": [],
+      "word_count": 435,
+      "command_check": {
+        "commands_checked": [
+          "run_demo.py",
+          "scripts\\run_e2e.py",
+          "scripts\\run_demo.ps1",
+          "run_demo.py"
+        ],
+        "invalid_commands": [],
+        "passed": true
+      },
+      "link_check": {
+        "local_links": [],
+        "missing_links": [],
+        "passed": true
+      }
+    },
+    "demo": {
+      "passed": true,
+      "missing_fields": [],
+      "alert_id": "RCA-anl-2680efe7ba7a43fb90878e0162fcff56"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "alert_id": "A-95",
+  "service": "service_a",
+  "severity": "warning"
+}

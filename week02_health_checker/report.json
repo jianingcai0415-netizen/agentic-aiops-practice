@@ -1,0 +1,28 @@
+{
+    "total_count": 3,
+    "success_count": 2,
+    "failed_count": 1,
+    "results": [
+        {
+            "url": "https://example.com",
+            "status": "OK",
+            "status_code": 200,
+            "response_time": 3.435474,
+            "error": null
+        },
+        {
+            "url": "https://www.python.org",
+            "status": "OK",
+            "status_code": 200,
+            "response_time": 3.920213,
+            "error": null
+        },
+        {
+            "url": "https://not-exist-aiops-demo.invalid",
+            "status": "FAILED",
+            "status_code": null,
+            "response_time": null,
+            "error": "HTTPSConnectionPool(host='not-exist-aiops-demo.invalid', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLEOFError(8, '[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1006)')))"
+        }
+    ]
+}

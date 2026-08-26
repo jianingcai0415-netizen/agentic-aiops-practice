@@ -1,0 +1,185 @@
+{
+  "case_file": "01_db_timeout_alert.json",
+  "query": "alert_name: HighLatencyAndErrorRate\nservice: service_a\nseverity: critical\ndescription: service_a order API latency increased and downstream inventory calls started timing out.\ncandidate_services: service_a, service_b, mysql_inventory\ntags: database, timeout, cascading_failure\nmetric service_a_p95_latency_seconds: 3.4\nmetric service_a_error_rate: 0.35\nmetric service_b_p95_latency_seconds: 3.1\nmetric service_b_error_rate: 0.42\nlog: service_a downstream_call_failed Downstream service_b timeout while checking inventory. service_a:downstream_call_failed:service_b timeout\nlog: service_b inventory_db_timeout Inventory database timeout while executing SELECT stock FROM inventory. service_b:inventory_db_timeout:database timeout",
+  "filters": {
+    "services": [
+      "service_a",
+      "service_b",
+      "mysql_inventory"
+    ],
+    "tags": [
+      "database",
+      "timeout",
+      "cascading_failure"
+    ]
+  },
+  "candidate_counts": {
+    "pure_vector_total_chunks": 25,
+    "hybrid_after_metadata_filter": 5
+  },
+  "without_rag_agent": {
+    "mode": "without_rag",
+    "summary": "service_a triggered HighLatencyAndErrorRate. The agent can only give generic troubleshooting advice.",
+    "limitations": [
+      "No historical incident was retrieved.",
+      "The answer cannot cite previous verified remediation.",
+      "The diagnosis is more likely to be generic."
+    ],
+    "generic_next_steps": [
+      "Check service metrics.",
+      "Check recent error logs.",
+      "Check downstream dependencies."
+    ]
+  },
+  "retrieval_comparison": {
+    "pure_vector_top_k": [
+      {
+        "rank": 1,
+        "score": 0.7566196918487549,
+        "chunk_id": "INC-102::Metrics::1",
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "section": "Metrics",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "text": "- `service_a_p95_latency_seconds = 5.6`\n- `service_a_error_rate = 0.42`\n- `service_b_p95_latency_seconds = 5.1`\n- `mysql_lock_wait_seconds_max = 60`\n- `tomcat_threads_busy_ratio = 0.98`"
+      },
+      {
+        "rank": 2,
+        "score": 0.7211428284645081,
+        "chunk_id": "INC-102::Symptoms::1",
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "section": "Symptoms",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "text": "- `service_a` 大量请求返回 500 或超时。\n- `service_b` 库存检查接口响应时间急剧升高。\n- 上游看起来像 `service_a` 故障，但根因在下游数据库。"
+      },
+      {
+        "rank": 3,
+        "score": 0.6502576470375061,
+        "chunk_id": "INC-102::Root Cause::1",
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "section": "Root Cause",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "text": "库存表发生长事务锁表，`service_b` 查询库存时持续等待数据库锁。`service_a` 同步等待 `service_b`，最终 HTTP 线程池耗尽，形成级联故障。"
+      }
+    ],
+    "hybrid_top_k": [
+      {
+        "rank": 1,
+        "score": 0.7566196918487549,
+        "chunk_id": "INC-102::Metrics::1",
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "section": "Metrics",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "text": "- `service_a_p95_latency_seconds = 5.6`\n- `service_a_error_rate = 0.42`\n- `service_b_p95_latency_seconds = 5.1`\n- `mysql_lock_wait_seconds_max = 60`\n- `tomcat_threads_busy_ratio = 0.98`"
+      },
+      {
+        "rank": 2,
+        "score": 0.7211428284645081,
+        "chunk_id": "INC-102::Symptoms::1",
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "section": "Symptoms",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "text": "- `service_a` 大量请求返回 500 或超时。\n- `service_b` 库存检查接口响应时间急剧升高。\n- 上游看起来像 `service_a` 故障，但根因在下游数据库。"
+      },
+      {
+        "rank": 3,
+        "score": 0.6502576470375061,
+        "chunk_id": "INC-102::Root Cause::1",
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "section": "Root Cause",
+        "services": [
+          "service_a",
+          "service_b",
+          "mysql_inventory"
+        ],
+        "tags": [
+          "database",
+          "lock",
+          "thread_pool",
+          "cascading_failure",
+          "timeout"
+        ],
+        "text": "库存表发生长事务锁表，`service_b` 查询库存时持续等待数据库锁。`service_a` 同步等待 `service_b`，最终 HTTP 线程池耗尽，形成级联故障。"
+      }
+    ]
+  },
+  "with_rag_agent": {
+    "mode": "with_rag",
+    "summary": "service_a triggered HighLatencyAndErrorRate. The agent retrieved historical incidents before generating RCA.",
+    "similar_incidents": [
+      {
+        "doc_id": "INC-102",
+        "title": "数据库锁表拖垮上游 HTTP 线程池",
+        "score": 0.7566196918487549,
+        "matched_section": "Metrics",
+        "reason": "This incident matched the current alert after service/tag pre-filtering and vector similarity ranking."
+      }
+    ],
+    "rag_value": [
+      "Historical cases make the diagnosis citeable.",
+      "Metadata filtering reduces cross-domain retrieval noise.",
+      "Vector similarity finds semantically similar incidents even when wording differs."
+    ],
+    "suggested_use": "Inject these similar incidents into the final LLM prompt as historical references, but do not treat their service names, timestamps, or versions as current facts."
+  }
+}

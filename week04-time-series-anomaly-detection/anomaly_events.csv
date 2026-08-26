@@ -1,0 +1,6 @@
+anomaly_type,anomaly_scope,start_time,end_time,rows
+contextual_qps_drop_error_spike,interval,2026-07-06 09:30:00,2026-07-06 09:45:00,16
+downstream_latency_level_shift,interval,2026-07-05 15:00:00,2026-07-05 15:20:00,21
+memory_leak_level_shift,interval,2026-07-04 10:00:00,2026-07-04 12:00:00,121
+spike_cpu_latency,point,2026-07-02 14:05:00,2026-07-02 14:05:00,1
+traffic_spike_cc_attack,interval,2026-07-07 18:10:00,2026-07-07 18:13:00,4

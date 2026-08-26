@@ -1,0 +1,471 @@
+{
+  "report_status": "ok",
+  "provider": "openai-compatible",
+  "model": "deepseek-v4-flash",
+  "diagnosis": {
+    "summary": "Inventory Service (service_b) 在 v2.0.0 发布后约 8 分钟出现 5xx 错误率飙升（42%）和 P95 延迟升高（3.1s），日志显示大量对 inventory 数据库的超时和连接拒绝错误。",
+    "suspected_service": "service_b",
+    "root_cause_hypothesis": "service_b 于 2026-08-22T09:52 发布的 v2.0.0 版本（变更内容为优化库存查询并新增缓存层）可能引入了与 mysql_inventory 数据库交互的问题，例如连接池配置错误、查询超时时间设置不当或缓存层逻辑缺陷，导致数据库连接超时/被拒绝，进而引发高 5xx 错误率和高延迟。",
+    "evidence": [
+      {
+        "type": "deployment",
+        "detail": "service_b v2.0.0 在 2026-08-22T09:52:00+08:00 部署成功，告警发生在 09:55 后约 8 分钟，变更类型为 code_release，风险等级 high，回滚版本 v1.9.3。"
+      },
+      {
+        "type": "log",
+        "detail": "service_b 在 09:58-10:08 期间出现 4 条错误日志，其中 3 条为 inventory_db_timeout（数据库超时），1 条为 connection_refused（数据库拒绝连接），均指向 mysql_inventory。"
+      },
+      {
+        "type": "metric",
+        "detail": "service_b 的 http_5xx_error_rate 在 10:03 达到 0.42（阈值 0.1），p95 延迟峰值 3.1s（阈值 1.0s），QPS 基本平稳。"
+      },
+      {
+        "type": "topology",
+        "detail": "service_b 关键依赖 mysql_inventory（critical）和 redis_inventory_cache（medium），mysql_inventory 故障会导致库存查询超时或 500。"
+      }
+    ],
+    "potential_impact": "库存查询接口不可用或超时，上游 service_a 的订单创建流程将延迟或失败，影响核心业务链路。",
+    "next_steps": [
+      "人工确认 service_b v2.0.0 的发布变更内容，重点检查数据库连接池配置和新增缓存层逻辑。",
+      "检查 mysql_inventory 实例的运行状态、连接数、慢查询及网络连通性（由于当前无 MySQL 指标和日志数据，需人工补充采集）。",
+      "通过 trace_ids（trace-001 至 trace-004）追踪完整调用链，确认故障根因。",
+      "准备回滚方案（service_b 回滚至 v1.9.3），但需人工审核批准后执行。"
+    ],
+    "confidence": "medium",
+    "safe_to_auto_recover": false
+  },
+  "raw_llm_output": "{\n  \"summary\": \"Inventory Service (service_b) 在 v2.0.0 发布后约 8 分钟出现 5xx 错误率飙升（42%）和 P95 延迟升高（3.1s），日志显示大量对 inventory 数据库的超时和连接拒绝错误。\",\n  \"suspected_service\": \"service_b\",\n  \"root_cause_hypothesis\": \"service_b 于 2026-08-22T09:52 发布的 v2.0.0 版本（变更内容为优化库存查询并新增缓存层）可能引入了与 mysql_inventory 数据库交互的问题，例如连接池配置错误、查询超时时间设置不当或缓存层逻辑缺陷，导致数据库连接超时/被拒绝，进而引发高 5xx 错误率和高延迟。\",\n  \"evidence\": [\n    {\n      \"type\": \"deployment\",\n      \"detail\": \"service_b v2.0.0 在 2026-08-22T09:52:00+08:00 部署成功，告警发生在 09:55 后约 8 分钟，变更类型为 code_release，风险等级 high，回滚版本 v1.9.3。\"\n    },\n    {\n      \"type\": \"log\",\n      \"detail\": \"service_b 在 09:58-10:08 期间出现 4 条错误日志，其中 3 条为 inventory_db_timeout（数据库超时），1 条为 connection_refused（数据库拒绝连接），均指向 mysql_inventory。\"\n    },\n    {\n      \"type\": \"metric\",\n      \"detail\": \"service_b 的 http_5xx_error_rate 在 10:03 达到 0.42（阈值 0.1），p95 延迟峰值 3.1s（阈值 1.0s），QPS 基本平稳。\"\n    },\n    {\n      \"type\": \"topology\",\n      \"detail\": \"service_b 关键依赖 mysql_inventory（critical）和 redis_inventory_cache（medium），mysql_inventory 故障会导致库存查询超时或 500。\"\n    }\n  ],\n  \"potential_impact\": \"库存查询接口不可用或超时，上游 service_a 的订单创建流程将延迟或失败，影响核心业务链路。\",\n  \"next_steps\": [\n    \"人工确认 service_b v2.0.0 的发布变更内容，重点检查数据库连接池配置和新增缓存层逻辑。\",\n    \"检查 mysql_inventory 实例的运行状态、连接数、慢查询及网络连通性（由于当前无 MySQL 指标和日志数据，需人工补充采集）。\",\n    \"通过 trace_ids（trace-001 至 trace-004）追踪完整调用链，确认故障根因。\",\n    \"准备回滚方案（service_b 回滚至 v1.9.3），但需人工审核批准后执行。\"\n  ],\n  \"confidence\": \"medium\",\n  \"safe_to_auto_recover\": false\n}",
+  "usage": {
+    "prompt_tokens": 4079,
+    "completion_tokens": 1262,
+    "total_tokens": 5341,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 615
+    },
+    "prompt_cache_hit_tokens": 0,
+    "prompt_cache_miss_tokens": 4079
+  },
+  "evidence_chain": {
+    "alert": {
+      "alert_name": "InventoryServiceErrorSpike",
+      "service": "service_b",
+      "severity": "critical",
+      "starts_at": "2026-08-22T10:03:00+08:00",
+      "metric": "http_5xx_error_rate",
+      "value": 0.42,
+      "threshold": 0.1,
+      "description": "service_b inventory API shows high error rate and elevated latency."
+    },
+    "time_windows": {
+      "metrics": {
+        "start": "2026-08-22T09:58:00+08:00",
+        "end": "2026-08-22T10:08:00+08:00"
+      },
+      "logs": {
+        "start": "2026-08-22T09:58:00+08:00",
+        "end": "2026-08-22T10:08:00+08:00"
+      },
+      "deployments": {
+        "start": "2026-08-21T10:03:00+08:00",
+        "end": "2026-08-22T10:08:00+08:00"
+      }
+    },
+    "candidate_services": [
+      "service_b",
+      "mysql_inventory",
+      "redis_inventory_cache"
+    ],
+    "evidence": {
+      "topology": {
+        "tool_name": "query_dependencies",
+        "status": "ok",
+        "service": "service_b",
+        "node": {
+          "service_name": "service_b",
+          "display_name": "Inventory Service",
+          "service_type": "api_service",
+          "owner": "inventory-team",
+          "criticality": "critical",
+          "description": "Checks inventory stock and depends on inventory database."
+        },
+        "downstream_dependencies": [
+          {
+            "name": "mysql_inventory",
+            "type": "database",
+            "relation": "sql",
+            "endpoint": "mysql://inventory-db:3306/inventory",
+            "criticality": "critical",
+            "timeout_seconds": 2.0,
+            "failure_impact": "Inventory lookup times out or returns 500."
+          },
+          {
+            "name": "redis_inventory_cache",
+            "type": "cache",
+            "relation": "tcp",
+            "endpoint": "redis://inventory-cache:6379",
+            "criticality": "medium",
+            "timeout_seconds": 1.0,
+            "failure_impact": "Inventory queries may become slower after cache miss."
+          }
+        ],
+        "upstream_callers": [
+          {
+            "name": "service_a",
+            "type": "service",
+            "relation": "sync_http",
+            "failure_impact": "Order creation is delayed or fails."
+          }
+        ],
+        "graph_summary": {
+          "downstream_count": 2,
+          "upstream_count": 1,
+          "downstream_names": [
+            "mysql_inventory",
+            "redis_inventory_cache"
+          ],
+          "upstream_names": [
+            "service_a"
+          ],
+          "is_leaf_node": false,
+          "is_entry_node": false
+        },
+        "blast_radius": {
+          "affected_upstream_count": 1,
+          "affected_upstream_callers": [
+            {
+              "name": "service_a",
+              "type": "service",
+              "failure_impact": "Order creation is delayed or fails."
+            }
+          ]
+        },
+        "rca_hints": [
+          "If service_b is slow, first inspect downstream dependencies: mysql_inventory, redis_inventory_cache.",
+          "If service_b is down, upstream callers may be affected: service_a.",
+          "This is a critical component; prioritize metrics and error-log inspection."
+        ],
+        "next_recommended_tools": [
+          {
+            "tool": "query_metrics",
+            "service": "mysql_inventory",
+            "reason": "Check whether downstream dependency is the real bottleneck."
+          },
+          {
+            "tool": "search_error_logs",
+            "service": "mysql_inventory",
+            "reason": "Search dependency error logs for direct failure evidence."
+          },
+          {
+            "tool": "query_metrics",
+            "service": "redis_inventory_cache",
+            "reason": "Check whether downstream dependency is the real bottleneck."
+          },
+          {
+            "tool": "search_error_logs",
+            "service": "redis_inventory_cache",
+            "reason": "Search dependency error logs for direct failure evidence."
+          }
+        ]
+      },
+      "metrics": {
+        "service_b": {
+          "tool_name": "query_metrics",
+          "status": "ok",
+          "service": "service_b",
+          "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day58_metrics_tool\\metrics_samples.csv",
+          "time_window": {
+            "start": "2026-08-22T09:58:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00"
+          },
+          "sample_count": 6,
+          "summary": {
+            "qps": {
+              "count": 6,
+              "min": 17.9,
+              "max": 21.4,
+              "avg": 19.3167,
+              "latest": 18.2
+            },
+            "error_rate": {
+              "count": 6,
+              "min": 0.0,
+              "max": 0.42,
+              "avg": 0.1717,
+              "latest": 0.33
+            },
+            "p95_latency_seconds": {
+              "count": 6,
+              "min": 0.11,
+              "max": 3.1,
+              "avg": 1.455,
+              "latest": 2.75
+            },
+            "cpu_usage_percent": {
+              "count": 6,
+              "min": 30.5,
+              "max": 38.2,
+              "avg": 34.3667,
+              "latest": 37.5
+            },
+            "memory_usage_percent": {
+              "count": 6,
+              "min": 55.0,
+              "max": 56.8,
+              "avg": 55.7833,
+              "latest": 56.8
+            }
+          },
+          "signals": [
+            "error_rate max=0.42 exceeded threshold=0.1",
+            "p95_latency_seconds max=3.1 exceeded threshold=1.0"
+          ],
+          "next_recommended_tools": [
+            "search_error_logs",
+            "query_deployments"
+          ]
+        },
+        "mysql_inventory": {
+          "tool_name": "query_metrics",
+          "status": "no_data",
+          "service": "mysql_inventory",
+          "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day58_metrics_tool\\metrics_samples.csv",
+          "time_window": {
+            "start": "2026-08-22T09:58:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00"
+          },
+          "summary": {},
+          "signals": [
+            "No metric records matched the given service and time window."
+          ],
+          "next_recommended_tools": [
+            "check_service_name",
+            "expand_time_window"
+          ]
+        },
+        "redis_inventory_cache": {
+          "tool_name": "query_metrics",
+          "status": "no_data",
+          "service": "redis_inventory_cache",
+          "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day58_metrics_tool\\metrics_samples.csv",
+          "time_window": {
+            "start": "2026-08-22T09:58:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00"
+          },
+          "summary": {},
+          "signals": [
+            "No metric records matched the given service and time window."
+          ],
+          "next_recommended_tools": [
+            "check_service_name",
+            "expand_time_window"
+          ]
+        }
+      },
+      "deployments": {
+        "service_b": {
+          "tool_name": "query_deployments",
+          "status": "ok",
+          "service": "service_b",
+          "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day60_deployments_tool\\deployments.json",
+          "time_window": {
+            "start": "2026-08-21T10:03:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00",
+            "window_hours": 24.08
+          },
+          "alert_time": "2026-08-22T10:03:00+08:00",
+          "matched_count": 1,
+          "deployments": [
+            {
+              "service": "service_b",
+              "version": "v2.0.0",
+              "previous_version": "v1.9.3",
+              "git_commit": "a8f31c9",
+              "change_type": "code_release",
+              "deploy_start_time": "2026-08-22T09:52:00+08:00",
+              "deploy_end_time": "2026-08-22T09:55:00+08:00",
+              "status": "success",
+              "operator": "ci-bot",
+              "summary": "Optimize inventory query and add new cache layer.",
+              "risk_level": "high",
+              "rollback_version": "v1.9.3",
+              "pipeline_url": "https://ci.example.com/pipelines/1001",
+              "minutes_before_alert": 8.0,
+              "causality_hint": {
+                "level": "high",
+                "reason": "Deployment finished within 30 minutes before alert."
+              }
+            }
+          ],
+          "signals": [
+            "service_b v2.0.0 status=success, causality=high: Deployment finished within 30 minutes before alert."
+          ],
+          "next_recommended_tools": [
+            "search_error_logs",
+            "query_metrics",
+            "query_dependencies"
+          ]
+        },
+        "mysql_inventory": {
+          "tool_name": "query_deployments",
+          "status": "no_data",
+          "service": "mysql_inventory",
+          "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day60_deployments_tool\\deployments.json",
+          "time_window": {
+            "start": "2026-08-21T10:03:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00",
+            "window_hours": 24.08
+          },
+          "alert_time": "2026-08-22T10:03:00+08:00",
+          "matched_count": 0,
+          "deployments": [],
+          "signals": [
+            "No deployment records found in the selected time window."
+          ],
+          "next_recommended_tools": [
+            "query_metrics",
+            "search_error_logs"
+          ]
+        },
+        "redis_inventory_cache": {
+          "tool_name": "query_deployments",
+          "status": "no_data",
+          "service": "redis_inventory_cache",
+          "data_source": "C:\\path\\to\\aiops-practice\\week09_agent_tool_calling\\day60_deployments_tool\\deployments.json",
+          "time_window": {
+            "start": "2026-08-21T10:03:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00",
+            "window_hours": 24.08
+          },
+          "alert_time": "2026-08-22T10:03:00+08:00",
+          "matched_count": 0,
+          "deployments": [],
+          "signals": [
+            "No deployment records found in the selected time window."
+          ],
+          "next_recommended_tools": [
+            "query_metrics",
+            "search_error_logs"
+          ]
+        }
+      },
+      "logs": {
+        "service_b": {
+          "tool_name": "query_logs",
+          "status": "ok",
+          "service": "service_b",
+          "time_window": {
+            "start": "2026-08-22T09:58:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00",
+            "window_minutes": 10.0
+          },
+          "filters": {
+            "level": "ERROR",
+            "keyword": null,
+            "top_n": 3
+          },
+          "matched_count": 4,
+          "top_errors": [
+            {
+              "rank": 1,
+              "error_signature": "service_b:inventory_db_timeout:database timeout",
+              "count": 3,
+              "last_seen": "2026-08-22T10:02:20+08:00",
+              "services": [
+                "service_b"
+              ],
+              "trace_ids": [
+                "trace-001",
+                "trace-002",
+                "trace-003"
+              ],
+              "sample_log": {
+                "timestamp": "2026-08-22T10:00:12+08:00",
+                "service": "service_b",
+                "level": "ERROR",
+                "event": "inventory_db_timeout",
+                "endpoint": "/api/inventory",
+                "message": "Inventory database timeout while executing SELECT stock FROM inventory.",
+                "trace_id": "trace-001",
+                "span_id": "span-b-001",
+                "error_signature": "service_b:inventory_db_timeout:database timeout"
+              }
+            },
+            {
+              "rank": 2,
+              "error_signature": "service_b:connection_refused:inventory database refused connection",
+              "count": 1,
+              "last_seen": "2026-08-22T10:03:05+08:00",
+              "services": [
+                "service_b"
+              ],
+              "trace_ids": [
+                "trace-004"
+              ],
+              "sample_log": {
+                "timestamp": "2026-08-22T10:03:05+08:00",
+                "service": "service_b",
+                "level": "ERROR",
+                "event": "connection_refused",
+                "endpoint": "/api/inventory",
+                "message": "Connection refused while calling inventory database.",
+                "trace_id": "trace-004",
+                "span_id": "span-b-004",
+                "error_signature": "service_b:connection_refused:inventory database refused connection"
+              }
+            }
+          ],
+          "next_recommended_tools": [
+            "query_metrics",
+            "search_error_logs_by_trace_id",
+            "query_deployments"
+          ]
+        },
+        "mysql_inventory": {
+          "tool_name": "query_logs",
+          "status": "no_data",
+          "service": "mysql_inventory",
+          "time_window": {
+            "start": "2026-08-22T09:58:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00",
+            "window_minutes": 10.0
+          },
+          "filters": {
+            "level": "ERROR",
+            "keyword": null,
+            "top_n": 3
+          },
+          "matched_count": 0,
+          "top_errors": [],
+          "next_recommended_tools": [
+            "expand_time_window",
+            "query_metrics"
+          ]
+        },
+        "redis_inventory_cache": {
+          "tool_name": "query_logs",
+          "status": "no_data",
+          "service": "redis_inventory_cache",
+          "time_window": {
+            "start": "2026-08-22T09:58:00+08:00",
+            "end": "2026-08-22T10:08:00+08:00",
+            "window_minutes": 10.0
+          },
+          "filters": {
+            "level": "ERROR",
+            "keyword": null,
+            "top_n": 3
+          },
+          "matched_count": 0,
+          "top_errors": [],
+          "next_recommended_tools": [
+            "expand_time_window",
+            "query_metrics"
+          ]
+        }
+      }
+    }
+  }
+}

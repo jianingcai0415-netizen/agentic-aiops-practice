@@ -1,0 +1,5 @@
+algorithm,total,true_anomalies,alarm_count,TP,FP,FN,TN,accuracy,precision,recall,f1
+global_zscore,10080,163,133,133,0,30,9917,0.997,1.0,0.816,0.8986
+rolling_zscore,10080,163,44,14,30,149,9887,0.9822,0.3182,0.0859,0.1353
+isolation_forest,10080,163,202,94,108,69,9809,0.9824,0.4653,0.5767,0.5151
+dummy_all_normal,10080,163,0,0,0,163,9917,0.9838,0.0,0.0,0.0

@@ -1,0 +1,20 @@
+{
+  "project_name": "Agentic AIOps RCA Demo",
+  "claims": [
+    {
+      "text": "构建基于 FastAPI 的可解释 RCA API，聚合告警、拓扑、指标、日志、发布与历史案例。",
+      "evidence_paths": ["week12_final_project/aiops_rca/api/routes/analysis.py", "week12_final_project/aiops_rca/agent/service.py", "week12_final_project/tests/test_api.py"],
+      "required_tokens": ["/api/v1/analyses", "BackgroundTasks", "RCAService"]
+    },
+    {
+      "text": "实现全局 Z-score、Rolling Z-score 与 Isolation Forest 的异常检测对比，并以 Precision、Recall、F1 评估。",
+      "evidence_paths": ["week04-time-series-anomaly-detection/day27_metric_anomaly_detection/detector.py", "week14_interview_sprint/day93_anomaly_detection_faq/anomaly_review.py", "week14_interview_sprint/interview_tools/anomaly_evaluation.py"],
+      "required_tokens": ["IsolationForest", "rolling", "precision", "recall", "f1"]
+    },
+    {
+      "text": "实现 RAG 历史故障检索与服务/故障域前置过滤，为 Agent RCA 提供可引用证据。",
+      "evidence_paths": ["week10_rag_incident_knowledge_base/day69_hybrid_filtering/hybrid_search.py", "week10_rag_incident_knowledge_base/day68_rag_agent/rag_enhanced_agent.py"],
+      "required_tokens": ["search_with_metadata_filter", "service", "tags", "similar_incidents"]
+    }
+  ]
+}

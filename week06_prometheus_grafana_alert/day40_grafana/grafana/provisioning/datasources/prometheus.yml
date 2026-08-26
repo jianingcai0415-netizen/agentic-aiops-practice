@@ -1,0 +1,9 @@
+apiVersion: 1
+
+datasources: #告诉 Grafana：“下面我要列出所有要自动添加的数据源了。可以在这里配置多个数据源
+  - name: Prometheus
+    type: prometheus
+    access: proxy #访问模式。proxy 模式表示 “通过 Grafana 后端服务器代理请求”
+    url: http://prometheus:9090 #Grafana 和 Prometheus 都运行在 Docker 容器中，且在同一个 Compose 网络里，所以可以使用服务名 prometheus 作为主机名
+    isDefault: true #将这个 Prometheus 设为 默认数据源
+    editable: true #允许用户在 Grafana 网页界面上修改这个数据源的配置
