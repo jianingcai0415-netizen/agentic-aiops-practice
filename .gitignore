@@ -31,7 +31,7 @@ temp/
 
 # Local planning and job-reference material
 docs/superpowers/
-岗位要求.png
+aiops-internship-requirements.png
 
 # Large regenerated artifacts can be rebuilt from scripts
 week10_rag_incident_knowledge_base/day67_vector_search/vector_index.json
